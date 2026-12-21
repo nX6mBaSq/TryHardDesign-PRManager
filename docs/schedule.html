@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>タイムスケジュール</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;font-family:'Noto Sans JP',system-ui,sans-serif;color:#16181D;background:#F6F7F9}
+a{color:#2350D8}a:hover{color:#163A9E}
+.nav{display:block;padding:10px 12px;border-radius:8px;color:#3B4150;text-decoration:none;font-size:14px}
+.nav:hover{background:#ECEEF2;color:#16181D}.nav.on{background:#EAF0FF;color:#2350D8;font-weight:700}
+.tab{padding:12px 2px;margin-right:28px;color:#5B6270;text-decoration:none;font-size:14px;border-bottom:2px solid transparent}
+.tab:hover{color:#16181D}.tab.on{color:#16181D;font-weight:700;border-bottom-color:#2350D8}
+.chip{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap;background:#F0F1F4;color:#3B4150}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-radius:8px;border:1px solid #D5D9E0;background:#fff;color:#16181D;font:inherit;font-size:14px;text-decoration:none;cursor:pointer;box-sizing:border-box}
+.btn:hover{background:#F6F7F9;color:#16181D}.btn.pri{background:#2350D8;border-color:#2350D8;color:#fff}.btn.pri:hover{background:#163A9E;color:#fff}
+.ev{display:block;margin-top:6px;padding:6px 8px;border-radius:6px;font-size:12px;line-height:1.5;text-decoration:none;color:#16181D}
+</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<div style="background:#16181D;color:#fff;font-size:12px;padding:6px 16px;text-align:center">画面イメージ用のモックアップです。実際の投稿・保存は行われません。</div>
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh">
+<aside style="flex: 1 1 200px; background: #fff; border-right: 1px solid #E3E6EB; padding: 20px 12px; box-sizing: border-box">
+<div style="font-weight: 700; font-size: 16px; padding: 0 12px 20px">PR投稿マネージャー</div>
+<nav style="display: flex; flex-direction: column; gap: 2px">
+<a class="nav" href="index.html">ホーム</a>
+<a class="nav on" href="posts.html">イベント</a>
+<a class="nav" href="event-new.html">イベント登録</a>
+<a class="nav" href="quick.html">臨時投稿</a>
+<a class="nav" href="#">設定</a>
+</nav>
+<div style="margin-top: 24px; padding: 0 12px; font-size: 12px; color: #5B6270">ログイン中：りこちゃん（スケジュール確定）</div>
+</aside>
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box">
+<div style="font-size: 13px; color: #5B6270"><a href="index.html">イベント</a> / Sennan Park Lightup</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-top: 6px">
+<div>
+<h1 style="margin: 0; font-size: 24px">Sennan Park Lightup</h1>
+<p style="margin: 6px 0 0; font-size: 13px; color: #5B6270">開幕 12/23(水) ・ 点灯 16:00〜 ・ 入場無料 ・ 応募キャンペーン 〜2/14</p>
+</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
+<span class="chip" style="background: #EAF7EE; color: #15803D">スケジュール確定済み（12/18 企画部）</span>
+<a class="btn" href="event-new.html">イベント情報</a>
+</div>
+</div>
+<nav style="display: flex; flex-wrap: wrap; border-bottom: 1px solid #E3E6EB; margin-top: 20px">
+<a class="tab" href="posts.html">投稿管理</a>
+<a class="tab on" href="schedule.html">タイムスケジュール</a>
+<a class="tab" href="production.html">制作リスト</a>
+<a class="tab" href="analytics.html">アナリティクス・レポート</a>
+</nav>
+
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 20px; align-items: center">
+<div id="views" style="display: flex; gap: 4px; padding: 4px; background: #ECEEF2; border-radius: 10px"></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<button class="btn" type="button">繰り返し枠を設定</button>
+<button class="btn" type="button">AIに再提案させる</button>
+<button class="btn pri" type="button">変更を確定</button>
+</div>
+</div>
+
+<div style="margin-top: 16px; padding: 12px 16px; border-radius: 8px; background: #FFF4E5; color: #7A3A04; font-size: 13px">確定後に2件の投稿が変更されました。変更された投稿は再承認に回ります。 <a href="posts.html" style="color: #7A3A04">変更内容を見る</a></div>
+
+<div style="margin-top: 16px; background: #fff; border: 1px solid #E3E6EB; border-radius: 12px; padding: 14px 16px">
+<div style="font-size: 12px; color: #5B6270">期間</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; font-size: 13px">
+<span class="chip" style="background: #EAF0FF; color: #2350D8">開幕 12/23(水)</span>
+<span class="chip">応募キャンペーン 12/23〜2/14</span>
+<span class="chip">年末年始の来場促進 12/30〜1/3</span>
+<span class="chip">繰り返し：毎週金曜 12:00 来場促進ストーリーズ</span>
+</div>
+</div>
+
+<div style="overflow-x: auto; margin-top: 16px">
+<div id="cal" style="min-width: 900px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1px; background: #E3E6EB; border: 1px solid #E3E6EB; border-radius: 12px; overflow: hidden"></div>
+</div>
+<p style="margin: 10px 0 0; font-size: 12px; color: #5B6270">投稿はドラッグで日時を変更できます。橙色はデザイン課の素材提出期限で、投稿日から自動で逆算しています。</p>
+</main>
+</div>
+<script>
+const P = (time, media, title) => ({ time, media, title, href: 'post-edit.html', bg: '#F0F3F9', fg: '#16181D' });
+const D = (title) => ({ time: '期限', media: '素材', title, href: 'production.html', bg: '#FFF4E5', fg: '#7A3A04' });
+const raw = [
+  ['12/21', null, [D('開幕前日告知のKV')]],
+  ['12/22', null, [P('18:00', 'IG公式・IG施設・X', '開幕前日の告知'), P('18:30', 'IGストーリーズ', 'フィードをシェア')]],
+  ['12/23', '開幕', [D('点灯初日の写真 16:30'), P('16:00', 'IGストーリーズ', '本日点灯スタート'), P('19:00', 'TikTok', '点灯の瞬間')]],
+  ['12/24', null, [P('17:00', 'X', 'クリスマスイブの点灯')]],
+  ['12/25', null, [P('12:00', 'IGストーリーズ', '週末来場促進（毎週）'), P('17:00', 'IG公式', 'クリスマスの点灯風景')]],
+  ['12/26', null, []],
+  ['12/27', null, [P('12:00', 'X', '応募キャンペーン告知')]],
+  ['12/28', null, [D('年末年始の開催告知')]],
+  ['12/29', null, []],
+  ['12/30', null, [P('10:00', 'IG施設', '年末年始も開催')]],
+  ['12/31', null, []],
+  ['1/1', null, [P('10:00', 'X', '新年のごあいさつ'), P('12:00', 'IGストーリーズ', '週末来場促進（毎週）')]],
+  ['1/2', null, []],
+  ['1/3', null, [P('12:00', 'IG公式', 'キャンペーン再告知')]]
+];
+const cal = document.getElementById('cal');
+['月', '火', '水', '木', '金', '土', '日'].forEach((w) => {
+  const h = document.createElement('div');
+  h.style.cssText = 'background:#FAFBFC;padding:8px 10px;font-size:12px;color:#5B6270'; h.textContent = w; cal.append(h);
+});
+raw.forEach(([date, mark, items]) => {
+  const c = document.createElement('div');
+  c.style.cssText = 'padding:8px 10px 12px;min-height:150px;background:' + (date === '12/21' ? '#F5F8FF' : '#FFFFFF');
+  const top = document.createElement('div'); top.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:4px';
+  const ds = document.createElement('span'); ds.style.cssText = 'font-size:13px;font-weight:700'; ds.textContent = date; top.append(ds);
+  if (mark) { const m = document.createElement('span'); m.className = 'chip'; m.style.cssText = 'background:#2350D8;color:#fff'; m.textContent = mark; top.append(m); }
+  c.append(top);
+  items.forEach((e) => {
+    const a = document.createElement('a'); a.className = 'ev'; a.href = e.href; a.style.background = e.bg; a.style.color = e.fg;
+    const b = document.createElement('span'); b.style.fontWeight = '700'; b.textContent = e.time;
+    a.append(b, ' ' + e.media, document.createElement('br'), e.title); c.append(a);
+  });
+  cal.append(c);
+});
+let view = '2週間';
+function renderViews() {
+  const v = document.getElementById('views'); v.innerHTML = '';
+  ['週', '2週間', '月'].forEach((label) => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = label;
+    b.style.cssText = 'min-height:36px;padding:0 14px;border:0;border-radius:8px;font:inherit;font-size:13px;cursor:pointer;color:#16181D;background:' + (view === label ? '#FFFFFF' : 'transparent') + ';font-weight:' + (view === label ? 700 : 400);
+    b.addEventListener('click', () => { view = label; renderViews(); }); v.append(b);
+  });
+}
+renderViews();
+</script>
+</body>
+</html>

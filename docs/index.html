@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ホーム</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;font-family:'Noto Sans JP',system-ui,sans-serif;color:#16181D;background:#F6F7F9}
+a{color:#2350D8}a:hover{color:#163A9E}
+.nav{display:block;padding:10px 12px;border-radius:8px;color:#3B4150;text-decoration:none;font-size:14px}
+.nav:hover{background:#ECEEF2;color:#16181D}.nav.on{background:#EAF0FF;color:#2350D8;font-weight:700}
+.chip{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap;background:#F0F1F4;color:#3B4150}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-radius:8px;border:1px solid #D5D9E0;background:#fff;color:#16181D;font:inherit;font-size:14px;text-decoration:none;cursor:pointer;box-sizing:border-box}
+.btn:hover{background:#F6F7F9;color:#16181D}.btn.pri{background:#2350D8;border-color:#2350D8;color:#fff}.btn.pri:hover{background:#163A9E;color:#fff}
+.row{display:block;padding:12px 16px;border-top:1px solid #EEF0F3;text-decoration:none;color:#16181D}
+.row:hover{background:#F8F9FB;color:#16181D}
+</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<div style="background:#16181D;color:#fff;font-size:12px;padding:6px 16px;text-align:center">画面イメージ用のモックアップです。実際の投稿・保存は行われません。</div>
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh">
+<aside style="flex: 1 1 200px; background: #fff; border-right: 1px solid #E3E6EB; padding: 20px 12px; box-sizing: border-box">
+<div style="font-weight: 700; font-size: 16px; padding: 0 12px 20px">PR投稿マネージャー</div>
+<nav style="display: flex; flex-direction: column; gap: 2px">
+<a class="nav on" href="index.html">ホーム</a>
+<a class="nav" href="posts.html">イベント</a>
+<a class="nav" href="event-new.html">イベント登録</a>
+<a class="nav" href="quick.html">臨時投稿</a>
+<a class="nav" href="#">設定</a>
+</nav>
+<div style="margin-top: 24px; padding: 0 12px; font-size: 12px; color: #5B6270">ログイン中：山田さん（投稿承認）</div>
+</aside>
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div>
+<h1 style="margin: 0; font-size: 24px">ホーム</h1>
+<p style="margin: 6px 0 0; font-size: 14px; color: #5B6270">12月21日(月) ・ あなたの対応が必要なもの 3件</p>
+</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<a class="btn" href="quick.html">臨時投稿</a>
+<a class="btn pri" href="event-new.html">＋ イベントを登録</a>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 24px">
+<section style="flex: 1 1 300px; background: #fff; border: 1px solid #E3E6EB; border-radius: 12px; overflow: hidden">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 16px">
+<h2 style="margin: 0; font-size: 15px">あなたの承認待ち</h2>
+<span class="chip" style="background: #EAF0FF; color: #2350D8">3件</span>
+</div>
+<a class="row" href="post-edit.html">
+<div style="font-size: 12px; color: #5B6270">12/22(火) 18:00 ・ 承認期限 15:00</div>
+<div style="margin-top: 4px; font-size: 14px; font-weight: 500">開幕前日の告知</div>
+<div style="margin-top: 8px; display: flex; gap: 6px; flex-wrap: wrap"><span class="chip">Instagram 公式</span><span class="chip">Instagram 施設</span><span class="chip">X 公式</span></div>
+</a>
+<a class="row" href="quick.html">
+<div style="font-size: 12px; color: #5B6270"><span class="chip" style="background: #FFF4E5; color: #9A4A06">臨時</span> 承認後すぐに投稿</div>
+<div style="margin-top: 4px; font-size: 14px; font-weight: 500">雨天でも開催のお知らせ</div>
+<div style="margin-top: 8px; display: flex; gap: 6px; flex-wrap: wrap"><span class="chip">Instagram 公式</span><span class="chip">X 公式</span></div>
+</a>
+<a class="row" href="post-edit.html">
+<div style="font-size: 12px; color: #5B6270">12/25(金) 17:00 ・ 承認期限 12/24</div>
+<div style="margin-top: 4px; font-size: 14px; font-weight: 500">クリスマスの点灯風景</div>
+<div style="margin-top: 8px; display: flex; gap: 6px; flex-wrap: wrap"><span class="chip">Instagram 公式</span></div>
+</a>
+</section>
+
+<section style="flex: 1 1 300px; background: #fff; border: 1px solid #E3E6EB; border-radius: 12px; overflow: hidden">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 16px">
+<h2 style="margin: 0; font-size: 15px">画像・動画待ち</h2>
+<span class="chip" style="background: #FFF4E5; color: #9A4A06">3件</span>
+</div>
+<a class="row" href="production.html">
+<div style="font-size: 12px; color: #9A4A06">提出期限 12/23(水) 16:30</div>
+<div style="margin-top: 4px; font-size: 14px; font-weight: 500">点灯初日の写真</div>
+<div style="margin-top: 4px; font-size: 12px; color: #5B6270">デザイン課 ・ Instagram ストーリーズ用</div>
+</a>
+<a class="row" href="production.html">
+<div style="font-size: 12px; color: #9A4A06">提出期限 12/23(水) 18:00</div>
+<div style="margin-top: 4px; font-size: 14px; font-weight: 500">点灯の瞬間の動画</div>
+<div style="margin-top: 4px; font-size: 12px; color: #5B6270">担当未定 ・ TikTok用</div>
+</a>
+<a class="row" href="production.html">
+<div style="font-size: 12px; color: #5B6270">提出期限 12/28(月)</div>
+<div style="margin-top: 4px; font-size: 14px; font-weight: 500">年末年始の開催告知</div>
+<div style="margin-top: 4px; font-size: 12px; color: #5B6270">デザイン課 ・ Instagram フィード用</div>
+</a>
+</section>
+
+<section style="flex: 1 1 300px; background: #fff; border: 1px solid #E3E6EB; border-radius: 12px; overflow: hidden">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 16px">
+<h2 style="margin: 0; font-size: 15px">今日・明日の投稿</h2>
+<a href="schedule.html" style="font-size: 13px">スケジュールを見る</a>
+</div>
+<a class="row" href="post-edit.html" style="display: flex; gap: 12px; align-items: flex-start">
+<div style="width: 64px; flex: none; font-size: 13px; font-weight: 500">12/22<br>18:00</div>
+<div style="flex: 1; min-width: 0"><div style="font-size: 14px">開幕前日の告知</div><div style="margin-top: 6px"><span class="chip" style="background: #EAF0FF; color: #2350D8">承認待ち</span></div></div>
+</a>
+<a class="row" href="post-edit.html" style="display: flex; gap: 12px; align-items: flex-start">
+<div style="width: 64px; flex: none; font-size: 13px; font-weight: 500">12/22<br>18:30</div>
+<div style="flex: 1; min-width: 0"><div style="font-size: 14px">フィード投稿をストーリーズでシェア</div><div style="margin-top: 6px"><span class="chip">下書き</span></div></div>
+</a>
+<a class="row" href="post-edit.html" style="display: flex; gap: 12px; align-items: flex-start">
+<div style="width: 64px; flex: none; font-size: 13px; font-weight: 500">12/23<br>16:00</div>
+<div style="flex: 1; min-width: 0"><div style="font-size: 14px">本日16:00点灯スタート</div><div style="margin-top: 6px"><span class="chip" style="background: #FFF4E5; color: #9A4A06">画像待ち</span></div></div>
+</a>
+</section>
+</div>
+
+<h2 style="margin: 36px 0 12px; font-size: 17px">イベント</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<a href="posts.html" style="flex: 1 1 380px; display: block; background: #fff; border: 1px solid #E3E6EB; border-radius: 12px; padding: 20px; text-decoration: none; color: #16181D">
+<div style="display: flex; justify-content: space-between; gap: 12px; align-items: center"><span style="font-size: 16px; font-weight: 700">Sennan Park Lightup</span><span class="chip" style="background: #EAF7EE; color: #15803D">スケジュール確定済み</span></div>
+<div style="margin-top: 6px; font-size: 13px; color: #5B6270">開幕 12/23(水) ・ 開幕まであと2日 ・ 応募キャンペーン 〜2/14</div>
+<div style="margin-top: 16px; height: 8px; border-radius: 4px; background: #EEF0F3; overflow: hidden"><div style="width: 42%; height: 100%; background: #2350D8"></div></div>
+<div style="margin-top: 8px; font-size: 13px; color: #3B4150">投稿 24件のうち 承認済み 10件 ・ 承認待ち 3件 ・ 下書き 8件 ・ 素材待ち 3件</div>
+</a>
+<a href="event-new.html" style="flex: 1 1 380px; display: block; background: #fff; border: 1px dashed #C9CED6; border-radius: 12px; padding: 20px; text-decoration: none; color: #16181D">
+<div style="display: flex; justify-content: space-between; gap: 12px; align-items: center"><span style="font-size: 16px; font-weight: 700">春の企画（仮）</span><span class="chip">情報を入力中</span></div>
+<div style="margin-top: 6px; font-size: 13px; color: #5B6270">開催日 未定 ・ メモから登録済み</div>
+<div style="margin-top: 16px; font-size: 13px; color: #3B4150">必須項目 8つのうち 3つ入力済み。日時・会場・詳細URLが未入力です。</div>
+</a>
+</div>
+</main>
+</div>
+</body>
+</html>

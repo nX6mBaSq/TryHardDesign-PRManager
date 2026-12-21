@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>アナリティクス・レポート</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;font-family:'Noto Sans JP',system-ui,sans-serif;color:#16181D;background:#F6F7F9}
+a{color:#2350D8}a:hover{color:#163A9E}
+.nav{display:block;padding:10px 12px;border-radius:8px;color:#3B4150;text-decoration:none;font-size:14px}
+.nav:hover{background:#ECEEF2;color:#16181D}.nav.on{background:#EAF0FF;color:#2350D8;font-weight:700}
+.tab{padding:12px 2px;margin-right:28px;color:#5B6270;text-decoration:none;font-size:14px;border-bottom:2px solid transparent}
+.tab:hover{color:#16181D}.tab.on{color:#16181D;font-weight:700;border-bottom-color:#2350D8}
+.chip{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap;background:#F0F1F4;color:#3B4150}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-radius:8px;border:1px solid #D5D9E0;background:#fff;color:#16181D;font:inherit;font-size:14px;text-decoration:none;cursor:pointer;box-sizing:border-box}
+.btn:hover{background:#F6F7F9;color:#16181D}.btn.pri{background:#2350D8;border-color:#2350D8;color:#fff}.btn.pri:hover{background:#163A9E;color:#fff}
+.sel{min-height:40px;padding:0 12px;border-radius:8px;border:1px solid #D5D9E0;background:#fff;font:inherit;font-size:13px;color:#16181D}
+.kpi{flex:1 1 180px;background:#fff;border:1px solid #E3E6EB;border-radius:12px;padding:16px}
+.bar:hover .fill{background:#163A9E}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:13px}
+.t th{text-align:left;font-weight:500;color:#5B6270;padding:8px 10px;border-bottom:1px solid #E3E6EB}
+.t td{padding:10px;border-bottom:1px solid #EEF0F3;vertical-align:top}
+.t tbody tr:last-child td{border-bottom:0}
+</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<div style="background:#16181D;color:#fff;font-size:12px;padding:6px 16px;text-align:center">画面イメージ用のモックアップです。実際の投稿・保存は行われません。</div>
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh">
+<aside style="flex: 1 1 200px; background: #fff; border-right: 1px solid #E3E6EB; padding: 20px 12px; box-sizing: border-box">
+<div style="font-weight: 700; font-size: 16px; padding: 0 12px 20px">PR投稿マネージャー</div>
+<nav style="display: flex; flex-direction: column; gap: 2px">
+<a class="nav" href="index.html">ホーム</a>
+<a class="nav on" href="posts.html">イベント</a>
+<a class="nav" href="event-new.html">イベント登録</a>
+<a class="nav" href="quick.html">臨時投稿</a>
+<a class="nav" href="#">設定</a>
+</nav>
+<div style="margin-top: 24px; padding: 0 12px; font-size: 12px; color: #5B6270">ログイン中：レポート担当</div>
+</aside>
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box">
+<div style="font-size: 13px; color: #5B6270"><a href="index.html">イベント</a> / Sennan Park Lightup</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-top: 6px">
+<div>
+<h1 style="margin: 0; font-size: 24px">Sennan Park Lightup</h1>
+<p style="margin: 6px 0 0; font-size: 13px; color: #5B6270">開幕 12/23(水) ・ 点灯 16:00〜 ・ 入場無料 ・ 応募キャンペーン 〜2/14</p>
+</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
+<span class="chip" style="background: #EAF7EE; color: #15803D">スケジュール確定済み（12/18 企画部）</span>
+<a class="btn" href="event-new.html">イベント情報</a>
+</div>
+</div>
+<nav style="display: flex; flex-wrap: wrap; border-bottom: 1px solid #E3E6EB; margin-top: 20px">
+<a class="tab" href="posts.html">投稿管理</a>
+<a class="tab" href="schedule.html">タイムスケジュール</a>
+<a class="tab" href="production.html">制作リスト</a>
+<a class="tab on" href="analytics.html">アナリティクス・レポート</a>
+</nav>
+
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 20px; align-items: center">
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<label style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #5B6270">期間<select class="sel"><option>開催期間すべて</option><option>直近7日</option><option>直近30日</option></select></label>
+<label style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #5B6270">媒体<select class="sel"><option>すべて</option><option>Instagram</option><option>X</option><option>TikTok</option></select></label>
+<label style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #5B6270">目的<select class="sel"><option>すべて</option><option>認知</option><option>来場促進</option><option>応募促進</option></select></label>
+</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<button class="btn" type="button">PDFで書き出す</button>
+<button class="btn pri" type="button">レポートを企画部へ提出</button>
+</div>
+</div>
+<p style="margin: 12px 0 0; font-size: 12px; color: #9A4A06">画面イメージのため、数値はすべてサンプルです。</p>
+
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px">
+<div class="kpi"><div style="font-size: 12px; color: #5B6270">表示回数</div><div style="margin-top: 4px; font-size: 26px; font-weight: 700">128,400</div><div style="font-size: 12px; color: #5B6270">サンプル</div></div>
+<div class="kpi"><div style="font-size: 12px; color: #5B6270">保存・シェア</div><div style="margin-top: 4px; font-size: 26px; font-weight: 700">3,920</div><div style="font-size: 12px; color: #5B6270">サンプル</div></div>
+<div class="kpi"><div style="font-size: 12px; color: #5B6270">リンクのクリック</div><div style="margin-top: 4px; font-size: 26px; font-weight: 700">1,140</div><div style="font-size: 12px; color: #5B6270">サンプル</div></div>
+<div class="kpi"><div style="font-size: 12px; color: #5B6270">投稿数（配信先ごと）</div><div style="margin-top: 4px; font-size: 26px; font-weight: 700">24</div><div style="font-size: 12px; color: #5B6270">うち臨時投稿 2</div></div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 16px; align-items: flex-start">
+<section style="flex: 1 1 380px; background: #fff; border: 1px solid #E3E6EB; border-radius: 12px; padding: 16px 20px">
+<h2 style="margin: 0; font-size: 15px">配信先別のエンゲージメント率</h2>
+<p style="margin: 4px 0 16px; font-size: 12px; color: #5B6270">（いいね＋保存＋シェア＋コメント）÷ 表示回数 ・ サンプル</p>
+<div id="bars"></div>
+</section>
+
+<section style="flex: 1 1 380px; background: #fff; border: 1px solid #E3E6EB; border-radius: 12px; padding: 16px 20px">
+<h2 style="margin: 0 0 12px; font-size: 15px">反応が良かった投稿</h2>
+<table class="t">
+<thead>
+<tr>
+<th scope="col" style="width: 46%">投稿</th>
+<th scope="col" style="width: 22%">配信先</th>
+<th scope="col" style="width: 16%">目的</th>
+<th scope="col" style="width: 16%">反応率</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>点灯の瞬間（12/23）</td><td>TikTok 公式</td><td>来場促進</td><td style="font-weight: 500">7.4%</td></tr>
+<tr><td>応募キャンペーン告知</td><td>Instagram 公式</td><td>応募促進</td><td style="font-weight: 500">6.2%</td></tr>
+<tr><td>開幕前日の告知</td><td>Instagram 公式</td><td>認知</td><td style="font-weight: 500">5.1%</td></tr>
+</tbody>
+</table>
+</section>
+</div>
+
+<section style="margin-top: 16px; background: #fff; border: 1px solid #E3E6EB; border-radius: 12px; padding: 16px 20px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline">
+<h2 style="margin: 0; font-size: 15px">AIの改善案</h2>
+<span style="font-size: 12px; color: #5B6270">採用した案は運用ルールになり、次回のスケジュール案と下書きに反映されます</span>
+</div>
+<div id="ideas" style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px"></div>
+<div style="margin-top: 16px; font-size: 13px; color: #3B4150">有効な運用ルール 2件：「告知は開催の7日前と前日に出す」「Instagram はハッシュタグを10個以内」 <a href="#">一覧を見る</a></div>
+</section>
+</main>
+</div>
+<script>
+const data = [['TikTok 公式', 6.1], ['Instagram 公式', 4.8], ['Instagram 施設', 3.2], ['X 公式', 1.9]];
+const bars = document.getElementById('bars');
+data.forEach(([label, v]) => {
+  const row = document.createElement('div'); row.className = 'bar'; row.title = label + '：' + v.toFixed(1) + '%（サンプル）';
+  row.style.cssText = 'display:flex;align-items:center;gap:12px;padding:7px 0';
+  const l = document.createElement('div'); l.style.cssText = 'width:110px;flex:none;font-size:13px'; l.textContent = label;
+  const track = document.createElement('div'); track.style.cssText = 'flex:1;height:18px';
+  const fill = document.createElement('div'); fill.className = 'fill'; fill.style.cssText = 'height:100%;background:#2350D8;border-radius:0 4px 4px 0;width:' + (v / 7 * 100) + '%';
+  track.append(fill);
+  const val = document.createElement('div'); val.style.cssText = 'width:44px;flex:none;text-align:right;font-size:13px;font-weight:500'; val.textContent = v.toFixed(1) + '%';
+  row.append(l, track, val); bars.append(row);
+});
+const ideasData = [
+  ['来場促進のストーリーズを 12:00 から 18:00 に移す', 'ストーリーズの閲覧は18〜20時に集中（サンプル）'],
+  ['X のキャンペーン投稿は毎回URLを本文に入れる', 'URL直貼りの投稿はクリックが約2倍（サンプル）'],
+  ['TikTok に週1本の動画枠を追加する', '点灯の瞬間の動画が全投稿で最も高い反応率（サンプル）']
+];
+const decided = {};
+function renderIdeas() {
+  const box = document.getElementById('ideas'); box.innerHTML = '';
+  ideasData.forEach(([title, why], k) => {
+    const st = decided[k];
+    const card = document.createElement('div');
+    card.style.cssText = 'flex:1 1 280px;border-radius:10px;padding:14px;border:1px solid ' + (st === 'yes' ? '#15803D' : '#E3E6EB') + ';background:' + (st === 'yes' ? '#F3FBF5' : st === 'no' ? '#F6F7F9' : '#FFFFFF');
+    const t = document.createElement('div'); t.style.cssText = 'font-size:14px;font-weight:700;line-height:1.6'; t.textContent = title;
+    const w = document.createElement('div'); w.style.cssText = 'margin-top:6px;font-size:12px;color:#5B6270;line-height:1.6'; w.textContent = '根拠：' + why;
+    const act = document.createElement('div'); act.style.cssText = 'display:flex;gap:8px;margin-top:12px;align-items:center;flex-wrap:wrap';
+    [['採用', 'yes'], ['不採用', 'no']].forEach(([label, val]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.style.cssText = 'min-height:36px;font-size:13px'; b.textContent = label;
+      b.addEventListener('click', () => { decided[k] = val; renderIdeas(); }); act.append(b);
+    });
+    const s = document.createElement('span'); s.style.cssText = 'font-size:12px;font-weight:500;color:' + (st === 'yes' ? '#15803D' : '#5B6270');
+    s.textContent = st === 'yes' ? '採用 → 運用ルールに登録しました' : st === 'no' ? '不採用' : '未判断';
+    act.append(s); card.append(t, w, act); box.append(card);
+  });
+}
+renderIdeas();
+</script>
+</body>
+</html>

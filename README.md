@@ -1,0 +1,21 @@
+# PR投稿マネージャー（モックアップ）
+
+イベントの登録から投稿・レポートまでを1つのWebアプリで完結させる、PR業務効率化ツールの画面イメージです。
+実際の投稿・保存・AI連携は行いません。表示している数値はすべてサンプルです。
+
+## 画面
+
+| ファイル | 画面 |
+| --- | --- |
+| `docs/index.html` | ホーム（承認待ち・素材待ち・今日明日の投稿） |
+| `docs/event-new.html` | ① イベント登録（AIによる項目整理） |
+| `docs/posts.html` | 投稿管理タブ |
+| `docs/post-edit.html` | 投稿詳細・承認（媒体ごとの投稿文編集） |
+| `docs/schedule.html` | タイムスケジュールタブ |
+| `docs/production.html` | 制作リストタブ |
+| `docs/analytics.html` | アナリティクス・レポートタブ |
+| `docs/quick.html` | 臨時投稿 |
+
+## GitHub Pages での公開
+
+Settings › Pages › Build and deployment で、Source を「Deploy from a branch」、Branch を `main`、フォルダを `/docs` にして保存します。

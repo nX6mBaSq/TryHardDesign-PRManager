@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>投稿詳細・承認</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;font-family:'Noto Sans JP',system-ui,sans-serif;color:#16181D;background:#F6F7F9}
+a{color:#2350D8}a:hover{color:#163A9E}
+.nav{display:block;padding:10px 12px;border-radius:8px;color:#3B4150;text-decoration:none;font-size:14px}
+.nav:hover{background:#ECEEF2;color:#16181D}.nav.on{background:#EAF0FF;color:#2350D8;font-weight:700}
+.chip{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap;background:#F0F1F4;color:#3B4150}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-radius:8px;border:1px solid #D5D9E0;background:#fff;color:#16181D;font:inherit;font-size:14px;text-decoration:none;cursor:pointer;box-sizing:border-box}
+.btn:hover{background:#F6F7F9;color:#16181D}.btn.pri{background:#2350D8;border-color:#2350D8;color:#fff}.btn.pri:hover{background:#163A9E;color:#fff}
+.lbl{font-size:12px;color:#5B6270;margin:16px 0 4px}
+.mtab{min-height:44px;padding:6px 14px;border-radius:8px;font:inherit;font-size:13px;cursor:pointer;text-align:left}
+</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<div style="background:#16181D;color:#fff;font-size:12px;padding:6px 16px;text-align:center">画面イメージ用のモックアップです。実際の投稿・保存は行われません。</div>
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh">
+<aside style="flex: 1 1 200px; background: #fff; border-right: 1px solid #E3E6EB; padding: 20px 12px; box-sizing: border-box">
+<div style="font-weight: 700; font-size: 16px; padding: 0 12px 20px">PR投稿マネージャー</div>
+<nav style="display: flex; flex-direction: column; gap: 2px">
+<a class="nav" href="index.html">ホーム</a>
+<a class="nav on" href="posts.html">イベント</a>
+<a class="nav" href="event-new.html">イベント登録</a>
+<a class="nav" href="quick.html">臨時投稿</a>
+<a class="nav" href="#">設定</a>
+</nav>
+<div style="margin-top: 24px; padding: 0 12px; font-size: 12px; color: #5B6270">ログイン中：山田さん（投稿承認）</div>
+</aside>
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box">
+<div style="font-size: 13px; color: #5B6270"><a href="posts.html">Sennan Park Lightup ・ 投稿管理</a> / 投稿の詳細</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-top: 6px">
+<div>
+<h1 style="margin: 0; font-size: 24px">開幕前日の告知</h1>
+<p style="margin: 6px 0 0; font-size: 13px; color: #5B6270">12/22(火) 18:00 投稿予定 ・ 配信先 3 ・ 承認期限 12/22 15:00</p>
+</div>
+<span id="status" class="chip" style="background: #EAF0FF; color: #2350D8; font-size: 13px; padding: 4px 12px">承認待ち</span>
+</div>
+
+<div id="approvedMsg" hidden style="margin-top: 16px; padding: 12px 16px; border-radius: 8px; background: #EAF7EE; color: #15803D; font-size: 14px">承認しました。3つの配信先とも 12/22(火) 18:00 に自動で投稿されます。</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 20px; align-items: flex-start">
+<section style="flex: 1 1 240px; background: #fff; border: 1px solid #E3E6EB; border-radius: 12px; padding: 4px 16px 16px">
+<div class="lbl">目的 ・ 形式</div>
+<div style="font-size: 14px">認知 ・ フィード（X はポスト）</div>
+<div class="lbl">共通の要点（AIが下書きの元にする内容）</div>
+<div style="font-size: 14px; line-height: 1.7">12/23開幕。点灯16:00〜、入場無料。海辺の公園が冬の光に包まれる。キャンペーンは開幕後に告知。</div>
+<div class="lbl">使用素材</div>
+<div style="width: 100%; aspect-ratio: 4 / 5; max-height: 200px; border-radius: 8px; background: #E9ECF2; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #5B6270">会場写真・KV</div>
+<div style="margin-top: 6px; font-size: 12px; color: #5B6270">デザイン課が 12/21 に提出</div>
+<div class="lbl">作業・確認事項</div>
+<label style="display: flex; gap: 8px; font-size: 13px; padding: 4px 0"><input type="checkbox" checked> KVが最新版か確認</label>
+<label style="display: flex; gap: 8px; font-size: 13px; padding: 4px 0"><input type="checkbox"> 詳細URLを企画部に確認</label>
+<div class="lbl">履歴</div>
+<div style="font-size: 12px; color: #3B4150; line-height: 1.8">12/18 AIが下書きを作成<br>12/21 画像に合わせてAIが調整<br>12/21 山田さんが X 版を編集</div>
+</section>
+
+<section style="flex: 2 1 420px; min-width: 0; background: #fff; border: 1px solid #E3E6EB; border-radius: 12px; padding: 16px">
+<div style="font-size: 12px; color: #5B6270; margin-bottom: 8px">配信先ごとの投稿文</div>
+<div id="tabs" style="display: flex; flex-wrap: wrap; gap: 8px"></div>
+<label for="cap" style="display: block; margin-top: 16px; font-size: 12px; color: #5B6270"><span class="ml"></span> の投稿文</label>
+<textarea id="cap" style="margin-top: 6px; width: 100%; height: 210px; box-sizing: border-box; padding: 12px; border: 1px solid #D5D9E0; border-radius: 8px; font: inherit; font-size: 14px; line-height: 1.7; resize: vertical"></textarea>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 8px; font-size: 12px; color: #5B6270">
+<span><span id="count"></span> 文字</span>
+<button class="btn" type="button" style="min-height: 36px; font-size: 13px">共通の要点から作り直す</button>
+</div>
+<div style="margin-top: 16px; font-size: 12px; color: #5B6270">媒体ルールのチェック</div>
+<div id="checks"></div>
+</section>
+
+<section style="flex: 1 1 260px; background: #fff; border: 1px solid #E3E6EB; border-radius: 12px; padding: 16px">
+<div style="font-size: 12px; color: #5B6270; margin-bottom: 10px">プレビュー（<span class="ml"></span>）</div>
+<div style="border: 1px solid #E3E6EB; border-radius: 12px; overflow: hidden">
+<div style="display: flex; align-items: center; gap: 8px; padding: 10px 12px"><div style="width: 28px; height: 28px; border-radius: 50%; background: #D9DEE7"></div><span id="acct" style="font-size: 13px; font-weight: 700"></span></div>
+<div id="pvimg" style="aspect-ratio: 4 / 5; background: #E9ECF2; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #5B6270">会場写真・KV</div>
+<div style="padding: 12px; font-size: 13px; line-height: 1.7; white-space: pre-wrap" id="pvcap"></div>
+</div>
+</section>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 20px">
+<button class="btn" type="button">コメントを付けて差し戻す</button>
+<button class="btn pri" type="button" id="approve">3つの配信先をまとめて承認</button>
+</div>
+</main>
+</div>
+<script>
+const meta = {
+  ig: { media: 'Instagram', account: '公式', note: 'AI下書き', name: '[公式アカウント名]', ratio: '4 / 5' },
+  igf: { media: 'Instagram', account: '施設', note: 'AI下書き', name: '[施設アカウント名]', ratio: '4 / 5' },
+  x: { media: 'X', account: '公式', note: '手修正済み', name: '[公式アカウント名]', ratio: '16 / 9' }
+};
+const captions = {
+  ig: 'いよいよ明日12/23、Sennan Park Lightup が開幕。\n海辺の公園が冬の光に包まれます。\n\n点灯 16:00〜 ／ 入場無料\n詳しくはプロフィールのリンクから。\n\n#SennanParkLightup #泉南ロングパーク #イルミネーション #冬のおでかけ',
+  igf: '明日から園内がイルミネーション仕様に。\n夕方のお散歩にぴったりです。\n\n点灯 16:00〜（入場無料）\n@[公式アカウント] でも最新情報をお届けしています。\n\n#泉南ロングパーク',
+  x: '【明日開幕】Sennan Park Lightup 12/23〜\n点灯16:00〜・入場無料。海辺の公園が冬の光に包まれます。\n▶ https://[詳細URL]\n#SennanParkLightup'
+};
+const checksBy = {
+  ig: [['OK', 'URLはリンクにならないため「プロフィールのリンクから」に置き換え'], ['OK', 'ハッシュタグ 4個（ルール上限 10個）'], ['OK', '日時・料金がイベント情報と一致']],
+  igf: [['OK', 'アカウントルール：やわらかい口調、公式へのメンション'], ['OK', 'ハッシュタグ 1個'], ['OK', '日時・料金がイベント情報と一致']],
+  x: [['OK', '文字数が上限内'], ['OK', '詳細URLを直貼り'], ['要確認', '詳細URLがイベント情報に未入力です']]
+};
+let media = 'ig';
+const $ = (id) => document.getElementById(id);
+const cap = $('cap');
+function render() {
+  const m = meta[media];
+  $('tabs').innerHTML = '';
+  Object.keys(meta).forEach((k) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'mtab';
+    b.style.border = k === media ? '2px solid #2350D8' : '1px solid #D5D9E0';
+    b.style.background = k === media ? '#EAF0FF' : '#FFFFFF';
+    b.style.color = '#16181D';
+    const strong = document.createElement('span'); strong.style.fontWeight = '700'; strong.textContent = meta[k].media;
+    const note = document.createElement('span'); note.style.cssText = 'display:block;font-size:11px;color:#5B6270'; note.textContent = meta[k].note;
+    b.append(strong, ' ' + meta[k].account, note);
+    b.addEventListener('click', () => { media = k; render(); });
+    $('tabs').append(b);
+  });
+  document.querySelectorAll('.ml').forEach((el) => { el.textContent = m.media + ' ' + m.account; });
+  cap.value = captions[media];
+  $('acct').textContent = m.name;
+  $('pvimg').style.aspectRatio = m.ratio;
+  $('checks').innerHTML = '';
+  checksBy[media].forEach(([mark, text]) => {
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex;gap:8px;align-items:center;padding:6px 0;font-size:13px;border-bottom:1px solid #EEF0F3';
+    const chip = document.createElement('span'); chip.className = 'chip'; chip.textContent = mark;
+    chip.style.background = mark === 'OK' ? '#EAF7EE' : '#FFF4E5'; chip.style.color = mark === 'OK' ? '#15803D' : '#9A4A06';
+    row.append(chip, text);
+    $('checks').append(row);
+  });
+  updateText();
+}
+function updateText() { $('count').textContent = cap.value.length; $('pvcap').textContent = cap.value; }
+cap.addEventListener('input', () => { captions[media] = cap.value; updateText(); });
+$('approve').addEventListener('click', () => {
+  $('approvedMsg').hidden = false;
+  const s = $('status'); s.textContent = '予約済み'; s.style.background = '#EAF7EE'; s.style.color = '#15803D';
+});
+render();
+</script>
+</body>
+</html>
