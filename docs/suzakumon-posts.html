@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>朱雀門カルチャーナイト 投稿管理</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;font-family:'Noto Sans JP',system-ui,sans-serif;color:#16181D;background:#F6F7F9}
+a{color:#2350D8}a:hover{color:#163A9E}
+.nav{display:block;padding:10px 12px;border-radius:8px;color:#3B4150;text-decoration:none;font-size:14px}
+.nav:hover{background:#ECEEF2;color:#16181D}.nav.on{background:#EAF0FF;color:#2350D8;font-weight:700}
+.tab{padding:12px 2px;margin-right:28px;color:#5B6270;text-decoration:none;font-size:14px;border-bottom:2px solid transparent}
+.tab:hover{color:#16181D}.tab.on{color:#16181D;font-weight:700;border-bottom-color:#2350D8}
+.chip{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap;background:#F0F1F4;color:#3B4150}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-radius:8px;border:1px solid #D5D9E0;background:#fff;color:#16181D;font:inherit;font-size:14px;text-decoration:none;cursor:pointer;box-sizing:border-box}
+.btn:hover{background:#F6F7F9;color:#16181D}.btn.pri{background:#2350D8;border-color:#2350D8;color:#fff}.btn.pri:hover{background:#163A9E;color:#fff}
+.sel{min-height:40px;padding:0 12px;border-radius:8px;border:1px solid #D5D9E0;background:#fff;font:inherit;font-size:13px;color:#16181D}
+.t{width:100%;min-width:980px;border-collapse:separate;border-spacing:0;overflow:clip;font-size:13px;background:#fff;border:1px solid #E3E6EB;border-radius:12px}
+.t th{text-align:left;font-weight:500;color:#5B6270;background:#FAFBFC;padding:10px 12px;border-bottom:1px solid #E3E6EB;white-space:nowrap}
+.t td{padding:12px;border-bottom:1px solid #EEF0F3;vertical-align:top}
+.t tbody tr:last-child td{border-bottom:0}
+</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<div style="background:#16181D;color:#fff;font-size:12px;padding:6px 16px;text-align:center">画面イメージ用のモックアップです。実際の投稿・保存は行われません。</div>
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh">
+<aside style="flex: 1 1 200px; background: #fff; border-right: 1px solid #E3E6EB; padding: 20px 12px; box-sizing: border-box">
+<div style="font-weight: 700; font-size: 16px; padding: 0 12px 20px">PR投稿マネージャー</div>
+<nav style="display: flex; flex-direction: column; gap: 2px">
+<a class="nav" href="index.html">ホーム</a>
+<a class="nav on" href="posts.html">イベント</a>
+<a class="nav" href="event-new.html">イベント登録</a>
+<a class="nav" href="quick.html">臨時投稿</a>
+<a class="nav" href="#">設定</a>
+</nav>
+<div style="margin-top: 24px; padding: 0 12px; font-size: 12px; color: #5B6270">ログイン中：山田さん（投稿承認）</div>
+</aside>
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box">
+<div style="font-size: 13px; color: #5B6270"><a href="index.html">イベント</a> / 朱雀門カルチャーナイト</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-top: 6px">
+<div>
+<h1 style="margin: 0; display: flex; align-items: center; gap: 10px; font-size: 24px"><span style="width: 12px; height: 12px; border-radius: 50%; background: #7048C4; flex: none"></span>朱雀門カルチャーナイト</h1>
+<p style="margin: 6px 0 0; font-size: 13px; color: #5B6270">開催 [開催日] ・ 会場 [会場] ・ チケット販売 12/23〜</p>
+</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
+<span class="chip" style="background: #EAF0FF; color: #2350D8">スケジュール確認中（未確定）</span>
+<a class="btn" href="event-new.html">イベント情報</a>
+<button class="btn pri" type="button">スケジュールを確定</button>
+</div>
+</div>
+<nav style="display: flex; flex-wrap: wrap; border-bottom: 1px solid #E3E6EB; margin-top: 20px">
+<a class="tab on" href="posts.html">投稿管理</a>
+<span class="tab" aria-disabled="true" style="color: #8A909C; cursor: not-allowed">タイムスケジュール</span>
+<span class="tab" aria-disabled="true" style="color: #8A909C; cursor: not-allowed">制作リスト</span>
+<span class="tab" aria-disabled="true" style="color: #8A909C; cursor: not-allowed">アナリティクス・レポート</span>
+</nav>
+<p style="margin: 8px 0 0; font-size: 12px; color: #5B6270">このイベントのタイムスケジュール・制作リスト・アナリティクスは、モックアップでは省略しています（画面の構成は Sennan Park Lightup と同じです）。</p>
+
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 20px; align-items: center">
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<label style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #5B6270">媒体<select class="sel"><option>すべて</option><option>Instagram</option><option>X</option><option>TikTok</option></select></label>
+<label style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #5B6270">アカウント<select class="sel"><option>すべて</option><option>公式</option><option>施設</option></select></label>
+<label style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #5B6270">目的<select class="sel"><option>すべて</option><option>認知</option><option>来場促進</option><option>応募促進</option></select></label>
+<label style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #5B6270">状態<select class="sel"><option>すべて</option><option>承認待ち</option><option>画像待ち</option><option>下書き</option><option>予約済み</option></select></label>
+</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<button class="btn" type="button">CSVで書き出す</button>
+<button class="btn pri" type="button">＋ 投稿枠を追加</button>
+</div>
+</div>
+<p style="margin: 12px 0; font-size: 13px; color: #5B6270">配信先ごとに1行 ・ 12件中 6件を表示 ・ 行をクリックすると投稿の詳細と承認画面が開きます</p>
+
+<div style="overflow-x: auto">
+<table class="t">
+<thead>
+<tr>
+<th scope="col" style="width: 11%">投稿日時</th>
+<th scope="col" style="width: 13%">媒体・アカウント</th>
+<th scope="col" style="width: 9%">形式</th>
+<th scope="col" style="width: 8%">目的</th>
+<th scope="col" style="width: 32%">キャプション</th>
+<th scope="col" style="width: 13%">使用素材</th>
+<th scope="col" style="width: 9%">状態</th>
+<th scope="col" style="width: 5%"><br></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="font-weight: 500">12/23(水)<br>12:00</td>
+<td><div>Instagram</div><div style="color: #5B6270">公式</div></td>
+<td>フィード</td>
+<td>認知</td>
+<td>朱雀門カルチャーナイトのチケット販売がスタートしました。詳しくはプロフィールのリンクから…</td>
+<td>キービジュアル</td>
+<td><span class="chip" style="background: #EAF7EE; color: #15803D">予約済み</span></td>
+<td><a href="post-edit.html">開く</a></td>
+</tr>
+<tr>
+<td style="font-weight: 500">12/23(水)<br>12:00</td>
+<td><div>X</div><div style="color: #5B6270">公式</div></td>
+<td>ポスト</td>
+<td>認知</td>
+<td>【チケット販売開始】朱雀門カルチャーナイト ▶ https://[チケットURL]</td>
+<td>キービジュアル</td>
+<td><span class="chip" style="background: #EAF7EE; color: #15803D">予約済み</span></td>
+<td><a href="post-edit.html">開く</a></td>
+</tr>
+<tr>
+<td style="font-weight: 500">12/24(木)<br>12:00</td>
+<td><div>Instagram</div><div style="color: #5B6270">公式</div></td>
+<td>フィード</td>
+<td>来場促進</td>
+<td>出演者の紹介 第1弾。[出演者名]さんの見どころをお届けします…</td>
+<td>出演者の写真</td>
+<td><span class="chip" style="background: #EAF0FF; color: #2350D8">承認待ち</span></td>
+<td><a href="post-edit.html">開く</a></td>
+</tr>
+<tr>
+<td style="font-weight: 500">12/24(木)<br>12:00</td>
+<td><div>X</div><div style="color: #5B6270">公式</div></td>
+<td>ポスト</td>
+<td>来場促進</td>
+<td>出演者紹介 第1弾は [出演者名] さん。@[出演者アカウント]</td>
+<td>出演者の写真</td>
+<td><span class="chip" style="background: #EAF0FF; color: #2350D8">承認待ち</span></td>
+<td><a href="post-edit.html">開く</a></td>
+</tr>
+<tr>
+<td style="font-weight: 500">[日付]<br>12:00</td>
+<td><div>Instagram</div><div style="color: #5B6270">公式</div></td>
+<td>フィード</td>
+<td>来場促進</td>
+<td>会場マップのご案内。当日のエリアと見どころをまとめました…</td>
+<td>会場マップ（新規）</td>
+<td><span class="chip" style="background: #FFF4E5; color: #9A4A06">画像待ち</span></td>
+<td><a href="post-edit.html">開く</a></td>
+</tr>
+<tr>
+<td style="font-weight: 500">[日付]<br>19:00</td>
+<td><div>TikTok</div><div style="color: #5B6270">公式</div></td>
+<td>動画</td>
+<td>認知</td>
+<td>夜の朱雀門をお届け #朱雀門カルチャーナイト</td>
+<td>既存素材を流用</td>
+<td><span class="chip">下書き</span></td>
+<td><a href="post-edit.html">開く</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</main>
+</div>
+</body>
+</html>
