@@ -8,6 +8,7 @@
 | ファイル | 画面 |
 | --- | --- |
 | `docs/index.html` | ホーム（承認待ち・素材待ち・今日明日の投稿） |
+| `docs/events.html` | イベント一覧 |
 | `docs/event-new.html` | ① イベント登録（AIによる項目整理） |
 | `docs/posts.html` | 投稿管理タブ（Sennan Park Lightup） |
 | `docs/suzakumon-posts.html` | 投稿管理タブ（朱雀門カルチャーナイト） |
