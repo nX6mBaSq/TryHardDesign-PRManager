@@ -17,9 +17,6 @@ a{color:#2350D8}a:hover{color:#163A9E}
 .sh{display:flex;align-items:center;margin:20px 0 8px;font-size:14px;font-weight:700;color:#16181D}
 .sn{display:inline-flex;flex:none;width:22px;height:22px;border-radius:50%;background:#16181D;color:#fff;font-size:12px;font-weight:700;align-items:center;justify-content:center;margin-right:8px}
 .sub{margin:0 0 8px;font-size:12px;line-height:1.6;color:#5B6270}
-.fs{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 4px;border-radius:999px;font-size:13px}
-.fn{display:inline-flex;width:22px;height:22px;border-radius:50%;align-items:center;justify-content:center;font-size:12px;font-weight:700;box-sizing:border-box}
-.fa{color:#C9CED6;font-size:14px}
 .tc{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border:1px solid #E3E6EB;border-radius:8px;font-size:13px;cursor:pointer}
 .tc:has(input:checked){border-color:#2350D8;background:#F5F8FF}
 .tc input{margin:3px 0 0}.tc b{display:block}.tc small{display:block;margin-top:2px;font-size:12px;color:#5B6270}
@@ -48,18 +45,6 @@ a{color:#2350D8}a:hover{color:#163A9E}
 <main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box">
 <h1 style="margin: 0; font-size: 24px">臨時投稿</h1>
 <p style="margin: 6px 0 0; font-size: 14px; color: #5B6270">画像や動画と文章作成の依頼を入れると、AIがすぐに媒体ごとの投稿文（ストーリーズの文字入れを含む）を作ります。承認されると自動で投稿されます。</p>
-<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; padding: 10px 14px; background: #fff; border: 1px solid #E3E6EB; border-radius: 12px; align-items: center">
-<span style="font-size: 12px; font-weight: 700; color: #3B4150; margin-right: 4px">投稿までの流れ</span>
-<span class="fs" style="{{f1}}"><span class="fn" style="{{fn1}}">{{n1}}</span>素材と依頼を入れる</span>
-<span class="fa">›</span>
-<span class="fs" style="{{f2}}"><span class="fn" style="{{fn2}}">{{n2}}</span>AIが投稿文を作る</span>
-<span class="fa">›</span>
-<span class="fs" style="{{f3}}"><span class="fn" style="{{fn3}}">{{n3}}</span>確認・修正する</span>
-<span class="fa">›</span>
-<span class="fs" style="{{f4}}"><span class="fn" style="{{fn4}}">{{n4}}</span>山田さんが承認</span>
-<span class="fa">›</span>
-<span class="fs" style="{{f5}}"><span class="fn" style="{{fn5}}">{{n5}}</span>自動で投稿</span>
-</div>
 
 <div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 20px; align-items: flex-start">
 <section style="flex: 1 1 320px; background: #fff; border: 1px solid #E3E6EB; border-radius: 12px; padding: 4px 16px 16px">
@@ -301,16 +286,6 @@ pickStyle(n, time, ai) {
 const on = this.state.when === 'at' && this.state.date === this.dayStr(n) && this.state.time === time;
 return 'min-height: 32px; padding: 0 10px; border-radius: 999px; font: inherit; font-size: 13px; cursor: pointer; border: 1px solid ' + (on || ai ? '#2350D8' : '#D5D9E0') + '; background: ' + (on ? '#2350D8' : '#fff') + '; color: ' + (on ? '#fff' : ai ? '#2350D8' : '#16181D');
 }
-flowVals(cur) {
-const v = {};
-for (let i = 1; i <= 5; i++) {
-const done = i < cur, now = i === cur;
-v['f' + i] = 'background: ' + (now ? '#EAF0FF' : 'transparent') + '; color: ' + (now ? '#2350D8' : done ? '#16181D' : '#8A919E') + '; font-weight: ' + (now ? '700' : '400');
-v['fn' + i] = done || now ? 'background: #2350D8; color: #fff' : 'border: 1px solid #C9CED6; color: #8A919E';
-v['n' + i] = done ? '✓' : String(i);
-}
-return v;
-}
 exStyle(i) {
 const on = this.state.prompt === this.examples[i];
 return 'border: 1px solid ' + (on ? '#2350D8' : '#D5D9E0') + '; background: ' + (on ? '#EAF0FF' : '#fff') + '; color: ' + (on ? '#2350D8' : '#3B4150');
@@ -338,7 +313,7 @@ const ttNeedsVideo = t.tt && !video;
 const blocked = noTarget || ttNeedsVideo || (at && (past || !label));
 const whenText = at ? (label ? '承認されると ' + label + ' に自動で投稿' : '投稿日時を選んでください') : '承認されるとすぐに自動で投稿';
 const blockMsg = noTarget ? '投稿先を 1 つ以上選んでください' : ttNeedsVideo ? 'TikTok には動画が必要です（3 を確認）' : at && !label ? '投稿日時を選んでください（4 を確認）' : past ? '投稿の時刻が過ぎています（4 を確認）' : '';
-return Object.assign(this.flowVals(st === 'empty' ? 1 : sent ? 4 : 3), {
+return Object.assign({}, {
 prompt: this.state.prompt,
 onPrompt: (e) => this.edit({ prompt: e.target.value }),
 ex1: () => this.edit({ prompt: this.examples[0] }),
