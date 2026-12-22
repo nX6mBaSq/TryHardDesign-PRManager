@@ -21,3 +21,5 @@
 ## GitHub Pages での公開
 
 Settings › Pages › Build and deployment で、Source を「Deploy from a branch」、Branch を `main`、フォルダを `/docs` にして保存します。
+
+Pages の公開元をルート（`/`）にしている場合も、ルートの `index.html` から `docs/` のモックアップへ自動で移動します。
