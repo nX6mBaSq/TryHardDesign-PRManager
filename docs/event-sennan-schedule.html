@@ -45,10 +45,10 @@ a{color:#2350D8}a:hover{color:#163A9E}
 </div>
 </div>
 <nav style="display: flex; flex-wrap: wrap; border-bottom: 1px solid #E3E6EB; margin-top: 20px">
-<a class="tab" href="posts.html">投稿管理</a>
-<a class="tab on" href="schedule.html">タイムスケジュール</a>
-<a class="tab" href="production.html">制作リスト</a>
-<a class="tab" href="analytics.html">アナリティクス・レポート</a>
+<a class="tab" href="event-sennan.html">投稿管理</a>
+<a class="tab on" href="event-sennan-schedule.html">タイムスケジュール</a>
+<a class="tab" href="event-sennan-production.html">制作リスト</a>
+<a class="tab" href="event-sennan-analytics.html">アナリティクス・レポート</a>
 </nav>
 
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 20px; align-items: center">
@@ -60,7 +60,7 @@ a{color:#2350D8}a:hover{color:#163A9E}
 </div>
 </div>
 
-<div style="margin-top: 16px; padding: 12px 16px; border-radius: 8px; background: #FFF4E5; color: #7A3A04; font-size: 13px">確定後に2件の投稿が変更されました。変更された投稿は再承認に回ります。 <a href="posts.html" style="color: #7A3A04">変更内容を見る</a></div>
+<div style="margin-top: 16px; padding: 12px 16px; border-radius: 8px; background: #FFF4E5; color: #7A3A04; font-size: 13px">確定後に2件の投稿が変更されました。変更された投稿は再承認に回ります。 <a href="event-sennan.html" style="color: #7A3A04">変更内容を見る</a></div>
 
 <div style="margin-top: 16px; background: #fff; border: 1px solid #E3E6EB; border-radius: 12px; padding: 14px 16px">
 <div style="font-size: 12px; color: #5B6270">期間</div>
@@ -80,7 +80,7 @@ a{color:#2350D8}a:hover{color:#163A9E}
 </div>
 <script>
 const P = (time, media, title) => ({ time, media, title, href: 'post-edit.html', bg: '#F0F3F9', fg: '#16181D' });
-const D = (title) => ({ time: '期限', media: '素材', title, href: 'production.html', bg: '#FFF4E5', fg: '#7A3A04' });
+const D = (title) => ({ time: '期限', media: '素材', title, href: 'event-sennan-production.html', bg: '#FFF4E5', fg: '#7A3A04' });
 const raw = [
   ['12/21', null, [D('開幕前日告知のKV')]],
   ['12/22', null, [P('18:00', 'IG公式・IG施設・X', '開幕前日の告知'), P('18:30', 'IGストーリーズ', 'フィードをシェア')]],

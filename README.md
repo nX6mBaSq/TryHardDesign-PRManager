@@ -10,12 +10,12 @@
 | `docs/index.html` | ホーム（承認待ち・素材待ち・今日明日の投稿） |
 | `docs/events.html` | イベント一覧 |
 | `docs/event-new.html` | ① イベント登録（AIによる項目整理） |
-| `docs/posts.html` | 投稿管理タブ（Sennan Park Lightup） |
-| `docs/suzakumon-posts.html` | 投稿管理タブ（朱雀門カルチャーナイト） |
+| `docs/event-sennan.html` | 投稿管理タブ（Sennan Park Lightup） |
+| `docs/event-suzakumon.html` | 投稿管理タブ（朱雀門カルチャーナイト） |
 | `docs/post-edit.html` | 投稿詳細・承認（媒体ごとの投稿文編集） |
-| `docs/schedule.html` | タイムスケジュールタブ |
-| `docs/production.html` | 制作リストタブ |
-| `docs/analytics.html` | アナリティクス・レポートタブ |
+| `docs/event-sennan-schedule.html` | タイムスケジュールタブ |
+| `docs/event-sennan-production.html` | 制作リストタブ |
+| `docs/event-sennan-analytics.html` | アナリティクス・レポートタブ |
 | `docs/quick.html` | 臨時投稿 |
 
 ## GitHub Pages での公開

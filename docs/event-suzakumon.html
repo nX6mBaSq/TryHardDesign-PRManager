@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>投稿管理</title>
+<title>朱雀門カルチャーナイト 投稿管理</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;display=swap">
 <style>
 body{margin:0;font-family:'Noto Sans JP',system-ui,sans-serif;color:#16181D;background:#F6F7F9}
@@ -37,23 +37,25 @@ a{color:#2350D8}a:hover{color:#163A9E}
 <div style="margin-top: 24px; padding: 0 12px; font-size: 12px; color: #5B6270">ログイン中：山田さん（投稿承認）</div>
 </aside>
 <main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box">
-<div style="font-size: 13px; color: #5B6270"><a href="events.html">イベント</a> / Sennan Park Lightup</div>
+<div style="font-size: 13px; color: #5B6270"><a href="events.html">イベント</a> / 朱雀門カルチャーナイト</div>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-top: 6px">
 <div>
-<h1 style="margin: 0; font-size: 24px">Sennan Park Lightup</h1>
-<p style="margin: 6px 0 0; font-size: 13px; color: #5B6270">開幕 12/23(水) ・ 点灯 16:00〜 ・ 入場無料 ・ 応募キャンペーン 〜2/14</p>
+<h1 style="margin: 0; display: flex; align-items: center; gap: 10px; font-size: 24px"><span style="width: 12px; height: 12px; border-radius: 50%; background: #7048C4; flex: none"></span>朱雀門カルチャーナイト</h1>
+<p style="margin: 6px 0 0; font-size: 13px; color: #5B6270">開催 [開催日] ・ 会場 [会場] ・ チケット販売 12/23〜</p>
 </div>
 <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
-<span class="chip" style="background: #EAF7EE; color: #15803D">スケジュール確定済み（12/18 企画部）</span>
+<span class="chip" style="background: #EAF0FF; color: #2350D8">スケジュール確認中（未確定）</span>
 <a class="btn" href="event-new.html">イベント情報</a>
+<button class="btn pri" type="button">スケジュールを確定</button>
 </div>
 </div>
 <nav style="display: flex; flex-wrap: wrap; border-bottom: 1px solid #E3E6EB; margin-top: 20px">
-<a class="tab on" href="posts.html">投稿管理</a>
-<a class="tab" href="schedule.html">タイムスケジュール</a>
-<a class="tab" href="production.html">制作リスト</a>
-<a class="tab" href="analytics.html">アナリティクス・レポート</a>
+<a class="tab on" href="event-sennan.html">投稿管理</a>
+<span class="tab" aria-disabled="true" style="color: #8A909C; cursor: not-allowed">タイムスケジュール</span>
+<span class="tab" aria-disabled="true" style="color: #8A909C; cursor: not-allowed">制作リスト</span>
+<span class="tab" aria-disabled="true" style="color: #8A909C; cursor: not-allowed">アナリティクス・レポート</span>
 </nav>
+<p style="margin: 8px 0 0; font-size: 12px; color: #5B6270">このイベントのタイムスケジュール・制作リスト・アナリティクスは、モックアップでは省略しています（画面の構成は Sennan Park Lightup と同じです）。</p>
 
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 20px; align-items: center">
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
@@ -67,7 +69,7 @@ a{color:#2350D8}a:hover{color:#163A9E}
 <button class="btn pri" type="button">＋ 投稿枠を追加</button>
 </div>
 </div>
-<p style="margin: 12px 0; font-size: 13px; color: #5B6270">配信先ごとに1行 ・ 24件中 8件を表示 ・ 行をクリックすると投稿の詳細と承認画面が開きます</p>
+<p style="margin: 12px 0; font-size: 13px; color: #5B6270">配信先ごとに1行 ・ 12件中 6件を表示 ・ 行をクリックすると投稿の詳細と承認画面が開きます</p>
 
 <div style="overflow-x: auto">
 <table class="t">
@@ -85,82 +87,62 @@ a{color:#2350D8}a:hover{color:#163A9E}
 </thead>
 <tbody>
 <tr>
-<td style="font-weight: 500">12/22(火)<br>18:00</td>
+<td style="font-weight: 500">12/23(水)<br>12:00</td>
 <td><div>Instagram</div><div style="color: #5B6270">公式</div></td>
 <td>フィード</td>
 <td>認知</td>
-<td>いよいよ明日12/23、海辺の公園が冬の光に包まれます。点灯16:00〜／入場無料。詳しくはプロフィールのリンクから…</td>
-<td>会場写真・KV</td>
-<td><span class="chip" style="background: #EAF0FF; color: #2350D8">承認待ち</span></td>
-<td><a href="post-edit.html">開く</a></td>
-</tr>
-<tr>
-<td style="font-weight: 500">12/22(火)<br>18:00</td>
-<td><div>Instagram</div><div style="color: #5B6270">施設</div></td>
-<td>フィード</td>
-<td>認知</td>
-<td>明日から園内がイルミネーション仕様に。夕方の散歩にぴったりです…</td>
-<td>会場写真・KV</td>
-<td><span class="chip" style="background: #EAF0FF; color: #2350D8">承認待ち</span></td>
-<td><a href="post-edit.html">開く</a></td>
-</tr>
-<tr>
-<td style="font-weight: 500">12/22(火)<br>18:00</td>
-<td><div>X</div><div style="color: #5B6270">公式</div></td>
-<td>ポスト</td>
-<td>認知</td>
-<td>【明日開幕】点灯16:00〜・入場無料。▶ https://[詳細URL] #SennanParkLightup</td>
-<td>会場写真・KV</td>
-<td><span class="chip" style="background: #EAF0FF; color: #2350D8">承認待ち</span></td>
-<td><a href="post-edit.html">開く</a></td>
-</tr>
-<tr>
-<td style="font-weight: 500">12/22(火)<br>18:30</td>
-<td><div>Instagram</div><div style="color: #5B6270">公式</div></td>
-<td>ストーリーズ</td>
-<td>認知</td>
-<td>フィード投稿をシェア：「明日開幕！タップで詳細をチェック」</td>
-<td>既存素材を流用</td>
-<td><span class="chip">下書き</span></td>
-<td><a href="post-edit.html">開く</a></td>
-</tr>
-<tr>
-<td style="font-weight: 500">12/23(水)<br>16:00</td>
-<td><div>Instagram</div><div style="color: #5B6270">公式</div></td>
-<td>ストーリーズ</td>
-<td>来場促進</td>
-<td>本日16:00点灯スタート。今夜からイルミネーションをお楽しみいただけます</td>
-<td>点灯初日の写真（新規）</td>
-<td><span class="chip" style="background: #FFF4E5; color: #9A4A06">画像待ち</span></td>
-<td><a href="post-edit.html">開く</a></td>
-</tr>
-<tr>
-<td style="font-weight: 500">12/23(水)<br>19:00</td>
-<td><div>TikTok</div><div style="color: #5B6270">公式</div></td>
-<td>動画</td>
-<td>来場促進</td>
-<td>点灯の瞬間をお届け #イルミネーション #泉南</td>
-<td>点灯の瞬間の動画（新規）</td>
-<td><span class="chip" style="background: #FFF4E5; color: #9A4A06">動画待ち</span></td>
-<td><a href="post-edit.html">開く</a></td>
-</tr>
-<tr>
-<td style="font-weight: 500">12/25(金)<br>12:00</td>
-<td><div>Instagram</div><div style="color: #5B6270">公式</div></td>
-<td>ストーリーズ</td>
-<td>来場促進</td>
-<td>今週末は入場無料のイルミネーションへ。<div style="margin-top: 4px"><span class="chip">繰り返し：毎週金曜</span></div></td>
-<td>既存素材を流用</td>
+<td>朱雀門カルチャーナイトのチケット販売がスタートしました。詳しくはプロフィールのリンクから…</td>
+<td>キービジュアル</td>
 <td><span class="chip" style="background: #EAF7EE; color: #15803D">予約済み</span></td>
 <td><a href="post-edit.html">開く</a></td>
 </tr>
 <tr>
-<td style="font-weight: 500">12/27(日)<br>12:00</td>
+<td style="font-weight: 500">12/23(水)<br>12:00</td>
 <td><div>X</div><div style="color: #5B6270">公式</div></td>
 <td>ポスト</td>
-<td>応募促進</td>
-<td>応募キャンペーン開催中！賞品総額10万円。応募は2/14まで ▶ https://[キャンペーンURL]</td>
-<td>キャンペーン告知画像（新規）</td>
+<td>認知</td>
+<td>【チケット販売開始】朱雀門カルチャーナイト ▶ https://[チケットURL]</td>
+<td>キービジュアル</td>
+<td><span class="chip" style="background: #EAF7EE; color: #15803D">予約済み</span></td>
+<td><a href="post-edit.html">開く</a></td>
+</tr>
+<tr>
+<td style="font-weight: 500">12/24(木)<br>12:00</td>
+<td><div>Instagram</div><div style="color: #5B6270">公式</div></td>
+<td>フィード</td>
+<td>来場促進</td>
+<td>出演者の紹介 第1弾。[出演者名]さんの見どころをお届けします…</td>
+<td>出演者の写真</td>
+<td><span class="chip" style="background: #EAF0FF; color: #2350D8">承認待ち</span></td>
+<td><a href="post-edit.html">開く</a></td>
+</tr>
+<tr>
+<td style="font-weight: 500">12/24(木)<br>12:00</td>
+<td><div>X</div><div style="color: #5B6270">公式</div></td>
+<td>ポスト</td>
+<td>来場促進</td>
+<td>出演者紹介 第1弾は [出演者名] さん。@[出演者アカウント]</td>
+<td>出演者の写真</td>
+<td><span class="chip" style="background: #EAF0FF; color: #2350D8">承認待ち</span></td>
+<td><a href="post-edit.html">開く</a></td>
+</tr>
+<tr>
+<td style="font-weight: 500">[日付]<br>12:00</td>
+<td><div>Instagram</div><div style="color: #5B6270">公式</div></td>
+<td>フィード</td>
+<td>来場促進</td>
+<td>会場マップのご案内。当日のエリアと見どころをまとめました…</td>
+<td>会場マップ（新規）</td>
+<td><span class="chip" style="background: #FFF4E5; color: #9A4A06">画像待ち</span></td>
+<td><a href="post-edit.html">開く</a></td>
+</tr>
+<tr>
+<td style="font-weight: 500">[日付]<br>19:00</td>
+<td><div>TikTok</div><div style="color: #5B6270">公式</div></td>
+<td>動画</td>
+<td>認知</td>
+<td>夜の朱雀門をお届け #朱雀門カルチャーナイト</td>
+<td>既存素材を流用</td>
 <td><span class="chip">下書き</span></td>
 <td><a href="post-edit.html">開く</a></td>
 </tr>
