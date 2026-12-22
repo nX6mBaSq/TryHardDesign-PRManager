@@ -50,8 +50,24 @@ a{color:#2350D8}a:hover{color:#163A9E}
 </div>
 <span class="lbl">投稿のタイミング</span>
 <div style="display: flex; flex-wrap: wrap; gap: 4px 16px">
-<label class="opt"><input type="radio" name="when" checked> 承認されたらすぐ</label>
-<label class="opt"><input type="radio" name="when"> 時刻を指定</label>
+<label class="opt"><input type="radio" name="when" id="whenNow" checked> 承認されたらすぐ</label>
+<label class="opt"><input type="radio" name="when" id="whenAt"> 時刻を指定</label>
+</div>
+<div id="schedBox" hidden><div style="margin-top: 8px; padding: 12px; border: 1px solid #C9D6F5; background: #F5F8FF; border-radius: 10px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<label style="flex: 1 1 150px; font-size: 12px; color: #3B4150">日付<input id="sdate" type="date" style="display: block; margin-top: 4px; width: 100%; min-height: 40px; box-sizing: border-box; padding: 0 10px; border: 1px solid #D5D9E0; border-radius: 8px; font: inherit; font-size: 14px; background: #fff"></label>
+<label style="flex: 1 1 110px; font-size: 12px; color: #3B4150">時刻<input id="stime" type="time" step="300" style="display: block; margin-top: 4px; width: 100%; min-height: 40px; box-sizing: border-box; padding: 0 10px; border: 1px solid #D5D9E0; border-radius: 8px; font: inherit; font-size: 14px; background: #fff"></label>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px">
+<button class="pick" type="button" data-pick="1 07:30" style="min-height: 32px; padding: 0 10px; border: 1px solid #2350D8; border-radius: 999px; background: #fff; color: #2350D8; font: inherit; font-size: 13px; cursor: pointer">明日 7:30 ・ AIおすすめ</button>
+<button class="pick" type="button" data-pick="0 18:00" style="min-height: 32px; padding: 0 10px; border: 1px solid #D5D9E0; border-radius: 999px; background: #fff; color: #16181D; font: inherit; font-size: 13px; cursor: pointer">今日 18:00</button>
+<button class="pick" type="button" data-pick="1 12:00" style="min-height: 32px; padding: 0 10px; border: 1px solid #D5D9E0; border-radius: 999px; background: #fff; color: #16181D; font: inherit; font-size: 13px; cursor: pointer">明日 12:00</button>
+</div>
+<p style="margin: 8px 0 0; font-size: 12px; line-height: 1.6; color: #5B6270">AIのおすすめ理由：雨の日の朝、天気と予定を確認する時間帯に届きます。</p>
+<div id="pastWarn" hidden style="margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: #FDECEC; color: #A3271F; font-size: 13px">この時刻はすでに過ぎています。これから先の時刻を選んでください。</div>
+<label class="lbl" for="smiss" style="margin-top: 12px">指定時刻までに承認されなかったら</label>
+<select id="smiss" style="width: 100%; min-height: 40px; padding: 0 10px; border: 1px solid #D5D9E0; border-radius: 8px; font: inherit; font-size: 14px; background: #fff"><option>承認されたらすぐ投稿する</option><option>投稿を見送り、担当者に知らせる</option></select>
+</div>
 </div>
 <label class="lbl" for="ev">関連するイベント（任意）</label>
 <select id="ev" style="width: 100%; min-height: 40px; padding: 0 10px; border: 1px solid #D5D9E0; border-radius: 8px; font: inherit; font-size: 14px; background: #fff"><option>Sennan Park Lightup</option><option>なし</option></select>
@@ -82,10 +98,10 @@ a{color:#2350D8}a:hover{color:#163A9E}
 </div>
 </div>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 16px; align-items: center">
-<span style="font-size: 13px; color: #5B6270">承認者：山田さん ・ 承認されるとすぐに自動で投稿</span>
+<span style="font-size: 13px; color: #5B6270">承認者：山田さん ・ <span id="whenText">承認されるとすぐに自動で投稿</span></span>
 <div style="display: flex; gap: 8px; flex-wrap: wrap">
 <button class="btn" type="button" data-act="generate">作り直す</button>
-<button class="btn pri" type="button" data-act="send">承認を依頼する</button>
+<button class="btn pri" type="button" id="sendBtn" data-act="send">承認を依頼する</button>
 </div>
 </div>
 </div>
@@ -94,14 +110,57 @@ a{color:#2350D8}a:hover{color:#163A9E}
 </main>
 </div>
 <script>
-const st = document.getElementById('st');
-document.querySelectorAll('[data-act="generate"]').forEach((b) => b.addEventListener('click', () => {
-  document.getElementById('emptyBox').hidden = true; document.getElementById('genBox').hidden = false;
-  st.textContent = '下書き'; st.style.background = '#F0F1F4'; st.style.color = '#3B4150';
-}));
-document.querySelector('[data-act="send"]').addEventListener('click', () => {
-  st.textContent = '承認待ち（山田さんに通知済み）'; st.style.background = '#EAF0FF'; st.style.color = '#2350D8';
+const $ = (id) => document.getElementById(id);
+const st = $('st');
+const pad = (v) => String(v).padStart(2, '0');
+const dayStr = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+function label() {
+  const date = $('sdate').value, time = $('stime').value;
+  if (!date || !time) return '';
+  const [y, m, d] = date.split('-').map(Number);
+  const [h, mi] = time.split(':');
+  return m + '/' + d + '（' + '日月火水木金土'[new Date(y, m - 1, d).getDay()] + '）' + Number(h) + ':' + mi;
+}
+function setDraft() { st.textContent = '下書き'; st.style.background = '#F0F1F4'; st.style.color = '#3B4150'; }
+function update() {
+  const at = $('whenAt').checked;
+  const lb = label();
+  const past = at && !!lb && new Date($('sdate').value + 'T' + $('stime').value) < new Date();
+  $('schedBox').hidden = !at;
+  $('pastWarn').hidden = !past;
+  $('whenText').textContent = at ? (lb ? '承認されると ' + lb + ' に自動で投稿' : '投稿日時を選んでください') : '承認されるとすぐに自動で投稿';
+  $('sendBtn').disabled = at && (past || !lb);
+  $('sendBtn').style.opacity = $('sendBtn').disabled ? '0.45' : '';
+  $('sendBtn').style.cursor = $('sendBtn').disabled ? 'not-allowed' : '';
+  document.querySelectorAll('[data-pick]').forEach((b) => {
+    const [n, t] = b.dataset.pick.split(' ');
+    const on = at && $('sdate').value === dayStr(Number(n)) && $('stime').value === t;
+    b.style.background = on ? '#2350D8' : '#fff';
+    b.style.color = on ? '#fff' : (b.textContent.includes('AI') ? '#2350D8' : '#16181D');
+  });
+}
+function changed() { setDraft(); update(); }
+$('whenNow').addEventListener('change', changed);
+$('whenAt').addEventListener('change', () => {
+  if (!$('sdate').value) { $('sdate').value = dayStr(1); $('stime').value = '07:30'; }
+  changed();
 });
+$('sdate').addEventListener('input', changed);
+$('stime').addEventListener('input', changed);
+document.querySelectorAll('[data-pick]').forEach((b) => b.addEventListener('click', () => {
+  const [n, t] = b.dataset.pick.split(' ');
+  $('sdate').value = dayStr(Number(n)); $('stime').value = t; changed();
+}));
+document.querySelectorAll('[data-act="generate"]').forEach((b) => b.addEventListener('click', () => {
+  $('emptyBox').hidden = true; $('genBox').hidden = false; setDraft();
+}));
+$('sendBtn').addEventListener('click', () => {
+  if ($('sendBtn').disabled) return;
+  const lb = $('whenAt').checked ? label() : '';
+  st.textContent = '承認待ち（山田さんに通知済み）' + (lb ? '・' + lb + ' に予約' : '');
+  st.style.background = '#EAF0FF'; st.style.color = '#2350D8';
+});
+update();
 </script>
 </body>
 </html>
