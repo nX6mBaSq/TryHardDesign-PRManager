@@ -14,8 +14,12 @@ a{color:#2350D8}a:hover{color:#163A9E}
 .btn:hover{background:#F6F7F9;color:#16181D}.btn.pri{background:#2350D8;border-color:#2350D8;color:#fff}.btn.pri:hover{background:#163A9E;color:#fff}
 .lbl{display:block;margin:16px 0 6px;font-size:13px;color:#3B4150}
 .opt{display:flex;gap:6px;align-items:center;font-size:14px;min-height:32px}
+.fld{width:100%;min-height:40px;box-sizing:border-box;padding:0 10px;border:1px solid #D5D9E0;border-radius:8px;font:inherit;font-size:14px;background:#fff}
+.card{flex:1 1 260px;min-width:0;border:1px solid #E3E6EB;border-radius:10px;padding:12px;box-sizing:border-box}
+.ta{display:block;margin-top:8px;width:100%;height:170px;box-sizing:border-box;padding:10px;border:1px solid #D5D9E0;border-radius:8px;font:inherit;font-size:13px;line-height:1.7}
 </style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<style>html:not(.dc-ready) body{visibility:hidden}</style>
 </head>
 <body>
 <div style="background:#16181D;color:#fff;font-size:12px;padding:6px 16px;text-align:center">画面イメージ用のモックアップです。実際の投稿・保存は行われません。</div>
@@ -33,134 +37,298 @@ a{color:#2350D8}a:hover{color:#163A9E}
 </aside>
 <main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box">
 <h1 style="margin: 0; font-size: 24px">臨時投稿</h1>
-<p style="margin: 6px 0 0; font-size: 14px; color: #5B6270">画像と一言を投げると、AIがすぐに媒体ごとの投稿文を作ります。承認されると自動で投稿されます。</p>
+<p style="margin: 6px 0 0; font-size: 14px; color: #5B6270">画像や動画と一言を投げると、AIがすぐに媒体ごとの投稿文（ストーリーズの文字入れを含む）を作ります。承認されると自動で投稿されます。</p>
+
 
 <div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 20px; align-items: flex-start">
 <section style="flex: 1 1 320px; background: #fff; border: 1px solid #E3E6EB; border-radius: 12px; padding: 4px 16px 16px">
-<span class="lbl">画像</span>
-<div style="width: 100%; aspect-ratio: 4 / 3; border-radius: 8px; background: #E9ECF2; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #5B6270">画像をドロップ</div>
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; flex-wrap: wrap">
+<span class="lbl">画像・動画</span>
+<div style="display: flex; gap: 4px; align-items: center; font-size: 12px; color: #5B6270; margin-bottom: 6px">添付の例：
+<button type="button" class="seg" style="{{mImgStyle}}" onClick="{{mPickImage}}">画像</button>
+<button type="button" class="seg" style="{{mVidStyle}}" onClick="{{mPickVideo}}">動画</button>
+</div>
+</div>
+<sc-if value="{{mIsImage}}" hint-placeholder-val="{{ false }}">
+<div style="width: 100%; aspect-ratio: 4 / 3; border-radius: 8px; background: linear-gradient(160deg, #3A4A6B, #1E2A44); display: flex; align-items: flex-end; box-sizing: border-box; padding: 10px">
+<div style="background: rgba(255,255,255,.92); border-radius: 6px; padding: 6px 10px; font-size: 12px; line-height: 1.5; color: #16181D">rain_lightup.jpg<br><span style="color: #5B6270">画像 ・ 1080×1350（縦 4:5）</span></div>
+</div>
+</sc-if>
+<sc-if value="{{mIsVideo}}" hint-placeholder-val="{{ true }}">
+<div style="width: 100%; aspect-ratio: 4 / 3; border-radius: 8px; background: #11151F; display: flex; align-items: center; justify-content: center; gap: 14px; box-sizing: border-box; padding: 10px">
+<div style="height: 100%; aspect-ratio: 9 / 16; border-radius: 6px; background: linear-gradient(170deg, #4B3F7A, #1E2A44); display: flex; align-items: center; justify-content: center">
+<span style="display: flex; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.9); align-items: center; justify-content: center"><span style="margin-left: 4px; width: 0; height: 0; border-top: 8px solid transparent; border-bottom: 8px solid transparent; border-left: 13px solid #16181D"></span></span>
+</div>
+<div style="font-size: 12px; line-height: 1.7; color: #E9ECF2">rain_lightup.mp4<br><span style="color: #AEB5C2">動画 ・ 0:15<br>1080×1920（縦 9:16）<br>表紙：0:03 のフレーム（AIが選択）</span></div>
+</div>
+</sc-if>
+<p style="margin: 6px 0 0; font-size: 12px; color: #5B6270">JPG・PNG・MP4・MOV をドロップ（動画は 60 秒まで）</p>
 <label class="lbl" for="hint">一言</label>
 <textarea id="hint" style="width: 100%; height: 72px; box-sizing: border-box; padding: 10px 12px; border: 1px solid #D5D9E0; border-radius: 8px; font: inherit; font-size: 14px; line-height: 1.6">明日は雨予報だけど通常どおり点灯します、と伝えたい</textarea>
 <span class="lbl">投稿先</span>
 <div style="display: flex; flex-wrap: wrap; gap: 4px 16px">
-<label class="opt"><input type="checkbox" checked> Instagram 公式</label>
-<label class="opt"><input type="checkbox"> Instagram 施設</label>
-<label class="opt"><input type="checkbox" checked> X 公式</label>
-<label class="opt"><input type="checkbox"> TikTok 公式</label>
+<label class="opt"><input type="checkbox" checked="{{tIg}}" onChange="{{tgIg}}"> Instagram 公式（{{igKind}}）</label>
+<label class="opt"><input type="checkbox" checked="{{tIgs}}" onChange="{{tgIgs}}"> Instagram 公式（ストーリーズ）</label>
+<label class="opt"><input type="checkbox" checked="{{tIgf}}" onChange="{{tgIgf}}"> Instagram 施設（{{igKind}}）</label>
+<label class="opt"><input type="checkbox" checked="{{tX}}" onChange="{{tgX}}"> X 公式</label>
+<label class="opt"><input type="checkbox" checked="{{tTt}}" onChange="{{tgTt}}"> TikTok 公式</label>
 </div>
+<sc-if value="{{ttNeedsVideo}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: #FDECEC; color: #A3271F; font-size: 13px">TikTok は動画のみ投稿できます。動画を添付するか、TikTok を外してください。</div>
+</sc-if>
+<sc-if value="{{tIgs}}" hint-placeholder-val="{{ true }}">
+<div style="margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: #F0F1F4; color: #3B4150; font-size: 13px; line-height: 1.6">ストーリーズ：{{storyNote}}</div>
+</sc-if>
 <span class="lbl">投稿のタイミング</span>
 <div style="display: flex; flex-wrap: wrap; gap: 4px 16px">
-<label class="opt"><input type="radio" name="when" id="whenNow" checked> 承認されたらすぐ</label>
-<label class="opt"><input type="radio" name="when" id="whenAt"> 時刻を指定</label>
+<label class="opt"><input type="radio" name="when" checked="{{sNow}}" onChange="{{sPickNow}}"> 承認されたらすぐ</label>
+<label class="opt"><input type="radio" name="when" checked="{{sAt}}" onChange="{{sPickAt}}"> 時刻を指定</label>
 </div>
-<div id="schedBox" hidden><div style="margin-top: 8px; padding: 12px; border: 1px solid #C9D6F5; background: #F5F8FF; border-radius: 10px">
+<sc-if value="{{sAt}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 8px; padding: 12px; border: 1px solid #C9D6F5; background: #F5F8FF; border-radius: 10px">
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
-<label style="flex: 1 1 150px; font-size: 12px; color: #3B4150">日付<input id="sdate" type="date" style="display: block; margin-top: 4px; width: 100%; min-height: 40px; box-sizing: border-box; padding: 0 10px; border: 1px solid #D5D9E0; border-radius: 8px; font: inherit; font-size: 14px; background: #fff"></label>
-<label style="flex: 1 1 110px; font-size: 12px; color: #3B4150">時刻<input id="stime" type="time" step="300" style="display: block; margin-top: 4px; width: 100%; min-height: 40px; box-sizing: border-box; padding: 0 10px; border: 1px solid #D5D9E0; border-radius: 8px; font: inherit; font-size: 14px; background: #fff"></label>
+<label style="flex: 1 1 150px; font-size: 12px; color: #3B4150">日付<input type="date" value="{{sDate}}" onChange="{{sOnDate}}" class="fld" style="display: block; margin-top: 4px"></label>
+<label style="flex: 1 1 110px; font-size: 12px; color: #3B4150">時刻<input type="time" step="300" value="{{sTime}}" onChange="{{sOnTime}}" class="fld" style="display: block; margin-top: 4px"></label>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px">
-<button class="pick" type="button" data-pick="1 07:30" style="min-height: 32px; padding: 0 10px; border: 1px solid #2350D8; border-radius: 999px; background: #fff; color: #2350D8; font: inherit; font-size: 13px; cursor: pointer">明日 7:30 ・ AIおすすめ</button>
-<button class="pick" type="button" data-pick="0 18:00" style="min-height: 32px; padding: 0 10px; border: 1px solid #D5D9E0; border-radius: 999px; background: #fff; color: #16181D; font: inherit; font-size: 13px; cursor: pointer">今日 18:00</button>
-<button class="pick" type="button" data-pick="1 12:00" style="min-height: 32px; padding: 0 10px; border: 1px solid #D5D9E0; border-radius: 999px; background: #fff; color: #16181D; font: inherit; font-size: 13px; cursor: pointer">明日 12:00</button>
+<button class="pick" type="button" style="{{sP1Style}}" onClick="{{sPick1}}">明日 7:30 ・ AIおすすめ</button>
+<button class="pick" type="button" style="{{sP2Style}}" onClick="{{sPick2}}">今日 18:00</button>
+<button class="pick" type="button" style="{{sP3Style}}" onClick="{{sPick3}}">明日 12:00</button>
 </div>
 <p style="margin: 8px 0 0; font-size: 12px; line-height: 1.6; color: #5B6270">AIのおすすめ理由：雨の日の朝、天気と予定を確認する時間帯に届きます。</p>
-<div id="pastWarn" hidden style="margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: #FDECEC; color: #A3271F; font-size: 13px">この時刻はすでに過ぎています。これから先の時刻を選んでください。</div>
+<sc-if value="{{sPast}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: #FDECEC; color: #A3271F; font-size: 13px">この時刻はすでに過ぎています。これから先の時刻を選んでください。</div>
+</sc-if>
 <label class="lbl" for="smiss" style="margin-top: 12px">指定時刻までに承認されなかったら</label>
-<select id="smiss" style="width: 100%; min-height: 40px; padding: 0 10px; border: 1px solid #D5D9E0; border-radius: 8px; font: inherit; font-size: 14px; background: #fff"><option>承認されたらすぐ投稿する</option><option>投稿を見送り、担当者に知らせる</option></select>
+<select id="smiss" class="fld"><option>承認されたらすぐ投稿する</option><option>投稿を見送り、担当者に知らせる</option></select>
 </div>
-</div>
+</sc-if>
 <label class="lbl" for="ev">関連するイベント（任意）</label>
-<select id="ev" style="width: 100%; min-height: 40px; padding: 0 10px; border: 1px solid #D5D9E0; border-radius: 8px; font: inherit; font-size: 14px; background: #fff"><option>Sennan Park Lightup</option><option>なし</option></select>
-<button class="btn pri" type="button" data-act="generate" style="margin-top: 16px; width: 100%">AIで投稿文を作る</button>
+<select id="ev" class="fld"><option>Sennan Park Lightup</option><option>朱雀門カルチャーナイト</option><option>なし</option></select>
+<button class="btn pri" type="button" onClick="{{generate}}" style="margin-top: 16px; width: 100%">AIで投稿文を作る</button>
 </section>
 
 <section style="flex: 2 1 460px; min-width: 0; background: #fff; border: 1px solid #E3E6EB; border-radius: 12px; padding: 16px 20px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: center">
 <h2 style="margin: 0; font-size: 15px">AIが作った投稿文</h2>
-<span id="st" class="chip">下書き</span>
+<span class="chip" style="background: {{stBg}}; color: {{stFg}}">{{stText}}</span>
 </div>
-<div id="emptyBox" hidden style="margin-top: 16px; padding: 40px 16px; border: 1px dashed #C9CED6; border-radius: 10px; text-align: center; font-size: 14px; color: #5B6270">左の内容を入れて「AIで投稿文を作る」を押すと、ここに媒体ごとの投稿文が出ます。</div>
-<div id="genBox">
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 16px; padding: 40px 16px; border: 1px dashed #C9CED6; border-radius: 10px; text-align: center; font-size: 14px; color: #5B6270">左の内容を入れて「AIで投稿文を作る」を押すと、ここに媒体ごとの投稿文が出ます。</div>
+</sc-if>
+<sc-if value="{{generated}}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{noTarget}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 16px; padding: 24px 16px; border: 1px dashed #C9CED6; border-radius: 10px; text-align: center; font-size: 14px; color: #5B6270">投稿先を 1 つ以上選んでください。</div>
+</sc-if>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px">
-<div style="flex: 1 1 260px; border: 1px solid #E3E6EB; border-radius: 10px; padding: 12px">
-<label for="q1" style="font-size: 13px; font-weight: 700">Instagram 公式</label>
-<textarea id="q1" style="margin-top: 8px; width: 100%; height: 170px; box-sizing: border-box; padding: 10px; border: 1px solid #D5D9E0; border-radius: 8px; font: inherit; font-size: 13px; line-height: 1.7">【明日も通常どおり点灯します】
+<sc-if value="{{tIgs}}" hint-placeholder-val="{{ true }}">
+<div class="card" style="flex: 1 1 100%">
+<div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap"><label for="q3" style="font-size: 13px; font-weight: 700">Instagram 公式 ストーリーズ</label><span style="font-size: 12px; color: #5B6270">24時間で消えます ・ キャプションなし</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px">
+<div style="flex: 0 0 132px; aspect-ratio: 9 / 16; border-radius: 10px; background: {{storyBg}}; position: relative; overflow: hidden">
+<sc-if value="{{mIsImage}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; right: 0; top: 22%; height: 46%; background: linear-gradient(160deg, #3A4A6B, #1E2A44)"></div>
+</sc-if>
+<div style="position: absolute; left: 10px; right: 10px; top: 14px; padding: 6px 8px; border-radius: 6px; background: rgba(255,255,255,.92); font-size: 11px; font-weight: 700; line-height: 1.5; color: #16181D; white-space: pre-wrap">{{storyText}}</div>
+<div style="position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); padding: 4px 10px; border-radius: 6px; background: #fff; font-size: 11px; font-weight: 700; color: #2350D8; white-space: nowrap">リンク：詳細を見る</div>
+</div>
+<div style="flex: 1 1 220px; min-width: 0">
+<label for="q3" style="font-size: 12px; color: #3B4150">画面に載せる文字</label>
+<textarea id="q3" class="ta" style="height: 76px" value="{{storyText}}" onChange="{{onStoryText}}"></textarea>
+<div style="margin-top: 8px; font-size: 12px; line-height: 1.8; color: #3B4150">スタンプ：リンク「詳細を見る」→ https://[詳細URL]<br>素材：{{storyMedia}}</div>
+</div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{tIg}}" hint-placeholder-val="{{ true }}">
+<div class="card">
+<label for="q1" style="font-size: 13px; font-weight: 700">Instagram 公式（{{igKind}}）</label>
+<textarea id="q1" class="ta">【明日も通常どおり点灯します】
 明日は雨の予報ですが、イルミネーションは16:00から通常どおり点灯します。
 雨に濡れた光もきれいです。足元に気をつけてお越しください。
 
 #SennanParkLightup #泉南ロングパーク</textarea>
 </div>
-<div style="flex: 1 1 260px; border: 1px solid #E3E6EB; border-radius: 10px; padding: 12px">
+</sc-if>
+<sc-if value="{{tIgf}}" hint-placeholder-val="{{ false }}">
+<div class="card">
+<label for="q4" style="font-size: 13px; font-weight: 700">Instagram 施設（{{igKind}}）</label>
+<textarea id="q4" class="ta">明日は雨の予報ですが、園内のイルミネーションは16:00から点灯します。
+雨上がりの夕方のお散歩にもどうぞ。
+@[公式アカウント] でも最新情報をお届けしています。
+
+#泉南ロングパーク</textarea>
+</div>
+</sc-if>
+<sc-if value="{{tX}}" hint-placeholder-val="{{ true }}">
+<div class="card">
 <label for="q2" style="font-size: 13px; font-weight: 700">X 公式</label>
-<textarea id="q2" style="margin-top: 8px; width: 100%; height: 170px; box-sizing: border-box; padding: 10px; border: 1px solid #D5D9E0; border-radius: 8px; font: inherit; font-size: 13px; line-height: 1.7">【お知らせ】明日は雨予報ですが、イルミネーションは16:00から通常どおり点灯します。足元に気をつけてお越しください。
+<textarea id="q2" class="ta">【お知らせ】明日は雨予報ですが、イルミネーションは16:00から通常どおり点灯します。足元に気をつけてお越しください。
 ▶ https://[詳細URL]
 #SennanParkLightup</textarea>
 </div>
+</sc-if>
+<sc-if value="{{ttCard}}" hint-placeholder-val="{{ false }}">
+<div class="card">
+<label for="q5" style="font-size: 13px; font-weight: 700">TikTok 公式</label>
+<textarea id="q5" class="ta">雨の日のライトアップ、実はかなりきれいです。明日も16:00から通常どおり点灯！入場無料。
+#SennanParkLightup #泉南ロングパーク #イルミネーション #雨の日デート</textarea>
+</div>
+</sc-if>
 </div>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 16px; align-items: center">
-<span style="font-size: 13px; color: #5B6270">承認者：山田さん ・ <span id="whenText">承認されるとすぐに自動で投稿</span></span>
+<span style="font-size: 13px; color: #5B6270">承認者：山田さん ・ {{sWhenText}}</span>
 <div style="display: flex; gap: 8px; flex-wrap: wrap">
-<button class="btn" type="button" data-act="generate">作り直す</button>
-<button class="btn pri" type="button" id="sendBtn" data-act="send">承認を依頼する</button>
+<button class="btn" type="button" onClick="{{generate}}">作り直す</button>
+<button class="btn pri" type="button" disabled="{{sSendDisabled}}" style="{{sendStyle}}" onClick="{{send}}">承認を依頼する</button>
 </div>
 </div>
-</div>
+</sc-if>
 </section>
 </div>
 </main>
 </div>
 <script>
-const $ = (id) => document.getElementById(id);
-const st = $('st');
-const pad = (v) => String(v).padStart(2, '0');
-const dayStr = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
-function label() {
-  const date = $('sdate').value, time = $('stime').value;
-  if (!date || !time) return '';
-  const [y, m, d] = date.split('-').map(Number);
-  const [h, mi] = time.split(':');
-  return m + '/' + d + '（' + '日月火水木金土'[new Date(y, m - 1, d).getDay()] + '）' + Number(h) + ':' + mi;
+// Small stand-in for the canvas runtime: fills {{name}} bindings from renderVals() and re-renders on setState.
+let DCRender = () => {};
+class DCLogic {
+  constructor(props) { this.props = props || {}; this.state = {}; }
+  setState(p) { Object.assign(this.state, typeof p === 'function' ? p(this.state) : p); DCRender(); }
 }
-function setDraft() { st.textContent = '下書き'; st.style.background = '#F0F1F4'; st.style.color = '#3B4150'; }
-function update() {
-  const at = $('whenAt').checked;
-  const lb = label();
-  const past = at && !!lb && new Date($('sdate').value + 'T' + $('stime').value) < new Date();
-  $('schedBox').hidden = !at;
-  $('pastWarn').hidden = !past;
-  $('whenText').textContent = at ? (lb ? '承認されると ' + lb + ' に自動で投稿' : '投稿日時を選んでください') : '承認されるとすぐに自動で投稿';
-  $('sendBtn').disabled = at && (past || !lb);
-  $('sendBtn').style.opacity = $('sendBtn').disabled ? '0.45' : '';
-  $('sendBtn').style.cursor = $('sendBtn').disabled ? 'not-allowed' : '';
-  document.querySelectorAll('[data-pick]').forEach((b) => {
-    const [n, t] = b.dataset.pick.split(' ');
-    const on = at && $('sdate').value === dayStr(Number(n)) && $('stime').value === t;
-    b.style.background = on ? '#2350D8' : '#fff';
-    b.style.color = on ? '#fff' : (b.textContent.includes('AI') ? '#2350D8' : '#16181D');
+function DCMount(Comp) {
+  const comp = new Comp({});
+  const RX = /\{\{\s*(\w+)\s*\}\}/g;
+  const one = (s) => { const m = /^\s*\{\{\s*(\w+)\s*\}\}\s*$/.exec(s || ''); return m && m[1]; };
+  const binds = [];
+  let vals = {};
+  document.querySelectorAll('sc-if').forEach((el) => {
+    const k = one(el.getAttribute('value'));
+    el.removeAttribute('value'); el.removeAttribute('hint-placeholder-val');
+    if (k) binds.push({ kind: 'if', el, k });
   });
+  document.querySelectorAll('body *').forEach((el) => {
+    for (const a of Array.from(el.attributes)) {
+      if (!a.value.includes('{{')) continue;
+      const name = a.name.toLowerCase(), tpl = a.value, k = one(tpl);
+      el.removeAttribute(a.name);
+      if (name.startsWith('on') && k) {
+        let ev = name.slice(2);
+        const textLike = (el.tagName === 'INPUT' && !/^(checkbox|radio)$/.test(el.type)) || el.tagName === 'TEXTAREA';
+        if (ev === 'change' && textLike) ev = 'input';
+        el.addEventListener(ev, (e) => { const f = vals[k]; if (typeof f === 'function') f(e); });
+      } else if (['checked', 'disabled', 'selected'].includes(name) && k) {
+        binds.push({ kind: 'prop', el, prop: name, k });
+      } else if (name === 'value' && k) {
+        binds.push({ kind: 'value', el, k });
+      } else {
+        binds.push({ kind: 'attr', el, name, tpl });
+      }
+    }
+  });
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+    if (n.nodeValue.includes('{{') && n.parentNode.tagName !== 'SCRIPT') binds.push({ kind: 'text', el: n, tpl: n.nodeValue });
+  }
+  const fill = (tpl) => tpl.replace(RX, (_, k) => (vals[k] == null ? '' : String(vals[k])));
+  DCRender = () => {
+    vals = comp.renderVals();
+    for (const b of binds) {
+      if (b.kind === 'if') b.el.style.display = vals[b.k] ? 'contents' : 'none';
+      else if (b.kind === 'prop') b.el[b.prop] = !!vals[b.k];
+      else if (b.kind === 'value') { const v = vals[b.k] == null ? '' : String(vals[b.k]); if (b.el.value !== v) b.el.value = v; }
+      else if (b.kind === 'attr') b.el.setAttribute(b.name, fill(b.tpl));
+      else b.el.nodeValue = fill(b.tpl);
+    }
+  };
+  DCRender();
+  document.documentElement.classList.add('dc-ready');
 }
-function changed() { setDraft(); update(); }
-$('whenNow').addEventListener('change', changed);
-$('whenAt').addEventListener('change', () => {
-  if (!$('sdate').value) { $('sdate').value = dayStr(1); $('stime').value = '07:30'; }
-  changed();
-});
-$('sdate').addEventListener('input', changed);
-$('stime').addEventListener('input', changed);
-document.querySelectorAll('[data-pick]').forEach((b) => b.addEventListener('click', () => {
-  const [n, t] = b.dataset.pick.split(' ');
-  $('sdate').value = dayStr(Number(n)); $('stime').value = t; changed();
-}));
-document.querySelectorAll('[data-act="generate"]').forEach((b) => b.addEventListener('click', () => {
-  $('emptyBox').hidden = true; $('genBox').hidden = false; setDraft();
-}));
-$('sendBtn').addEventListener('click', () => {
-  if ($('sendBtn').disabled) return;
-  const lb = $('whenAt').checked ? label() : '';
-  st.textContent = '承認待ち（山田さんに通知済み）' + (lb ? '・' + lb + ' に予約' : '');
-  st.style.background = '#EAF0FF'; st.style.color = '#2350D8';
-});
-update();
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { step: 'generated', media: 'video', t: { ig: true, igs: true, igf: false, x: true, tt: false }, when: 'now', date: '', time: '', storyText: '明日も16:00から\n通常どおり点灯します' };
+}
+dayStr(n) {
+const d = new Date(); d.setDate(d.getDate() + n);
+const p = (v) => String(v).padStart(2, '0');
+return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+}
+edit(patch) { this.setState(Object.assign({}, patch, this.state.step === 'sent' ? { step: 'generated' } : {})); }
+pick(n, time) { this.edit({ when: 'at', date: this.dayStr(n), time: time }); }
+toggle(k) { this.edit({ t: Object.assign({}, this.state.t, { [k]: !this.state.t[k] }) }); }
+pickStyle(n, time, ai) {
+const on = this.state.when === 'at' && this.state.date === this.dayStr(n) && this.state.time === time;
+return 'min-height: 32px; padding: 0 10px; border-radius: 999px; font: inherit; font-size: 13px; cursor: pointer; border: 1px solid ' + (on || ai ? '#2350D8' : '#D5D9E0') + '; background: ' + (on ? '#2350D8' : '#fff') + '; color: ' + (on ? '#fff' : ai ? '#2350D8' : '#16181D');
+}
+segStyle(on) {
+return 'min-height: 28px; padding: 0 10px; border-radius: 6px; font: inherit; font-size: 12px; cursor: pointer; border: 1px solid ' + (on ? '#2350D8' : '#D5D9E0') + '; background: ' + (on ? '#EAF0FF' : '#fff') + '; color: ' + (on ? '#2350D8' : '#3B4150') + '; font-weight: ' + (on ? '700' : '400');
+}
+renderVals() {
+const st = this.state.step;
+const sent = st === 'sent';
+const t = this.state.t;
+const video = this.state.media === 'video';
+const at = this.state.when === 'at';
+const { date, time } = this.state;
+let label = '';
+if (date && time) {
+const [y, m, d] = date.split('-').map(Number);
+const w = '日月火水木金土'[new Date(y, m - 1, d).getDay()];
+const [h, mi] = time.split(':');
+label = m + '/' + d + '（' + w + '）' + Number(h) + ':' + mi;
+}
+const past = at && !!label && new Date(date + 'T' + time) < new Date();
+const noTarget = !Object.values(t).some(Boolean);
+const ttNeedsVideo = t.tt && !video;
+const blocked = noTarget || ttNeedsVideo || (at && (past || !label));
+const whenText = at ? (label ? '承認されると ' + label + ' に自動で投稿' : '投稿日時を選んでください') : '承認されるとすぐに自動で投稿';
+return {
+empty: st === 'empty',
+generated: st !== 'empty',
+generate: () => this.setState({ step: 'generated' }),
+send: () => { if (!blocked) this.setState({ step: 'sent' }); },
+mIsImage: !video,
+mIsVideo: video,
+mPickImage: () => this.edit({ media: 'image' }),
+mPickVideo: () => this.edit({ media: 'video' }),
+mImgStyle: this.segStyle(!video),
+mVidStyle: this.segStyle(video),
+tIg: t.ig, tIgs: t.igs, tIgf: t.igf, tX: t.x, tTt: t.tt,
+tgIg: () => this.toggle('ig'), tgIgs: () => this.toggle('igs'), tgIgf: () => this.toggle('igf'), tgX: () => this.toggle('x'), tgTt: () => this.toggle('tt'),
+ttNeedsVideo: ttNeedsVideo,
+ttCard: t.tt && video,
+noTarget: noTarget,
+igKind: video ? 'リール' : 'フィード',
+storyNote: video ? '縦 9:16・15 秒なので、そのまま 1 枚で投稿します。' : '画像は縦 4:5 なので、上下の余白を背景色で埋めて 9:16 にします。',
+storyMedia: video ? 'rain_lightup.mp4（0:15）をそのまま使用' : 'rain_lightup.jpg を 9:16 に配置',
+storyBg: video ? 'linear-gradient(170deg, #4B3F7A, #1E2A44)' : '#2A3550',
+storyText: this.state.storyText,
+onStoryText: (e) => this.edit({ storyText: e.target.value }),
+sNow: !at,
+sAt: at,
+sPickNow: () => this.edit({ when: 'now' }),
+sPickAt: () => this.state.date ? this.edit({ when: 'at' }) : this.pick(1, '07:30'),
+sDate: date,
+sTime: time,
+sOnDate: (e) => this.edit({ date: e.target.value }),
+sOnTime: (e) => this.edit({ time: e.target.value }),
+sPick1: () => this.pick(1, '07:30'),
+sPick2: () => this.pick(0, '18:00'),
+sPick3: () => this.pick(1, '12:00'),
+sP1Style: this.pickStyle(1, '07:30', true),
+sP2Style: this.pickStyle(0, '18:00', false),
+sP3Style: this.pickStyle(1, '12:00', false),
+sPast: past,
+sWhenText: whenText,
+sSendDisabled: blocked,
+sendStyle: blocked ? 'opacity: .45; cursor: not-allowed' : '',
+stText: sent ? '承認待ち（山田さんに通知済み）' + (at && label ? '・' + label + ' に予約' : '') : st === 'empty' ? '未作成' : '下書き',
+stBg: sent ? '#EAF0FF' : '#F0F1F4',
+stFg: sent ? '#2350D8' : '#3B4150'
+};
+}
+}
+DCMount(Component);
 </script>
 </body>
 </html>
