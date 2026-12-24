@@ -54,15 +54,7 @@ a{color:#2350D8}a:hover{color:#163A9E}
 
 <div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 20px; align-items: flex-start">
 <section style="flex: 1 1 320px; background: #fff; border: 1px solid #E3E6EB; border-radius: 12px; padding: 4px 16px 16px">
-<label class="sh" for="hint" style="margin-top: 16px"><span class="sn">1</span>文章作成依頼（プロンプト）</label>
-<p class="sub">AIへのお願いを、話しかけるように書いてください。伝えたいこと・日時などの事実・トーン（やわらかく、など）があると精度が上がります。</p>
-<textarea id="hint" placeholder="例：明日は雨予報だけど、通常どおり点灯することを伝えたい" value="{{prompt}}" onChange="{{onPrompt}}" style="width: 100%; height: 76px; box-sizing: border-box; padding: 10px 12px; border: 1px solid #D5D9E0; border-radius: 8px; font: inherit; font-size: 14px; line-height: 1.6"></textarea>
-<div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px"><span style="font-size: 12px; color: #5B6270">例を入れてみる：</span>
-<button type="button" class="ex" style="{{exS1}}" onClick="{{ex1}}">天候・営業のお知らせ</button>
-<button type="button" class="ex" style="{{exS2}}" onClick="{{ex2}}">混雑・駐車場の案内</button>
-<button type="button" class="ex" style="{{exS3}}" onClick="{{ex3}}">当日の様子を紹介</button>
-</div>
-<span class="sh"><span class="sn">2</span>投稿先と素材</span>
+<span class="sh" style="margin-top: 16px"><span class="sn">1</span>投稿先と素材</span>
 <p class="sub">投稿先はいくつでも選べます。媒体ごとの書き方の違いは AI が合わせます。</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px">
 <label class="tc"><input type="checkbox" checked="{{tIg}}" onChange="{{tgIg}}"><span><b>Instagram 公式（{{igKind}}）</b><small>{{igDesc}}</small></span></label>
@@ -113,6 +105,14 @@ a{color:#2350D8}a:hover{color:#163A9E}
 </sc-if>
 </div>
 </sc-if>
+<label class="sh" for="hint"><span class="sn">2</span>文章作成依頼（プロンプト）</label>
+<p class="sub">AIへのお願いを、話しかけるように書いてください。伝えたいこと・日時などの事実・トーン（やわらかく、など）があると精度が上がります。</p>
+<textarea id="hint" placeholder="例：明日は雨予報だけど、通常どおり点灯することを伝えたい" value="{{prompt}}" onChange="{{onPrompt}}" style="width: 100%; height: 76px; box-sizing: border-box; padding: 10px 12px; border: 1px solid #D5D9E0; border-radius: 8px; font: inherit; font-size: 14px; line-height: 1.6"></textarea>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px"><span style="font-size: 12px; color: #5B6270">例を入れてみる：</span>
+<button type="button" class="ex" style="{{exS1}}" onClick="{{ex1}}">天候・営業のお知らせ</button>
+<button type="button" class="ex" style="{{exS2}}" onClick="{{ex2}}">混雑・駐車場の案内</button>
+<button type="button" class="ex" style="{{exS3}}" onClick="{{ex3}}">当日の様子を紹介</button>
+</div>
 <span class="sh"><span class="sn">3</span>いつ投稿するか</span>
 <div style="display: flex; flex-wrap: wrap; gap: 4px 16px">
 <label class="opt"><input type="radio" name="when" checked="{{sNow}}" onChange="{{sPickNow}}"> 承認されたらすぐ</label>
@@ -380,7 +380,7 @@ const ttNeedsVideo = t.tt && this.kindOf('tt') !== 'video';
 const igVideo = this.kindOf('ig') === 'video', igfVideo = this.kindOf('igf') === 'video', sVideo = this.kindOf('igs') === 'video';
 const blocked = noTarget || ttNeedsVideo || (at && (past || !label));
 const whenText = at ? (label ? '承認されると ' + label + ' に自動で投稿' : '投稿日時を選んでください') : '承認されるとすぐに自動で投稿';
-const blockMsg = noTarget ? '投稿先を 1 つ以上選んでください' : ttNeedsVideo ? 'TikTok には動画が必要です（2 で動画に差し替え）' : at && !label ? '投稿日時を選んでください（3 を確認）' : past ? '投稿の時刻が過ぎています（3 を確認）' : '';
+const blockMsg = noTarget ? '投稿先を 1 つ以上選んでください' : ttNeedsVideo ? 'TikTok には動画が必要です（1 で動画に差し替え）' : at && !label ? '投稿日時を選んでください（3 を確認）' : past ? '投稿の時刻が過ぎています（3 を確認）' : '';
 return Object.assign({}, this.fit('ig'), this.fit('igs'), this.fit('igf'), this.fit('x'), this.fit('tt'), {
 prompt: this.state.prompt,
 onPrompt: (e) => this.edit({ prompt: e.target.value }),
