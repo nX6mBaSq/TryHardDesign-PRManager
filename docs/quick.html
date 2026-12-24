@@ -94,7 +94,18 @@ a{color:#2350D8}a:hover{color:#163A9E}
 .v-au{margin-top:5px;font-size:9px}
 .st-bar{position:absolute;left:8px;right:8px;top:20px;display:flex;gap:3px;z-index:2}.st-bar span{flex:1;height:2px;border-radius:2px;background:rgba(255,255,255,.95)}
 .st-who{position:absolute;left:9px;top:28px;display:flex;align-items:center;gap:6px;z-index:2}.st-who .av{width:20px;height:20px}.st-who small{opacity:.8}
-.st-stk{position:absolute;left:16px;right:16px;top:36%;padding:8px;border-radius:8px;background:rgba(255,255,255,.94);color:#16181D;font-size:11px;font-weight:700;text-align:center;white-space:pre-wrap;z-index:2}
+.st-stk{position:absolute;width:max-content;max-width:84%;box-sizing:border-box;padding:.55em .8em;border-radius:.5em;font-weight:700;text-align:center;white-space:pre-wrap;overflow-wrap:anywhere;z-index:3;cursor:move;touch-action:none;user-select:none;outline:1px dashed transparent;outline-offset:3px}
+.st-stk:hover,.st-stk.drag{outline-color:rgba(255,255,255,.9)}
+.st-stk.w{background:rgba(255,255,255,.94);color:#16181D}
+.st-stk.n{background:transparent;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.st-stk.b{background:rgba(0,0,0,.72);color:#fff}
+.st-rz{position:absolute;right:-7px;bottom:-7px;width:12px;height:12px;border-radius:50%;background:#2350D8;border:2px solid #fff;cursor:nwse-resize;touch-action:none}
+.st-guide{position:absolute;top:0;bottom:0;left:50%;width:0;border-left:1px dashed #F5C542;z-index:2}
+.st-ctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:10px;font-size:12px;color:#3B4150}
+.st-ctl input[type=range]{width:110px;vertical-align:middle}
+.sbt{min-height:26px;padding:0 9px;border-radius:6px;border:1px solid #D5D9E0;background:#fff;font:inherit;font-size:12px;cursor:pointer}
+.sbt.on{border-color:#2350D8;background:#EAF0FF;color:#2350D8;font-weight:700}
+.st-tip{margin-top:6px;font-size:11px;color:#5B6270}
 .st-link{position:absolute;left:50%;bottom:52px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:5px 10px;border-radius:8px;background:#fff;color:#2350D8;font-weight:700;white-space:nowrap;z-index:2}
 .st-link .ic{width:12px;height:12px}
 .st-rep{position:absolute;left:9px;right:9px;bottom:12px;display:flex;align-items:center;gap:8px;z-index:2}.st-rep span{flex:1;padding:5px 10px;border:1px solid rgba(255,255,255,.7);border-radius:999px;font-size:9px}
@@ -216,10 +227,10 @@ a{color:#2350D8}a:hover{color:#163A9E}
 <div class="none">{{pnone_igs}}</div>
 <div class="st-bar"><span></span></div>
 <div class="st-who"><span class="av"></span><b>{{an_igs}}</b><small>今</small></div>
-<div class="st-stk" data-html="{{html_igs}}"></div>
+<div class="st-guide" style="display: {{sg_igs}}"></div><div class="st-stk {{scls_igs}}" style="{{sst_igs}}" onPointerDown="{{sdn_igs}}"><span data-html="{{html_igs}}"></span><span class="st-rz" onPointerDown="{{srz_igs}}" title="ドラッグで大きさを変更"></span></div>
 <div class="st-link"><svg class="ic" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>詳細を見る</div>
 <div class="st-rep"><span>メッセージを送信</span><svg class="ic" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9.3-9.3A4.9 4.9 0 0 1 12 6.4a4.9 4.9 0 0 1 9.3 4.3C19.5 15.4 12 20 12 20z"/></svg><svg class="ic" viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-6.5 18-4-7.5L3 9.5z"/></svg></div>
-</div></div></div><div class="pv-r"><div class="pv-h"><span class="dot bi"></span><b>Instagram 公式</b><span class="kt">ストーリーズ</span></div><div class="cm">{{f_igs_card}}</div><label for="e_igs" style="display: block; margin-top: 8px; font-size: 12px; color: #3B4150">画面に載せる文字 ・ 24時間で消えます</label><textarea id="e_igs" class="ta" value="{{txt_igs}}" onChange="{{on_igs}}"></textarea></div></div>
+</div></div></div><div class="pv-r"><div class="pv-h"><span class="dot bi"></span><b>Instagram 公式</b><span class="kt">ストーリーズ</span></div><div class="cm">{{f_igs_card}}</div><label for="e_igs" style="display: block; margin-top: 8px; font-size: 12px; color: #3B4150">画面に載せる文字 ・ 24時間で消えます</label><textarea id="e_igs" class="ta" value="{{txt_igs}}" onChange="{{on_igs}}"></textarea><div class="st-ctl"><label>文字の大きさ <input type="range" min="8" max="28" step="1" value="{{sf_igs}}" onChange="{{sfc_igs}}" aria-label="文字の大きさ"></label><span>背景 <button type="button" class="sbt{{sw_igs}}" onClick="{{sws_igs}}">白</button> <button type="button" class="sbt{{sn_igs}}" onClick="{{sns_igs}}">なし</button> <button type="button" class="sbt{{sk_igs}}" onClick="{{sks_igs}}">黒</button></span><button type="button" class="rm" style="margin-left: 0" onClick="{{srs_igs}}">位置と大きさを戻す</button></div><p class="st-tip">プレビューの文字をドラッグすると移動、右下の●をドラッグすると大きさを変えられます。</p></div></div>
 </sc-if>
 <sc-if value="{{tIg}}" hint-placeholder-val="{{ true }}">
 <div class="pv"><div class="pv-l"><div class="dev"><div class="scr"><div class="sb"><span>12:00</span><i>▂▄▆ ▭</i></div>
@@ -262,10 +273,10 @@ a{color:#2350D8}a:hover{color:#163A9E}
 <div class="none">{{pnone_igfs}}</div>
 <div class="st-bar"><span></span></div>
 <div class="st-who"><span class="av"></span><b>{{an_igfs}}</b><small>今</small></div>
-<div class="st-stk" data-html="{{html_igfs}}"></div>
+<div class="st-guide" style="display: {{sg_igfs}}"></div><div class="st-stk {{scls_igfs}}" style="{{sst_igfs}}" onPointerDown="{{sdn_igfs}}"><span data-html="{{html_igfs}}"></span><span class="st-rz" onPointerDown="{{srz_igfs}}" title="ドラッグで大きさを変更"></span></div>
 <div class="st-link"><svg class="ic" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>詳細を見る</div>
 <div class="st-rep"><span>メッセージを送信</span><svg class="ic" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9.3-9.3A4.9 4.9 0 0 1 12 6.4a4.9 4.9 0 0 1 9.3 4.3C19.5 15.4 12 20 12 20z"/></svg><svg class="ic" viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-6.5 18-4-7.5L3 9.5z"/></svg></div>
-</div></div></div><div class="pv-r"><div class="pv-h"><span class="dot bi"></span><b>Instagram {{nEv}}</b><span class="kt">ストーリーズ</span></div><div class="cm">{{f_igfs_card}}</div><label for="e_igfs" style="display: block; margin-top: 8px; font-size: 12px; color: #3B4150">画面に載せる文字 ・ 24時間で消えます</label><textarea id="e_igfs" class="ta" value="{{txt_igfs}}" onChange="{{on_igfs}}"></textarea></div></div>
+</div></div></div><div class="pv-r"><div class="pv-h"><span class="dot bi"></span><b>Instagram {{nEv}}</b><span class="kt">ストーリーズ</span></div><div class="cm">{{f_igfs_card}}</div><label for="e_igfs" style="display: block; margin-top: 8px; font-size: 12px; color: #3B4150">画面に載せる文字 ・ 24時間で消えます</label><textarea id="e_igfs" class="ta" value="{{txt_igfs}}" onChange="{{on_igfs}}"></textarea><div class="st-ctl"><label>文字の大きさ <input type="range" min="8" max="28" step="1" value="{{sf_igfs}}" onChange="{{sfc_igfs}}" aria-label="文字の大きさ"></label><span>背景 <button type="button" class="sbt{{sw_igfs}}" onClick="{{sws_igfs}}">白</button> <button type="button" class="sbt{{sn_igfs}}" onClick="{{sns_igfs}}">なし</button> <button type="button" class="sbt{{sk_igfs}}" onClick="{{sks_igfs}}">黒</button></span><button type="button" class="rm" style="margin-left: 0" onClick="{{srs_igfs}}">位置と大きさを戻す</button></div><p class="st-tip">プレビューの文字をドラッグすると移動、右下の●をドラッグすると大きさを変えられます。</p></div></div>
 </sc-if>
 <sc-if value="{{tX}}" hint-placeholder-val="{{ true }}">
 <div class="pv"><div class="pv-l"><div class="dev"><div class="scr"><div class="sb"><span>12:00</span><i>▂▄▆ ▭</i></div>
@@ -374,7 +385,7 @@ function DCMount(Comp) {
 class Component extends DCLogic {
 constructor(props) {
 super(props);
-this.state = { step: 'generated', ev: 'sennan', t: { ig: false, igr: true, igs: true, igf: true, igfr: false, igfs: false, x: true, tt: false, ttf: false }, files: { ig: null, igr: 'video', igs: 'video', igf: 'image', igfr: null, igfs: null, x: 'image', tt: null, ttf: null }, when: 'now', date: '', time: '', txt: {"ig": "【明日も通常どおり点灯します】\n明日は雨の予報ですが、イルミネーションは16:00から通常どおり点灯します。\n雨に濡れた光もきれいです。足元に気をつけてお越しください。\n\n#SennanParkLightup #泉南ロングパーク", "igr": "雨の日のライトアップ、濡れた光がきれいです✨\n明日も16:00から通常どおり点灯します。\n\n#SennanParkLightup #泉南ロングパーク #イルミネーション", "igf": "明日は雨の予報ですが、園内のイルミネーションは16:00から点灯します。\n雨上がりの夕方のお散歩にもどうぞ。\n@[公式アカウント] でも最新情報をお届けしています。\n\n#泉南ロングパーク", "igfr": "雨上がりの園内、光が水たまりに映ります。\n明日も16:00から点灯。\n\n#SennanParkLightup #イルミネーション", "igfs": "雨でも16:00から点灯！\n濡れた光もきれいです", "x": "【お知らせ】明日は雨予報ですが、イルミネーションは16:00から通常どおり点灯します。足元に気をつけてお越しください。\n▶ https://[詳細URL]\n#SennanParkLightup", "tt": "雨の日のライトアップ、実はかなりきれいです。明日も16:00から通常どおり点灯！入場無料。\n#SennanParkLightup #泉南ロングパーク #イルミネーション #雨の日デート", "ttf": "雨でも点灯します☔ 濡れた園路に光が映って、晴れの日とはちがう景色に。明日も16:00から！\n#SennanParkLightup #イルミネーション #雨の日デート", "igs": "明日も16:00から\n通常どおり点灯します"}, prompt: '明日は雨予報だけど通常どおり点灯します、と伝えたい' };
+this.state = { step: 'generated', ev: 'sennan', t: { ig: false, igr: true, igs: true, igf: true, igfr: false, igfs: false, x: true, tt: false, ttf: false }, files: { ig: null, igr: 'video', igs: 'video', igf: 'image', igfr: null, igfs: null, x: 'image', tt: null, ttf: null }, st: { igs: { x: 50, y: 42, f: 11, bg: 'w' }, igfs: { x: 50, y: 42, f: 11, bg: 'w' } }, when: 'now', date: '', time: '', txt: {"ig": "【明日も通常どおり点灯します】\n明日は雨の予報ですが、イルミネーションは16:00から通常どおり点灯します。\n雨に濡れた光もきれいです。足元に気をつけてお越しください。\n\n#SennanParkLightup #泉南ロングパーク", "igr": "雨の日のライトアップ、濡れた光がきれいです✨\n明日も16:00から通常どおり点灯します。\n\n#SennanParkLightup #泉南ロングパーク #イルミネーション", "igf": "明日は雨の予報ですが、園内のイルミネーションは16:00から点灯します。\n雨上がりの夕方のお散歩にもどうぞ。\n@[公式アカウント] でも最新情報をお届けしています。\n\n#泉南ロングパーク", "igfr": "雨上がりの園内、光が水たまりに映ります。\n明日も16:00から点灯。\n\n#SennanParkLightup #イルミネーション", "igfs": "雨でも16:00から点灯！\n濡れた光もきれいです", "x": "【お知らせ】明日は雨予報ですが、イルミネーションは16:00から通常どおり点灯します。足元に気をつけてお越しください。\n▶ https://[詳細URL]\n#SennanParkLightup", "tt": "雨の日のライトアップ、実はかなりきれいです。明日も16:00から通常どおり点灯！入場無料。\n#SennanParkLightup #泉南ロングパーク #イルミネーション #雨の日デート", "ttf": "雨でも点灯します☔ 濡れた園路に光が映って、晴れの日とはちがう景色に。明日も16:00から！\n#SennanParkLightup #イルミネーション #雨の日デート", "igs": "明日も16:00から\n通常どおり点灯します"}, prompt: '明日は雨予報だけど通常どおり点灯します、と伝えたい' };
 // 媒体ごとの素材（モックアップでは、添付ボタンを押すとその媒体に合う見本のファイルが付く）
 this.mock = {
 ig: { image: 'lightup_feed.jpg（縦 4:5）' },
@@ -486,6 +497,50 @@ if (over) html += '</span>';
 html = html.replace(/([#＃][^\s#＃<]+)/g, '<span class="ht">$1</span>');
 return { count: Math.ceil(w / 2), html: html, over: w > 280 };
 }
+// ストーリーズの文字：ドラッグで移動、右下の●で大きさを変える
+setSt(k, patch) { this.edit({ st: Object.assign({}, this.state.st, { [k]: Object.assign({}, this.state.st[k], patch) }) }); }
+stDrag(k, e, mode) {
+e.preventDefault(); e.stopPropagation();
+const el = e.currentTarget.closest('.st-stk');
+const scr = el.closest('.scr').getBoundingClientRect();
+const box = el.getBoundingClientRect();
+const cx = box.left + box.width / 2, cy = box.top + box.height / 2;
+const st0 = this.state.st[k];
+const dx = e.clientX - cx, dy = e.clientY - cy;
+const d0 = Math.max(10, Math.hypot(dx, dy));
+this.dragK = k;
+const move = (ev) => {
+if (mode === 'move') {
+let x = (ev.clientX - dx - scr.left) / scr.width * 100;
+let y = (ev.clientY - dy - scr.top) / scr.height * 100;
+x = Math.min(92, Math.max(8, x)); y = Math.min(92, Math.max(8, y));
+const snap = Math.abs(x - 50) < 2.5;
+this.guide = snap ? k : null;
+this.setSt(k, { x: snap ? 50 : x, y: y });
+} else {
+const d = Math.hypot(ev.clientX - cx, ev.clientY - cy);
+this.setSt(k, { f: Math.round(Math.min(28, Math.max(8, st0.f * d / d0))) });
+}
+};
+const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); this.guide = null; this.dragK = null; this.setState({}); };
+window.addEventListener('pointermove', move);
+window.addEventListener('pointerup', up);
+}
+stVals(k) {
+const st = this.state.st[k];
+const o = {};
+o['sst_' + k] = 'left: ' + st.x + '%; top: ' + st.y + '%; font-size: ' + st.f + 'px; transform: translate(-50%, -50%)';
+o['scls_' + k] = st.bg + (this.dragK === k ? ' drag' : '');
+o['sg_' + k] = this.guide === k ? 'block' : 'none';
+o['sdn_' + k] = (e) => this.stDrag(k, e, 'move');
+o['srz_' + k] = (e) => this.stDrag(k, e, 'size');
+o['sf_' + k] = st.f;
+o['sfc_' + k] = (e) => this.setSt(k, { f: Number(e.target.value) });
+o['sw_' + k] = st.bg === 'w' ? ' on' : ''; o['sn_' + k] = st.bg === 'n' ? ' on' : ''; o['sk_' + k] = st.bg === 'b' ? ' on' : '';
+o['sws_' + k] = () => this.setSt(k, { bg: 'w' }); o['sns_' + k] = () => this.setSt(k, { bg: 'n' }); o['sks_' + k] = () => this.setSt(k, { bg: 'b' });
+o['srs_' + k] = () => this.setSt(k, { x: 50, y: 42, f: 11 });
+return o;
+}
 previews(evc) {
 const o = {};
 for (const k of Object.keys(this.mock)) {
@@ -523,7 +578,7 @@ const xOver = t.x && this.xWeigh(this.state.txt.x).over;
 const blocked = noTarget || lacking.length > 0 || xOver || (at && (past || !label));
 const whenText = at ? (label ? label + ' に投稿します' : '投稿日時を選んでください') : '押すとすぐに投稿します';
 const blockMsg = noTarget ? '投稿先を 1 つ以上選んでください' : lacking.length ? '素材が付いていない投稿先があります（3 を確認）' : xOver ? 'X の本文が 140 字を超えています（6 を確認）' : at && !label ? '投稿日時を選んでください（5 を確認）' : past ? '投稿の時刻が過ぎています（5 を確認）' : '';
-return Object.assign({}, this.previews(evc), this.fit('ig'), this.fit('igr'), this.fit('igs'), this.fit('igf'), this.fit('igfr'), this.fit('igfs'), this.fit('x'), this.fit('tt'), this.fit('ttf'), {
+return Object.assign({}, this.previews(evc), this.stVals('igs'), this.stVals('igfs'), this.fit('ig'), this.fit('igr'), this.fit('igs'), this.fit('igf'), this.fit('igfr'), this.fit('igfs'), this.fit('x'), this.fit('tt'), this.fit('ttf'), {
 prompt: this.state.prompt,
 onPrompt: (e) => this.edit({ prompt: e.target.value }),
 notSent: !sent,
