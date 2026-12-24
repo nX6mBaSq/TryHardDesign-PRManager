@@ -44,7 +44,7 @@ a{color:#2350D8}a:hover{color:#163A9E}
 <a class="nav" href="events.html">イベント</a>
 <a class="nav" href="event-new.html">イベント登録</a>
 <a class="nav on" href="quick.html">臨時投稿</a>
-<a class="nav" href="#">設定</a>
+<a class="nav" href="settings-accounts.html">設定</a>
 </nav>
 <div style="margin-top: 24px; padding: 0 12px; font-size: 12px; color: #5B6270">ログイン中：企画部</div>
 </aside>
@@ -55,11 +55,16 @@ a{color:#2350D8}a:hover{color:#163A9E}
 <div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 20px; align-items: flex-start">
 <section style="flex: 1 1 320px; background: #fff; border: 1px solid #E3E6EB; border-radius: 12px; padding: 4px 16px 16px">
 <span class="sh" style="margin-top: 16px"><span class="sn">1</span>投稿先と素材</span>
+<label class="lbl" for="ev" style="margin-top: 0">どのイベントの投稿か</label>
+<select id="ev" class="fld" value="{{ev}}" onChange="{{onEv}}"><option value="sennan">Sennan Park Lightup</option><option value="suzaku">朱雀門カルチャーナイト</option><option value="none">イベントに関係しない</option></select>
+<p class="sub" style="margin: 6px 0 12px">{{evNote}} <a href="settings-accounts.html">アカウントの設定</a></p>
 <p class="sub">投稿先はいくつでも選べます。媒体ごとの書き方の違いは AI が合わせます。</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px">
 <label class="tc"><input type="checkbox" checked="{{tIg}}" onChange="{{tgIg}}"><span><b>Instagram 公式（{{igKind}}）</b><small>{{igDesc}}</small></span></label>
 <label class="tc"><input type="checkbox" checked="{{tIgs}}" onChange="{{tgIgs}}"><span><b>Instagram 公式（ストーリーズ）</b><small>24時間で消える縦長の投稿</small></span></label>
-<label class="tc"><input type="checkbox" checked="{{tIgf}}" onChange="{{tgIgf}}"><span><b>Instagram 施設（{{igfKind}}）</b><small>施設アカウントのタイムライン</small></span></label>
+<sc-if value="{{avIgf}}" hint-placeholder-val="{{ true }}">
+<label class="tc"><input type="checkbox" checked="{{tIgf}}" onChange="{{tgIgf}}"><span><b>Instagram {{nIgf}}（{{igfKind}}）</b><small>{{dIgf}}</small></span></label>
+</sc-if>
 <label class="tc"><input type="checkbox" checked="{{tX}}" onChange="{{tgX}}"><span><b>X 公式</b><small>URLをそのまま貼れる短い投稿</small></span></label>
 <label class="tc"><input type="checkbox" checked="{{tTt}}" onChange="{{tgTt}}"><span><b>TikTok 公式</b><small>動画のみ投稿できます</small></span></label>
 </div>
@@ -95,7 +100,7 @@ a{color:#2350D8}a:hover{color:#163A9E}
 <div class="fit"><b>Instagram 公式（ストーリーズ）</b><span class="chip" style="{{f_igs_chip}}">{{f_igs_stat}}</span><button type="button" class="fb" onClick="{{f_igs_act}}">{{f_igs_btn}}</button><span class="fm">{{f_igs_file}}<br>{{f_igs_msg}}</span></div>
 </sc-if>
 <sc-if value="{{tIgf}}" hint-placeholder-val="{{ true }}">
-<div class="fit"><b>Instagram 施設（{{igfKind}}）</b><span class="chip" style="{{f_igf_chip}}">{{f_igf_stat}}</span><button type="button" class="fb" onClick="{{f_igf_act}}">{{f_igf_btn}}</button><span class="fm">{{f_igf_file}}<br>{{f_igf_msg}}</span></div>
+<div class="fit"><b>Instagram {{nIgf}}（{{igfKind}}）</b><span class="chip" style="{{f_igf_chip}}">{{f_igf_stat}}</span><button type="button" class="fb" onClick="{{f_igf_act}}">{{f_igf_btn}}</button><span class="fm">{{f_igf_file}}<br>{{f_igf_msg}}</span></div>
 </sc-if>
 <sc-if value="{{tX}}" hint-placeholder-val="{{ true }}">
 <div class="fit"><b>X 公式</b><span class="chip" style="{{f_x_chip}}">{{f_x_stat}}</span><button type="button" class="fb" onClick="{{f_x_act}}">{{f_x_btn}}</button><span class="fm">{{f_x_file}}<br>{{f_x_msg}}</span></div>
@@ -137,9 +142,6 @@ a{color:#2350D8}a:hover{color:#163A9E}
 <select id="smiss" class="fld"><option>承認されたらすぐ投稿する</option><option>投稿を見送り、担当者に知らせる</option></select>
 </div>
 </sc-if>
-<label class="lbl" for="ev" style="margin-top: 20px">関連するイベント（任意）</label>
-<p class="sub" style="margin-bottom: 6px">選ぶと、そのイベントのレポートにも集計されます。</p>
-<select id="ev" class="fld"><option>Sennan Park Lightup</option><option>朱雀門カルチャーナイト</option><option>なし</option></select>
 <button class="btn pri" type="button" onClick="{{generate}}" style="margin-top: 20px; width: 100%">AIで投稿文を作る</button>
 <p class="sub" style="margin: 6px 0 0; text-align: center">数秒で右側に投稿文が出ます。出たあとで自由に直せます。</p>
 </section>
@@ -190,7 +192,7 @@ a{color:#2350D8}a:hover{color:#163A9E}
 </sc-if>
 <sc-if value="{{tIgf}}" hint-placeholder-val="{{ false }}">
 <div class="card">
-<label for="q4" style="font-size: 13px; font-weight: 700">Instagram 施設（{{igfKind}}）</label>
+<label for="q4" style="font-size: 13px; font-weight: 700">Instagram {{nIgf}}（{{igfKind}}）</label>
 <div class="cm">{{f_igf_file}}</div>
 <textarea id="q4" class="ta">明日は雨の予報ですが、園内のイルミネーションは16:00から点灯します。
 雨上がりの夕方のお散歩にもどうぞ。
@@ -296,13 +298,19 @@ function DCMount(Comp) {
 class Component extends DCLogic {
 constructor(props) {
 super(props);
-this.state = { step: 'generated', media: 'video', t: { ig: true, igs: true, igf: false, x: true, tt: false }, ov: {}, when: 'now', date: '', time: '', storyText: '明日も16:00から\n通常どおり点灯します', prompt: '明日は雨予報だけど通常どおり点灯します、と伝えたい' };
+this.state = { step: 'generated', media: 'video', ev: 'sennan', t: { ig: true, igs: true, igf: false, x: true, tt: false }, ov: {}, when: 'now', date: '', time: '', storyText: '明日も16:00から\n通常どおり点灯します', prompt: '明日は雨予報だけど通常どおり点灯します、と伝えたい' };
 this.ovFiles = {
 ig: { kind: 'image', name: 'lightup_feed2.jpg（縦 4:5）' },
 igs: { kind: 'video', name: 'lightup_story.mp4（縦 9:16・0:10）' },
 igf: { kind: 'image', name: 'facility_lightup.jpg（縦 4:5）' },
 x: { kind: 'image', name: 'lightup_wide.jpg（横 16:9）' },
 tt: { kind: 'video', name: 'lightup_tiktok.mp4（縦 9:16・0:15）' }
+};
+// イベントごとに使うアカウント（設定・イベント登録で決めたもの）。2つ目の Instagram はイベントによって施設／イベント専用が入る。
+this.events = {
+sennan: { name: 'Sennan Park Lightup', igf: { name: '泉南ロングパーク', desc: '施設アカウントのタイムライン', on: false } },
+suzaku: { name: '朱雀門カルチャーナイト', igf: { name: '朱雀門カルチャーナイト', desc: 'イベント専用アカウントのタイムライン', on: true } },
+none: { name: '', igf: null }
 };
 this.examples = ['明日は雨予報だけど通常どおり点灯します、と伝えたい', '駐車場が18時の時点で満車に近いので、公共交通機関での来場をやさしくお願いしたい', '今夜のライトアップの様子を、行ってみたくなるように紹介したい。トーンは明るめで'];
 }
@@ -363,7 +371,8 @@ return 'min-height: 28px; padding: 0 10px; border-radius: 6px; font: inherit; fo
 renderVals() {
 const st = this.state.step;
 const sent = st === 'sent';
-const t = this.state.t;
+const evc = this.events[this.state.ev];
+const t = Object.assign({}, this.state.t, { igf: !!evc.igf && this.state.t.igf });
 const video = this.state.media === 'video';
 const at = this.state.when === 'at';
 const { date, time } = this.state;
@@ -405,6 +414,12 @@ mPickImage: () => this.edit({ media: 'image' }),
 mPickVideo: () => this.edit({ media: 'video' }),
 mImgStyle: this.segStyle(!video),
 mVidStyle: this.segStyle(video),
+ev: this.state.ev,
+onEv: (e) => { const k = e.target.value; const c = this.events[k]; this.edit({ ev: k, t: Object.assign({}, this.state.t, { igf: !!c.igf && c.igf.on }) }); },
+evNote: evc.igf ? '「' + evc.name + '」で使うアカウントだけが投稿先に出ます。レポートにも集計されます。' : 'イベントに関係しない投稿は、公式アカウントから選びます。',
+avIgf: !!evc.igf,
+nIgf: evc.igf ? evc.igf.name : '',
+dIgf: evc.igf ? evc.igf.desc : '',
 tIg: t.ig, tIgs: t.igs, tIgf: t.igf, tX: t.x, tTt: t.tt,
 tgIg: () => this.toggle('ig'), tgIgs: () => this.toggle('igs'), tgIgf: () => this.toggle('igf'), tgX: () => this.toggle('x'), tgTt: () => this.toggle('tt'),
 ttCard: t.tt && !ttNeedsVideo,

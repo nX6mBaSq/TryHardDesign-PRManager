@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>設定 - 投稿アカウント</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;font-family:'Noto Sans JP',system-ui,sans-serif;color:#16181D;background:#F6F7F9}
+a{color:#2350D8}a:hover{color:#163A9E}
+.nav{display:block;padding:10px 12px;border-radius:8px;color:#3B4150;text-decoration:none;font-size:14px}
+.nav:hover{background:#ECEEF2;color:#16181D}.nav.on{background:#EAF0FF;color:#2350D8;font-weight:700}
+.tab{padding:12px 2px;margin-right:28px;color:#5B6270;text-decoration:none;font-size:14px;border-bottom:2px solid transparent}
+.tab:hover{color:#16181D}.tab.on{color:#16181D;font-weight:700;border-bottom-color:#2350D8}
+.chip{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap;background:#F0F1F4;color:#3B4150}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-radius:8px;border:1px solid #D5D9E0;background:#fff;color:#16181D;font:inherit;font-size:14px;text-decoration:none;cursor:pointer;box-sizing:border-box}
+.btn:hover{background:#F6F7F9;color:#16181D}.btn.pri{background:#2350D8;border-color:#2350D8;color:#fff}.btn.pri:hover{background:#163A9E;color:#fff}
+.t{width:100%;min-width:980px;border-collapse:separate;border-spacing:0;overflow:clip;font-size:13px;background:#fff;border:1px solid #E3E6EB;border-radius:12px}
+.t th{text-align:left;font-weight:500;color:#5B6270;background:#FAFBFC;padding:10px 12px;border-bottom:1px solid #E3E6EB;white-space:nowrap}
+.t td{padding:12px;border-bottom:1px solid #EEF0F3;vertical-align:top;line-height:1.6}
+.t tbody tr:last-child td{border-bottom:0}
+.ok{background:#EAF7EE;color:#15803D}.warn{background:#FFF4E5;color:#9A4A06}
+.ev{display:inline-block;margin:0 4px 4px 0;padding:2px 8px;border-radius:6px;border:1px solid #E3E6EB;font-size:12px;white-space:nowrap}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
+</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<div style="background:#16181D;color:#fff;font-size:12px;padding:6px 16px;text-align:center">画面イメージ用のモックアップです。実際の投稿・保存は行われません。</div>
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh">
+<aside style="flex: 1 1 200px; background: #fff; border-right: 1px solid #E3E6EB; padding: 20px 12px; box-sizing: border-box">
+<div style="font-weight: 700; font-size: 16px; padding: 0 12px 20px">PR投稿マネージャー</div>
+<nav style="display: flex; flex-direction: column; gap: 2px">
+<a class="nav" href="index.html">ホーム</a>
+<a class="nav" href="events.html">イベント</a>
+<a class="nav" href="event-new.html">イベント登録</a>
+<a class="nav" href="quick.html">臨時投稿</a>
+<a class="nav on" href="settings-accounts.html">設定</a>
+</nav>
+<div style="margin-top: 24px; padding: 0 12px; font-size: 12px; color: #5B6270">ログイン中：山田さん（投稿承認）</div>
+</aside>
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box">
+<h1 style="margin: 0; font-size: 24px">設定</h1>
+<nav style="display: flex; flex-wrap: wrap; margin-top: 12px; border-bottom: 1px solid #E3E6EB">
+<a class="tab on" href="settings-accounts.html">投稿アカウント</a>
+<span class="tab" aria-disabled="true" style="color: #8A909C; cursor: not-allowed">承認者</span>
+<span class="tab" aria-disabled="true" style="color: #8A909C; cursor: not-allowed">運用ルール</span>
+</nav>
+
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-top: 20px">
+<div style="flex: 1 1 420px">
+<h2 style="margin: 0; font-size: 16px">投稿アカウント</h2>
+<p style="margin: 6px 0 0; font-size: 13px; line-height: 1.7; color: #5B6270">投稿に使う SNS アカウントをここに登録します。どのアカウントを使うかはイベントごとに選びます（イベント登録の「投稿先アカウント」）。臨時投稿やスケジュール案には、そのイベントで選んだアカウントだけが出ます。</p>
+</div>
+<button class="btn pri" type="button">＋ アカウントを追加</button>
+</div>
+
+<div style="overflow-x: auto; margin-top: 16px">
+<table class="t">
+<thead>
+<tr>
+<th scope="col" style="width: 22%">アカウント</th>
+<th scope="col" style="width: 11%">種類</th>
+<th scope="col" style="width: 14%">連携</th>
+<th scope="col" style="width: 22%">使っているイベント</th>
+<th scope="col" style="width: 25%">文章のルール（AIが守る）</th>
+<th scope="col" style="width: 6%"><br></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b>Instagram 公式</b><br><span style="color: #5B6270">@[公式アカウント名]</span></td>
+<td>公式</td>
+<td><span class="chip ok">連携済み</span></td>
+<td><span class="ev"><span class="dot" style="background: #1F7A8C"></span>Sennan Park Lightup</span><span class="ev"><span class="dot" style="background: #7048C4"></span>朱雀門カルチャーナイト</span><br><span style="font-size: 12px; color: #5B6270">新しいイベントで最初から選ぶ</span></td>
+<td>ていねいな口調。ハッシュタグは 10 個まで</td>
+<td><a href="#">編集</a></td>
+</tr>
+<tr>
+<td><b>Instagram 泉南ロングパーク</b><br><span style="color: #5B6270">@[施設アカウント名]</span></td>
+<td>施設</td>
+<td><span class="chip ok">連携済み</span></td>
+<td><span class="ev"><span class="dot" style="background: #1F7A8C"></span>Sennan Park Lightup</span></td>
+<td>やわらかい口調。公式アカウントへのメンションを入れる</td>
+<td><a href="#">編集</a></td>
+</tr>
+<tr>
+<td><b>Instagram 朱雀門カルチャーナイト</b><br><span style="color: #5B6270">@[イベント専用アカウント名]</span></td>
+<td>イベント専用</td>
+<td><span class="chip ok">連携済み</span></td>
+<td><span class="ev"><span class="dot" style="background: #7048C4"></span>朱雀門カルチャーナイト</span></td>
+<td>出演者のアカウントをメンションする</td>
+<td><a href="#">編集</a></td>
+</tr>
+<tr>
+<td><b>X 公式</b><br><span style="color: #5B6270">@[公式アカウント名]</span></td>
+<td>公式</td>
+<td><span class="chip ok">連携済み</span></td>
+<td><span class="ev"><span class="dot" style="background: #1F7A8C"></span>Sennan Park Lightup</span><span class="ev"><span class="dot" style="background: #7048C4"></span>朱雀門カルチャーナイト</span><br><span style="font-size: 12px; color: #5B6270">新しいイベントで最初から選ぶ</span></td>
+<td>140 字以内。詳細 URL を必ず入れる</td>
+<td><a href="#">編集</a></td>
+</tr>
+<tr>
+<td><b>TikTok 公式</b><br><span style="color: #5B6270">@[公式アカウント名]</span></td>
+<td>公式</td>
+<td><span class="chip ok">連携済み</span></td>
+<td><span class="ev"><span class="dot" style="background: #1F7A8C"></span>Sennan Park Lightup</span><span class="ev"><span class="dot" style="background: #7048C4"></span>朱雀門カルチャーナイト</span></td>
+<td>明るい口調。冒頭の一文で引きつける</td>
+<td><a href="#">編集</a></td>
+</tr>
+<tr>
+<td><b>TikTok 泉南ロングパーク</b><br><span style="color: #5B6270">@[施設アカウント名]</span></td>
+<td>施設</td>
+<td><span class="chip warn">1/10 に連携が切れます</span><br><a href="#" style="font-size: 12px">連携し直す</a></td>
+<td><span style="color: #5B6270">まだ使っていません</span></td>
+<td>やわらかい口調</td>
+<td><a href="#">編集</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 12px 0 0; font-size: 12px; line-height: 1.7; color: #5B6270">「使っているイベント」はイベント登録の画面で変えます。連携が切れたアカウントには投稿できないため、期限が近づいたら「連携し直す」を押してください。</p>
+</main>
+</div>
+</body>
+</html>

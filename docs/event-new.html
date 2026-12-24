@@ -15,6 +15,7 @@ a{color:#2350D8}a:hover{color:#163A9E}
 .f{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:12px 0;border-bottom:1px solid #EEF0F3}
 .f label{width:150px;font-size:13px;color:#3B4150}
 .f input{flex:1 1 260px;min-height:40px;padding:0 12px;border:1px solid #D5D9E0;border-radius:8px;font:inherit;font-size:14px;box-sizing:border-box}
+.acc label{width:auto;color:#16181D;font-size:14px;cursor:pointer}.acc input{flex:none;min-height:0;width:16px;height:16px;padding:0;margin:0}
 </style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
@@ -28,7 +29,7 @@ a{color:#2350D8}a:hover{color:#163A9E}
 <a class="nav" href="events.html">イベント</a>
 <a class="nav on" href="event-new.html">イベント登録</a>
 <a class="nav" href="quick.html">臨時投稿</a>
-<a class="nav" href="#">設定</a>
+<a class="nav" href="settings-accounts.html">設定</a>
 </nav>
 <div style="margin-top: 24px; padding: 0 12px; font-size: 12px; color: #5B6270">ログイン中：企画部</div>
 </aside>
@@ -65,13 +66,12 @@ a{color:#2350D8}a:hover{color:#163A9E}
 <div class="f"><label for="f6">詳細URL</label><input id="f6" placeholder="https://"><span class="chip" style="background: #FFF4E5; color: #9A4A06">投稿に必要</span></div>
 <div class="f"><label for="f7">メンション先</label><input id="f7" placeholder="コラボ先・出演者のアカウント"><span class="chip">任意</span></div>
 <div class="f"><label for="f8">ハッシュタグ</label><input id="f8" value="#SennanParkLightup #泉南ロングパーク #イルミネーション"><span class="chip" style="background: #EAF0FF; color: #2350D8">AIの提案</span></div>
-<div class="f" style="border-bottom: 0"><span style="width: 150px; font-size: 13px; color: #3B4150">投稿先アカウント</span>
-<div style="flex: 1 1 260px; display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 14px">
-<label style="display: flex; gap: 6px; align-items: center"><input type="checkbox" checked> Instagram 公式</label>
-<label style="display: flex; gap: 6px; align-items: center"><input type="checkbox" checked> Instagram 施設</label>
-<label style="display: flex; gap: 6px; align-items: center"><input type="checkbox" checked> X 公式</label>
-<label style="display: flex; gap: 6px; align-items: center"><input type="checkbox" checked> TikTok 公式</label>
-<label style="display: flex; gap: 6px; align-items: center"><input type="checkbox"> TikTok 施設</label>
+<div class="f" style="border-bottom: 0; align-items: flex-start"><span style="width: 150px; font-size: 13px; color: #3B4150; padding-top: 8px">投稿先アカウント</span>
+<div class="acc" style="flex: 1 1 260px; font-size: 14px">
+<div style="display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; padding: 6px 0"><span style="width: 72px; font-size: 12px; font-weight: 700; color: #3B4150">Instagram</span><label style="display: flex; gap: 6px; align-items: center"><input type="checkbox" checked> 公式</label><label style="display: flex; gap: 6px; align-items: center"><input type="checkbox" checked> 泉南ロングパーク<span style="font-size: 12px; color: #5B6270">（施設）</span></label><label style="display: flex; gap: 6px; align-items: center"><input type="checkbox"> 朱雀門カルチャーナイト<span style="font-size: 12px; color: #5B6270">（イベント専用）</span></label></div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; padding: 6px 0"><span style="width: 72px; font-size: 12px; font-weight: 700; color: #3B4150">X</span><label style="display: flex; gap: 6px; align-items: center"><input type="checkbox" checked> 公式</label></div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; padding: 6px 0"><span style="width: 72px; font-size: 12px; font-weight: 700; color: #3B4150">TikTok</span><label style="display: flex; gap: 6px; align-items: center"><input type="checkbox" checked> 公式</label><label style="display: flex; gap: 6px; align-items: center"><input type="checkbox"> 泉南ロングパーク<span style="font-size: 12px; color: #5B6270">（施設）</span></label></div>
+<p style="margin: 6px 0 0; font-size: 12px; line-height: 1.7; color: #5B6270">会場が泉南ロングパークなので、施設アカウントも使う案にしました。ここで選んだアカウントが、このイベントのスケジュール案と臨時投稿の投稿先になります。<a href="settings-accounts.html">アカウントを追加・管理</a></p>
 </div>
 <span class="chip" style="background: #EAF0FF; color: #2350D8">AIの提案</span></div>
 <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 12px">

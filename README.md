@@ -17,6 +17,7 @@
 | `docs/event-sennan-production.html` | 制作リストタブ |
 | `docs/event-sennan-analytics.html` | アナリティクス・レポートタブ |
 | `docs/quick.html` | 臨時投稿 |
+| `docs/settings-accounts.html` | 設定・投稿アカウント（イベントごとに使うアカウントの元になる一覧） |
 
 ## GitHub Pages での公開
 
