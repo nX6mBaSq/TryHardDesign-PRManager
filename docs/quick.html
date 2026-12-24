@@ -68,23 +68,47 @@ a{color:#2350D8}a:hover{color:#163A9E}
 .pv-l{flex:0 0 210px;display:flex;justify-content:center}
 .pv-r{flex:1 1 220px;min-width:0}
 .pv-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pv-h b{font-size:14px}
-.ph{width:210px;box-sizing:border-box;border:1px solid #D5D9E0;border-radius:14px;background:#fff;overflow:hidden;font-size:11px;line-height:1.5;color:#16181D}
-.ph-top{display:flex;align-items:center;gap:6px;padding:8px}
+.dev{width:212px;border:6px solid #16181D;border-radius:26px;overflow:hidden;background:#16181D;box-shadow:0 4px 14px rgba(22,24,29,.12)}
+.scr{position:relative;aspect-ratio:9/19;background:#fff;overflow:hidden;font-size:10.5px;line-height:1.45;color:#16181D}
+.scr.dk{color:#fff}
+.sb{display:flex;justify-content:space-between;align-items:center;padding:5px 12px 3px;font-size:9px;font-weight:700;position:relative;z-index:2}
+.sb i{font-style:normal;letter-spacing:1px}
+.ic{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .av{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#C9CED6,#8A909C);flex:none}
-.ph-media{display:flex;align-items:center;justify-content:center;color:#C9CED6;font-size:11px}
-.ph-acts{display:flex;gap:10px;padding:6px 8px 2px;font-size:13px;color:#3B4150}
-.ph-cap{padding:2px 8px 10px;white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
-.ph-v{position:relative;width:180px;aspect-ratio:9/16;border:0;color:#fff}
-.ph-none{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#C9CED6}
-.ph-side{position:absolute;right:8px;bottom:70px;display:flex;flex-direction:column;gap:12px;font-size:15px;text-align:center}
-.ph-bot{position:absolute;left:8px;right:34px;bottom:10px}
-.ph-who{display:flex;align-items:center;gap:6px}.ph-who .av{width:18px;height:18px}
-.ph-cap2{margin-top:4px;white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 2px rgba(0,0,0,.5)}
-.ph-tt .ph-side{bottom:80px}
-.ph-bar{position:absolute;left:8px;right:8px;top:6px;height:2px;border-radius:2px;background:rgba(255,255,255,.5)}
-.ph-stk{position:absolute;left:14px;right:14px;top:34%;padding:8px;border-radius:8px;background:rgba(255,255,255,.92);color:#16181D;font-weight:700;text-align:center;white-space:pre-wrap}
-.ph-link{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);padding:4px 10px;border-radius:8px;background:#fff;color:#2350D8;font-weight:700;white-space:nowrap}
-.ph-x{width:230px}.xp-t{padding:0 8px 8px;white-space:pre-wrap}.ph-x .ph-media{margin:0 8px}
+.med{display:flex;align-items:center;justify-content:center;color:#C9CED6;font-size:10px}
+.none{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#C9CED6;font-size:10px}
+.ht{color:#00376B}.lk{color:#00376B}.dk .ht,.dk .lk{color:#fff;font-weight:700}
+.more{color:#8A909C}.dk .more{color:rgba(255,255,255,.75);font-weight:700}
+.ig-h{display:flex;align-items:center;gap:7px;padding:6px 8px}.ig-h b{font-size:10.5px}.ig-h .dots{margin-left:auto;letter-spacing:1px;font-size:9px}
+.ig-a{display:flex;gap:11px;align-items:center;padding:7px 8px 3px}.ig-a .sp{flex:1}
+.ig-l{padding:0 8px;font-weight:700}
+.ig-c{padding:2px 8px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.ig-t{padding:3px 8px;color:#8A909C;font-size:9px}
+.v-tl{position:absolute;top:22px;left:12px;font-size:13px;font-weight:700;z-index:2}
+.v-side{position:absolute;right:7px;bottom:58px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9px;z-index:2}
+.v-side .ic{width:20px;height:20px;margin-top:7px}
+.v-bot{position:absolute;left:9px;right:38px;bottom:12px;z-index:2;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.v-who{display:flex;align-items:center;gap:6px}.v-who .av{width:20px;height:20px}
+.fl{padding:1px 7px;border:1px solid rgba(255,255,255,.8);border-radius:6px;font-size:9px;font-weight:700}
+.v-c{margin-top:5px;white-space:pre-wrap;overflow-wrap:anywhere}
+.v-au{margin-top:5px;font-size:9px}
+.st-bar{position:absolute;left:8px;right:8px;top:20px;display:flex;gap:3px;z-index:2}.st-bar span{flex:1;height:2px;border-radius:2px;background:rgba(255,255,255,.95)}
+.st-who{position:absolute;left:9px;top:28px;display:flex;align-items:center;gap:6px;z-index:2}.st-who .av{width:20px;height:20px}.st-who small{opacity:.8}
+.st-stk{position:absolute;left:16px;right:16px;top:36%;padding:8px;border-radius:8px;background:rgba(255,255,255,.94);color:#16181D;font-size:11px;font-weight:700;text-align:center;white-space:pre-wrap;z-index:2}
+.st-link{position:absolute;left:50%;bottom:52px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:5px 10px;border-radius:8px;background:#fff;color:#2350D8;font-weight:700;white-space:nowrap;z-index:2}
+.st-link .ic{width:12px;height:12px}
+.st-rep{position:absolute;left:9px;right:9px;bottom:12px;display:flex;align-items:center;gap:8px;z-index:2}.st-rep span{flex:1;padding:5px 10px;border:1px solid rgba(255,255,255,.7);border-radius:999px;font-size:9px}
+.x-p{display:flex;gap:7px;padding:8px 9px;border-top:1px solid #EEF0F3}
+.x-b{flex:1;min-width:0}.x-n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.x-n span{color:#5B6270}
+.x-t{margin-top:2px;white-space:pre-wrap;overflow-wrap:anywhere}.x-t .ht,.x-t .lk{color:#1D9BF0}
+.over{background:#FDECEC;color:#A3271F}
+.x-m{margin-top:7px;border-radius:10px;aspect-ratio:16/9;border:1px solid #E3E6EB}
+.x-a{display:flex;justify-content:space-between;margin-top:7px;color:#5B6270;font-size:9px}.x-a span{display:flex;align-items:center;gap:3px}.x-a .ic{width:14px;height:14px}
+.x-top{padding:2px 12px 6px;display:flex;gap:16px;font-size:10px;color:#5B6270;border-bottom:1px solid #EEF0F3}.x-top b{color:#16181D;border-bottom:2px solid #1D9BF0;padding-bottom:4px}
+.tt-tabs{position:absolute;top:22px;left:0;right:0;display:flex;justify-content:center;gap:14px;font-size:11px;z-index:2;opacity:.85}.tt-tabs b{opacity:1;border-bottom:2px solid #fff;padding-bottom:2px}
+.tt-av{position:relative;margin-bottom:6px}.tt-av .av{width:28px;height:28px;border:1.5px solid #fff}.tt-av i{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);width:13px;height:13px;border-radius:50%;background:#EE1D52;color:#fff;font-style:normal;font-size:10px;line-height:13px;text-align:center}
+.tt-c{margin-top:4px;white-space:pre-wrap;overflow-wrap:anywhere}
+.ig-cap-note{font-size:11px;color:#5B6270;margin-top:6px}
 .cm{margin-top:4px;font-size:12px;color:#5B6270}
 .ta{display:block;margin-top:8px;width:100%;height:170px;box-sizing:border-box;padding:10px;border:1px solid #D5D9E0;border-radius:8px;font:inherit;font-size:13px;line-height:1.7}
 </style>
@@ -188,31 +212,85 @@ a{color:#2350D8}a:hover{color:#163A9E}
 </sc-if>
 <div class="pvs">
 <sc-if value="{{tIgs}}" hint-placeholder-val="{{ true }}">
-<div class="pv"><div class="pv-l"><div class="ph ph-v" style="background: {{pbg_igs}}"><div class="ph-none">{{pnone_igs}}</div><div class="ph-bar"></div><div class="ph-who" style="position: absolute; top: 14px; left: 10px"><span class="av"></span><b>{{an_igs}}</b></div><div class="ph-stk">{{txt_igs}}</div><div class="ph-link">🔗 詳細を見る</div></div></div><div class="pv-r"><div class="pv-h"><span class="dot bi"></span><b>Instagram 公式</b><span class="kt">ストーリーズ</span></div><div class="cm">{{f_igs_card}}</div><label for="e_igs" style="display: block; margin-top: 8px; font-size: 12px; color: #3B4150">画面に載せる文字 ・ 24時間で消えます</label><textarea id="e_igs" class="ta" value="{{txt_igs}}" onChange="{{on_igs}}"></textarea></div></div>
+<div class="pv"><div class="pv-l"><div class="dev"><div class="scr dk" style="background: {{pbg_igs}}"><div class="sb"><span>12:00</span><i>▂▄▆ ▭</i></div>
+<div class="none">{{pnone_igs}}</div>
+<div class="st-bar"><span></span></div>
+<div class="st-who"><span class="av"></span><b>{{an_igs}}</b><small>今</small></div>
+<div class="st-stk" data-html="{{html_igs}}"></div>
+<div class="st-link"><svg class="ic" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>詳細を見る</div>
+<div class="st-rep"><span>メッセージを送信</span><svg class="ic" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9.3-9.3A4.9 4.9 0 0 1 12 6.4a4.9 4.9 0 0 1 9.3 4.3C19.5 15.4 12 20 12 20z"/></svg><svg class="ic" viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-6.5 18-4-7.5L3 9.5z"/></svg></div>
+</div></div></div><div class="pv-r"><div class="pv-h"><span class="dot bi"></span><b>Instagram 公式</b><span class="kt">ストーリーズ</span></div><div class="cm">{{f_igs_card}}</div><label for="e_igs" style="display: block; margin-top: 8px; font-size: 12px; color: #3B4150">画面に載せる文字 ・ 24時間で消えます</label><textarea id="e_igs" class="ta" value="{{txt_igs}}" onChange="{{on_igs}}"></textarea></div></div>
 </sc-if>
 <sc-if value="{{tIg}}" hint-placeholder-val="{{ true }}">
-<div class="pv"><div class="pv-l"><div class="ph"><div class="ph-top"><span class="av"></span><b>{{an_ig}}</b></div><div class="ph-media" style="aspect-ratio: 4 / 5; background: {{pbg_ig}}">{{pnone_ig}}</div><div class="ph-acts">♡　◯　➤<span style="margin-left: auto">▢</span></div><div class="ph-cap"><b>{{an_ig}}</b> {{txt_ig}}</div></div></div><div class="pv-r"><div class="pv-h"><span class="dot bi"></span><b>Instagram 公式</b><span class="kt">フィード</span></div><div class="cm">{{f_ig_card}}</div><label for="e_ig" style="display: block; margin-top: 8px; font-size: 12px; color: #3B4150">キャプション</label><textarea id="e_ig" class="ta" value="{{txt_ig}}" onChange="{{on_ig}}"></textarea></div></div>
+<div class="pv"><div class="pv-l"><div class="dev"><div class="scr"><div class="sb"><span>12:00</span><i>▂▄▆ ▭</i></div>
+<div class="ig-h"><span class="av"></span><b>{{an_ig}}</b><span class="dots">•••</span></div>
+<div class="med" style="aspect-ratio: 4 / 5; background: {{pbg_ig}}">{{pnone_ig}}</div>
+<div class="ig-a"><svg class="ic" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9.3-9.3A4.9 4.9 0 0 1 12 6.4a4.9 4.9 0 0 1 9.3 4.3C19.5 15.4 12 20 12 20z"/></svg><svg class="ic" viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 1 1-3.6-6.9 8.5 8.5 0 0 1 3.6 6.9zM20.5 20.5l-2.8-2.8"/></svg><svg class="ic" viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-6.5 18-4-7.5L3 9.5z"/></svg><span class="sp"></span><svg class="ic" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"/></svg></div>
+<div class="ig-l">「いいね！」0件</div>
+<div class="ig-c" data-html="{{html_ig}}"></div>
+<div class="ig-t">たった今</div>
+</div></div></div><div class="pv-r"><div class="pv-h"><span class="dot bi"></span><b>Instagram 公式</b><span class="kt">フィード</span></div><div class="cm">{{f_ig_card}}</div><label for="e_ig" style="display: block; margin-top: 8px; font-size: 12px; color: #3B4150">キャプション</label><textarea id="e_ig" class="ta" value="{{txt_ig}}" onChange="{{on_ig}}"></textarea></div></div>
 </sc-if>
 <sc-if value="{{tIgr}}" hint-placeholder-val="{{ true }}">
-<div class="pv"><div class="pv-l"><div class="ph ph-v " style="background: {{pbg_igr}}"><div class="ph-none">{{pnone_igr}}</div><div class="ph-side"><span>♡</span><span>◯</span><span>➤</span></div><div class="ph-bot"><div class="ph-who"><span class="av"></span><b>{{an_igr}}</b></div><div class="ph-cap2">{{txt_igr}}</div></div></div></div><div class="pv-r"><div class="pv-h"><span class="dot bi"></span><b>Instagram 公式</b><span class="kt">リール</span></div><div class="cm">{{f_igr_card}}</div><label for="e_igr" style="display: block; margin-top: 8px; font-size: 12px; color: #3B4150">キャプション ・ 表紙は AI が選択</label><textarea id="e_igr" class="ta" value="{{txt_igr}}" onChange="{{on_igr}}"></textarea></div></div>
+<div class="pv"><div class="pv-l"><div class="dev"><div class="scr dk" style="background: {{pbg_igr}}"><div class="sb"><span>12:00</span><i>▂▄▆ ▭</i></div>
+<div class="none">{{pnone_igr}}</div>
+<div class="v-tl">リール</div>
+<div class="v-side"><svg class="ic" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9.3-9.3A4.9 4.9 0 0 1 12 6.4a4.9 4.9 0 0 1 9.3 4.3C19.5 15.4 12 20 12 20z"/></svg><span>0</span><svg class="ic" viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 1 1-3.6-6.9 8.5 8.5 0 0 1 3.6 6.9zM20.5 20.5l-2.8-2.8"/></svg><span>0</span><svg class="ic" viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-6.5 18-4-7.5L3 9.5z"/></svg><span>&nbsp;</span><span style="font-size: 11px; margin-top: 6px">•••</span></div>
+<div class="v-bot"><div class="v-who"><span class="av"></span><b>{{an_igr}}</b><span class="fl">フォロー</span></div><div class="v-c" data-html="{{html_igr}}"></div><div class="v-au">♪ {{an_igr}} ・ オリジナル音源</div></div>
+</div></div></div><div class="pv-r"><div class="pv-h"><span class="dot bi"></span><b>Instagram 公式</b><span class="kt">リール</span></div><div class="cm">{{f_igr_card}}</div><label for="e_igr" style="display: block; margin-top: 8px; font-size: 12px; color: #3B4150">キャプション ・ 表紙は AI が選択</label><textarea id="e_igr" class="ta" value="{{txt_igr}}" onChange="{{on_igr}}"></textarea></div></div>
 </sc-if>
 <sc-if value="{{tIgf}}" hint-placeholder-val="{{ true }}">
-<div class="pv"><div class="pv-l"><div class="ph"><div class="ph-top"><span class="av"></span><b>{{an_igf}}</b></div><div class="ph-media" style="aspect-ratio: 4 / 5; background: {{pbg_igf}}">{{pnone_igf}}</div><div class="ph-acts">♡　◯　➤<span style="margin-left: auto">▢</span></div><div class="ph-cap"><b>{{an_igf}}</b> {{txt_igf}}</div></div></div><div class="pv-r"><div class="pv-h"><span class="dot bi"></span><b>Instagram {{nEv}}</b><span class="kt">フィード</span></div><div class="cm">{{f_igf_card}}</div><label for="e_igf" style="display: block; margin-top: 8px; font-size: 12px; color: #3B4150">キャプション</label><textarea id="e_igf" class="ta" value="{{txt_igf}}" onChange="{{on_igf}}"></textarea></div></div>
+<div class="pv"><div class="pv-l"><div class="dev"><div class="scr"><div class="sb"><span>12:00</span><i>▂▄▆ ▭</i></div>
+<div class="ig-h"><span class="av"></span><b>{{an_igf}}</b><span class="dots">•••</span></div>
+<div class="med" style="aspect-ratio: 4 / 5; background: {{pbg_igf}}">{{pnone_igf}}</div>
+<div class="ig-a"><svg class="ic" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9.3-9.3A4.9 4.9 0 0 1 12 6.4a4.9 4.9 0 0 1 9.3 4.3C19.5 15.4 12 20 12 20z"/></svg><svg class="ic" viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 1 1-3.6-6.9 8.5 8.5 0 0 1 3.6 6.9zM20.5 20.5l-2.8-2.8"/></svg><svg class="ic" viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-6.5 18-4-7.5L3 9.5z"/></svg><span class="sp"></span><svg class="ic" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"/></svg></div>
+<div class="ig-l">「いいね！」0件</div>
+<div class="ig-c" data-html="{{html_igf}}"></div>
+<div class="ig-t">たった今</div>
+</div></div></div><div class="pv-r"><div class="pv-h"><span class="dot bi"></span><b>Instagram {{nEv}}</b><span class="kt">フィード</span></div><div class="cm">{{f_igf_card}}</div><label for="e_igf" style="display: block; margin-top: 8px; font-size: 12px; color: #3B4150">キャプション</label><textarea id="e_igf" class="ta" value="{{txt_igf}}" onChange="{{on_igf}}"></textarea></div></div>
 </sc-if>
 <sc-if value="{{tIgfr}}" hint-placeholder-val="{{ true }}">
-<div class="pv"><div class="pv-l"><div class="ph ph-v " style="background: {{pbg_igfr}}"><div class="ph-none">{{pnone_igfr}}</div><div class="ph-side"><span>♡</span><span>◯</span><span>➤</span></div><div class="ph-bot"><div class="ph-who"><span class="av"></span><b>{{an_igfr}}</b></div><div class="ph-cap2">{{txt_igfr}}</div></div></div></div><div class="pv-r"><div class="pv-h"><span class="dot bi"></span><b>Instagram {{nEv}}</b><span class="kt">リール</span></div><div class="cm">{{f_igfr_card}}</div><label for="e_igfr" style="display: block; margin-top: 8px; font-size: 12px; color: #3B4150">キャプション ・ 表紙は AI が選択</label><textarea id="e_igfr" class="ta" value="{{txt_igfr}}" onChange="{{on_igfr}}"></textarea></div></div>
+<div class="pv"><div class="pv-l"><div class="dev"><div class="scr dk" style="background: {{pbg_igfr}}"><div class="sb"><span>12:00</span><i>▂▄▆ ▭</i></div>
+<div class="none">{{pnone_igfr}}</div>
+<div class="v-tl">リール</div>
+<div class="v-side"><svg class="ic" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9.3-9.3A4.9 4.9 0 0 1 12 6.4a4.9 4.9 0 0 1 9.3 4.3C19.5 15.4 12 20 12 20z"/></svg><span>0</span><svg class="ic" viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 1 1-3.6-6.9 8.5 8.5 0 0 1 3.6 6.9zM20.5 20.5l-2.8-2.8"/></svg><span>0</span><svg class="ic" viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-6.5 18-4-7.5L3 9.5z"/></svg><span>&nbsp;</span><span style="font-size: 11px; margin-top: 6px">•••</span></div>
+<div class="v-bot"><div class="v-who"><span class="av"></span><b>{{an_igfr}}</b><span class="fl">フォロー</span></div><div class="v-c" data-html="{{html_igfr}}"></div><div class="v-au">♪ {{an_igfr}} ・ オリジナル音源</div></div>
+</div></div></div><div class="pv-r"><div class="pv-h"><span class="dot bi"></span><b>Instagram {{nEv}}</b><span class="kt">リール</span></div><div class="cm">{{f_igfr_card}}</div><label for="e_igfr" style="display: block; margin-top: 8px; font-size: 12px; color: #3B4150">キャプション ・ 表紙は AI が選択</label><textarea id="e_igfr" class="ta" value="{{txt_igfr}}" onChange="{{on_igfr}}"></textarea></div></div>
 </sc-if>
 <sc-if value="{{tIgfs}}" hint-placeholder-val="{{ true }}">
-<div class="pv"><div class="pv-l"><div class="ph ph-v" style="background: {{pbg_igfs}}"><div class="ph-none">{{pnone_igfs}}</div><div class="ph-bar"></div><div class="ph-who" style="position: absolute; top: 14px; left: 10px"><span class="av"></span><b>{{an_igfs}}</b></div><div class="ph-stk">{{txt_igfs}}</div><div class="ph-link">🔗 詳細を見る</div></div></div><div class="pv-r"><div class="pv-h"><span class="dot bi"></span><b>Instagram {{nEv}}</b><span class="kt">ストーリーズ</span></div><div class="cm">{{f_igfs_card}}</div><label for="e_igfs" style="display: block; margin-top: 8px; font-size: 12px; color: #3B4150">画面に載せる文字 ・ 24時間で消えます</label><textarea id="e_igfs" class="ta" value="{{txt_igfs}}" onChange="{{on_igfs}}"></textarea></div></div>
+<div class="pv"><div class="pv-l"><div class="dev"><div class="scr dk" style="background: {{pbg_igfs}}"><div class="sb"><span>12:00</span><i>▂▄▆ ▭</i></div>
+<div class="none">{{pnone_igfs}}</div>
+<div class="st-bar"><span></span></div>
+<div class="st-who"><span class="av"></span><b>{{an_igfs}}</b><small>今</small></div>
+<div class="st-stk" data-html="{{html_igfs}}"></div>
+<div class="st-link"><svg class="ic" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>詳細を見る</div>
+<div class="st-rep"><span>メッセージを送信</span><svg class="ic" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9.3-9.3A4.9 4.9 0 0 1 12 6.4a4.9 4.9 0 0 1 9.3 4.3C19.5 15.4 12 20 12 20z"/></svg><svg class="ic" viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-6.5 18-4-7.5L3 9.5z"/></svg></div>
+</div></div></div><div class="pv-r"><div class="pv-h"><span class="dot bi"></span><b>Instagram {{nEv}}</b><span class="kt">ストーリーズ</span></div><div class="cm">{{f_igfs_card}}</div><label for="e_igfs" style="display: block; margin-top: 8px; font-size: 12px; color: #3B4150">画面に載せる文字 ・ 24時間で消えます</label><textarea id="e_igfs" class="ta" value="{{txt_igfs}}" onChange="{{on_igfs}}"></textarea></div></div>
 </sc-if>
 <sc-if value="{{tX}}" hint-placeholder-val="{{ true }}">
-<div class="pv"><div class="pv-l"><div class="ph ph-x"><div class="ph-top"><span class="av"></span><div><b>公式</b> <span style="color: #5B6270">@[公式アカウント名]</span></div></div><div class="xp-t">{{txt_x}}</div><sc-if value="{{phas_x}}" hint-placeholder-val="{{ true }}"><div class="ph-media" style="aspect-ratio: 16 / 9; border-radius: 10px; background: {{pbg_x}}"></div></sc-if><div class="ph-acts" style="justify-content: space-between">◯<span>⇄</span><span>♡</span><span>▥</span></div></div></div><div class="pv-r"><div class="pv-h"><span class="dot bx"></span><b>X 公式</b><span class="kt">ポスト</span></div><div class="cm">{{f_x_card}}</div><label for="e_x" style="display: block; margin-top: 8px; font-size: 12px; color: #3B4150">本文 ・ {{xCount}} / 140 字</label><textarea id="e_x" class="ta" value="{{txt_x}}" onChange="{{on_x}}"></textarea></div></div>
+<div class="pv"><div class="pv-l"><div class="dev"><div class="scr"><div class="sb"><span>12:00</span><i>▂▄▆ ▭</i></div>
+<div class="x-top"><b>おすすめ</b><span>フォロー中</span></div>
+<div class="x-p"><span class="av"></span><div class="x-b"><div class="x-n"><b>公式</b> <span>@[公式アカウント名] ・ 今</span></div>
+<div class="x-t" data-html="{{html_x}}"></div>
+<sc-if value="{{phas_x}}" hint-placeholder-val="{{ true }}"><div class="x-m" style="background: {{pbg_x}}"></div></sc-if>
+<div class="x-a"><span><svg class="ic" viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 1 1-3.6-6.9 8.5 8.5 0 0 1 3.6 6.9zM20.5 20.5l-2.8-2.8"/></svg>0</span><span><svg class="ic" viewBox="0 0 24 24"><path d="M4 9l3-3 3 3M7 6v9a3 3 0 0 0 3 3h5M20 15l-3 3-3-3M17 18V9a3 3 0 0 0-3-3H9"/></svg>0</span><span><svg class="ic" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9.3-9.3A4.9 4.9 0 0 1 12 6.4a4.9 4.9 0 0 1 9.3 4.3C19.5 15.4 12 20 12 20z"/></svg>0</span><span><svg class="ic" viewBox="0 0 24 24"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg>0</span></div></div></div>
+</div></div></div><div class="pv-r"><div class="pv-h"><span class="dot bx"></span><b>X 公式</b><span class="kt">ポスト</span></div><div class="cm">{{f_x_card}}</div><label for="e_x" style="display: block; margin-top: 8px; font-size: 12px; color: {{xCountColor}}">本文 ・ {{xCount}} / 140 字{{xOverNote}}</label><textarea id="e_x" class="ta" value="{{txt_x}}" onChange="{{on_x}}"></textarea></div></div>
 </sc-if>
 <sc-if value="{{tTt}}" hint-placeholder-val="{{ true }}">
-<div class="pv"><div class="pv-l"><div class="ph ph-v ph-tt" style="background: {{pbg_tt}}"><div class="ph-none">{{pnone_tt}}</div><div class="ph-side"><span>♡</span><span>◯</span><span>➤</span></div><div class="ph-bot"><div class="ph-who"><span class="av"></span><b>{{an_tt}}</b></div><div class="ph-cap2">{{txt_tt}}</div></div></div></div><div class="pv-r"><div class="pv-h"><span class="dot bt"></span><b>TikTok 公式</b><span class="kt">動画</span></div><div class="cm">{{f_tt_card}}</div><label for="e_tt" style="display: block; margin-top: 8px; font-size: 12px; color: #3B4150">キャプション</label><textarea id="e_tt" class="ta" value="{{txt_tt}}" onChange="{{on_tt}}"></textarea></div></div>
+<div class="pv"><div class="pv-l"><div class="dev"><div class="scr dk" style="background: {{pbg_tt}}"><div class="sb"><span>12:00</span><i>▂▄▆ ▭</i></div>
+<div class="none">{{pnone_tt}}</div>
+<div class="tt-tabs"><span>フォロー中</span><b>おすすめ</b></div>
+<div class="v-side" style="bottom: 64px"><span class="tt-av"><span class="av" style="display: block"></span><i>+</i></span><svg class="ic" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9.3-9.3A4.9 4.9 0 0 1 12 6.4a4.9 4.9 0 0 1 9.3 4.3C19.5 15.4 12 20 12 20z"/></svg><span>0</span><svg class="ic" viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 1 1-3.6-6.9 8.5 8.5 0 0 1 3.6 6.9zM20.5 20.5l-2.8-2.8"/></svg><span>0</span><svg class="ic" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"/></svg><span>0</span><svg class="ic" viewBox="0 0 24 24"><path d="M14 5l7 7-7 7v-4c-6 0-9 2-11 5 1-6 4-10 11-11z"/></svg><span>0</span></div>
+<div class="v-bot"><b>{{an_tt}}</b><div class="tt-c" data-html="{{html_tt}}"></div><div class="v-au">♪ オリジナル楽曲 - {{an_tt}}</div></div>
+</div></div></div><div class="pv-r"><div class="pv-h"><span class="dot bt"></span><b>TikTok 公式</b><span class="kt">動画</span></div><div class="cm">{{f_tt_card}}</div><label for="e_tt" style="display: block; margin-top: 8px; font-size: 12px; color: #3B4150">キャプション</label><textarea id="e_tt" class="ta" value="{{txt_tt}}" onChange="{{on_tt}}"></textarea></div></div>
 </sc-if>
 <sc-if value="{{tTtf}}" hint-placeholder-val="{{ true }}">
-<div class="pv"><div class="pv-l"><div class="ph ph-v ph-tt" style="background: {{pbg_ttf}}"><div class="ph-none">{{pnone_ttf}}</div><div class="ph-side"><span>♡</span><span>◯</span><span>➤</span></div><div class="ph-bot"><div class="ph-who"><span class="av"></span><b>{{an_ttf}}</b></div><div class="ph-cap2">{{txt_ttf}}</div></div></div></div><div class="pv-r"><div class="pv-h"><span class="dot bt"></span><b>TikTok {{nEv}}</b><span class="kt">動画</span></div><div class="cm">{{f_ttf_card}}</div><label for="e_ttf" style="display: block; margin-top: 8px; font-size: 12px; color: #3B4150">キャプション</label><textarea id="e_ttf" class="ta" value="{{txt_ttf}}" onChange="{{on_ttf}}"></textarea></div></div>
+<div class="pv"><div class="pv-l"><div class="dev"><div class="scr dk" style="background: {{pbg_ttf}}"><div class="sb"><span>12:00</span><i>▂▄▆ ▭</i></div>
+<div class="none">{{pnone_ttf}}</div>
+<div class="tt-tabs"><span>フォロー中</span><b>おすすめ</b></div>
+<div class="v-side" style="bottom: 64px"><span class="tt-av"><span class="av" style="display: block"></span><i>+</i></span><svg class="ic" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9.3-9.3A4.9 4.9 0 0 1 12 6.4a4.9 4.9 0 0 1 9.3 4.3C19.5 15.4 12 20 12 20z"/></svg><span>0</span><svg class="ic" viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 1 1-3.6-6.9 8.5 8.5 0 0 1 3.6 6.9zM20.5 20.5l-2.8-2.8"/></svg><span>0</span><svg class="ic" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"/></svg><span>0</span><svg class="ic" viewBox="0 0 24 24"><path d="M14 5l7 7-7 7v-4c-6 0-9 2-11 5 1-6 4-10 11-11z"/></svg><span>0</span></div>
+<div class="v-bot"><b>{{an_ttf}}</b><div class="tt-c" data-html="{{html_ttf}}"></div><div class="v-au">♪ オリジナル楽曲 - {{an_ttf}}</div></div>
+</div></div></div><div class="pv-r"><div class="pv-h"><span class="dot bt"></span><b>TikTok {{nEv}}</b><span class="kt">動画</span></div><div class="cm">{{f_ttf_card}}</div><label for="e_ttf" style="display: block; margin-top: 8px; font-size: 12px; color: #3B4150">キャプション</label><textarea id="e_ttf" class="ta" value="{{txt_ttf}}" onChange="{{on_ttf}}"></textarea></div></div>
 </sc-if>
 </div>
 <sc-if value="{{notSent}}" hint-placeholder-val="{{ true }}">
@@ -265,6 +343,8 @@ function DCMount(Comp) {
         el.addEventListener(ev, (e) => { const f = vals[k]; if (typeof f === 'function') f(e); });
       } else if (['checked', 'disabled', 'selected'].includes(name) && k) {
         binds.push({ kind: 'prop', el, prop: name, k });
+      } else if (name === 'data-html' && k) {
+        binds.push({ kind: 'html', el, k });
       } else if (name === 'value' && k) {
         binds.push({ kind: 'value', el, k });
       } else {
@@ -283,6 +363,7 @@ function DCMount(Comp) {
       if (b.kind === 'if') b.el.style.display = vals[b.k] ? 'contents' : 'none';
       else if (b.kind === 'prop') b.el[b.prop] = !!vals[b.k];
       else if (b.kind === 'value') { const v = vals[b.k] == null ? '' : String(vals[b.k]); if (b.el.value !== v) b.el.value = v; }
+      else if (b.kind === 'html') { const v = vals[b.k] == null ? '' : String(vals[b.k]); if (b.el.__h !== v) { b.el.innerHTML = v; b.el.__h = v; } }
       else if (b.kind === 'attr') b.el.setAttribute(b.name, fill(b.tpl));
       else b.el.nodeValue = fill(b.tpl);
     }
@@ -369,6 +450,42 @@ f('pick2', () => { if (!kind) this.setFile(k, this.defKind[k]); });
 f('card', '素材：' + (kind ? this.mock[k][kind] : k === 'x' ? 'なし（文章だけ）' : '未添付'));
 return o;
 }
+esc(t) { return t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+// ハッシュタグ・メンション・URL に色を付ける
+rich(t) {
+return this.esc(t).replace(/(https?:\/\/[^\s]+)|([#＃][^\s#＃]+)|(@[^\s@]+)/g, (m, u, h, a) => '<span class="' + (u ? 'lk' : 'ht') + '">' + m + '</span>');
+}
+// 長い文章を各媒体の見え方に近い長さで省略する
+clip(t, lines, chars, moreText) {
+const ls = t.split('\n');
+let out = ls.slice(0, lines).join('\n');
+if (out.length > chars) out = out.slice(0, chars);
+return out.length < t.length ? this.rich(out.replace(/\s+$/, '')) + '… <span class="more">' + moreText + '</span>' : this.rich(t);
+}
+// X の文字数（全角 1・半角 0.5・URL は 11.5 として数える）。140 字を超えた部分は赤くする
+xWeigh(t) {
+const parts = t.split(/(https?:\/\/[^\s]+)/);
+let w = 0, html = '', over = false;
+for (const part of parts) {
+if (!part) continue;
+if (/^https?:\/\//.test(part)) {
+w += 23;
+const h = '<span class="lk">' + this.esc(part) + '</span>';
+html += w > 280 ? '<span class="over">' + h + '</span>' : h;
+if (w > 280) over = true;
+continue;
+}
+for (const ch of part) {
+const c = ch.codePointAt(0);
+w += c <= 0x10FF || (c >= 0x2000 && c <= 0x200D) || (c >= 0x2010 && c <= 0x201F) || (c >= 0x2032 && c <= 0x2037) ? 1 : 2;
+if (w > 280 && !over) { over = true; html += '<span class="over">'; }
+html += this.esc(ch);
+}
+}
+if (over) html += '</span>';
+html = html.replace(/([#＃][^\s#＃<]+)/g, '<span class="ht">$1</span>');
+return { count: Math.ceil(w / 2), html: html, over: w > 280 };
+}
 previews(evc) {
 const o = {};
 for (const k of Object.keys(this.mock)) {
@@ -379,6 +496,8 @@ o['an_' + k] = /^(igf|igfr|igfs|ttf)$/.test(k) ? evc.name : k === 'x' || k === '
 o['pbg_' + k] = kind === 'video' ? 'linear-gradient(170deg, #4B3F7A, #1E2A44)' : kind === 'image' ? 'linear-gradient(160deg, #5A6E96, #1E2A44)' : '#3B4150';
 o['pnone_' + k] = kind ? '' : '素材なし';
 o['phas_' + k] = !!kind;
+const tx = this.state.txt[k] || '';
+o['html_' + k] = /^(igs|igfs)$/.test(k) ? this.esc(tx) : /^(ig|igf)$/.test(k) ? this.clip(tx, 2, 60, '続きを読む') : /^(igr|igfr)$/.test(k) ? this.clip(tx, 1, 24, 'もっと見る') : /^(tt|ttf)$/.test(k) ? this.clip(tx, 2, 44, 'もっと見る') : this.xWeigh(tx).html;
 }
 return o;
 }
@@ -400,9 +519,10 @@ label = m + '/' + d + '（' + w + '）' + Number(h) + ':' + mi;
 const past = at && !!label && new Date(date + 'T' + time) < new Date();
 const noTarget = !Object.values(t).some(Boolean);
 const lacking = ['ig', 'igr', 'igs', 'igf', 'igfr', 'igfs', 'tt', 'ttf'].filter((k) => t[k] && this.missing(k));
-const blocked = noTarget || lacking.length > 0 || (at && (past || !label));
+const xOver = t.x && this.xWeigh(this.state.txt.x).over;
+const blocked = noTarget || lacking.length > 0 || xOver || (at && (past || !label));
 const whenText = at ? (label ? label + ' に投稿します' : '投稿日時を選んでください') : '押すとすぐに投稿します';
-const blockMsg = noTarget ? '投稿先を 1 つ以上選んでください' : lacking.length ? '素材が付いていない投稿先があります（3 を確認）' : at && !label ? '投稿日時を選んでください（5 を確認）' : past ? '投稿の時刻が過ぎています（5 を確認）' : '';
+const blockMsg = noTarget ? '投稿先を 1 つ以上選んでください' : lacking.length ? '素材が付いていない投稿先があります（3 を確認）' : xOver ? 'X の本文が 140 字を超えています（6 を確認）' : at && !label ? '投稿日時を選んでください（5 を確認）' : past ? '投稿の時刻が過ぎています（5 を確認）' : '';
 return Object.assign({}, this.previews(evc), this.fit('ig'), this.fit('igr'), this.fit('igs'), this.fit('igf'), this.fit('igfr'), this.fit('igfs'), this.fit('x'), this.fit('tt'), this.fit('ttf'), {
 prompt: this.state.prompt,
 onPrompt: (e) => this.edit({ prompt: e.target.value }),
@@ -421,7 +541,9 @@ send: () => { if (!blocked) this.setState({ step: 'sent' }); },
 ev: this.state.ev,
 onEv: (e) => this.edit({ ev: e.target.value }),
 nEv: evc.name,
-xCount: [...this.state.txt.x].length,
+xCount: this.xWeigh(this.state.txt.x).count,
+xCountColor: this.xWeigh(this.state.txt.x).over ? '#A3271F' : '#3B4150',
+xOverNote: this.xWeigh(this.state.txt.x).over ? '（超えた部分はプレビューで赤く表示）' : '',
 selText: noTarget ? 'まだ選んでいません' : Object.values(t).filter(Boolean).length + ' 件に投稿します',
 tIg: t.ig, tIgr: t.igr, tIgs: t.igs, tIgf: t.igf, tIgfr: t.igfr, tIgfs: t.igfs, tX: t.x, tTt: t.tt, tTtf: t.ttf,
 tgIg: () => this.toggle('ig'), tgIgr: () => this.toggle('igr'), tgIgs: () => this.toggle('igs'), tgIgf: () => this.toggle('igf'), tgIgfr: () => this.toggle('igfr'), tgIgfs: () => this.toggle('igfs'), tgX: () => this.toggle('x'), tgTt: () => this.toggle('tt'), tgTtf: () => this.toggle('ttf'),
