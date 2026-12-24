@@ -81,11 +81,11 @@ a{color:#2350D8}a:hover{color:#163A9E}
 <a class="nav on" href="quick.html">臨時投稿</a>
 <a class="nav" href="settings-accounts.html">設定</a>
 </nav>
-<div style="margin-top: 24px; padding: 0 12px; font-size: 12px; color: #5B6270">ログイン中：企画部</div>
+<div style="margin-top: 24px; padding: 0 12px; font-size: 12px; color: #5B6270">ログイン中：山田さん（投稿承認）</div>
 </aside>
 <main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box">
 <h1 style="margin: 0; font-size: 24px">臨時投稿</h1>
-<p style="margin: 6px 0 0; font-size: 14px; color: #5B6270">投稿先ごとに素材を付けて依頼を書くと、AI が投稿文を作ります。承認されると自動で投稿されます。</p>
+<p style="margin: 6px 0 0; font-size: 14px; color: #5B6270">投稿先ごとに素材を付けて依頼を書くと、AI が投稿文を作ります。内容を確かめて、そのまま投稿・予約できます。</p>
 
 <section class="box" style="margin-top: 20px">
 <label class="sh" for="ev" style="margin-top: 0"><span class="sn">1</span>どのイベントの投稿か</label>
@@ -133,7 +133,7 @@ a{color:#2350D8}a:hover{color:#163A9E}
 <section class="box" style="flex: 2 1 300px">
 <span class="sh" style="margin-top: 0"><span class="sn">5</span>いつ投稿するか</span>
 <div style="display: flex; flex-wrap: wrap; gap: 4px 16px">
-<label class="opt"><input type="radio" name="when" checked="{{sNow}}" onChange="{{sPickNow}}"> 承認されたらすぐ</label>
+<label class="opt"><input type="radio" name="when" checked="{{sNow}}" onChange="{{sPickNow}}"> 今すぐ</label>
 <label class="opt"><input type="radio" name="when" checked="{{sAt}}" onChange="{{sPickAt}}"> 時刻を指定</label>
 </div>
 <sc-if value="{{sAt}}" hint-placeholder-val="{{ false }}">
@@ -142,16 +142,9 @@ a{color:#2350D8}a:hover{color:#163A9E}
 <label style="flex: 1 1 150px; font-size: 12px; color: #3B4150">日付<input type="date" value="{{sDate}}" onChange="{{sOnDate}}" class="fld" style="display: block; margin-top: 4px"></label>
 <label style="flex: 1 1 110px; font-size: 12px; color: #3B4150">時刻<input type="time" step="300" value="{{sTime}}" onChange="{{sOnTime}}" class="fld" style="display: block; margin-top: 4px"></label>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px">
-<button class="pick" type="button" style="{{sP1Style}}" onClick="{{sPick1}}" title="雨の日の朝、天気と予定を確認する時間帯に届きます">明日 7:30 ・ AIおすすめ</button>
-<button class="pick" type="button" style="{{sP2Style}}" onClick="{{sPick2}}">今日 18:00</button>
-<button class="pick" type="button" style="{{sP3Style}}" onClick="{{sPick3}}">明日 12:00</button>
-</div>
 <sc-if value="{{sPast}}" hint-placeholder-val="{{ false }}">
 <div style="margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: #FDECEC; color: #A3271F; font-size: 13px">この時刻はすでに過ぎています。これから先の時刻を選んでください。</div>
 </sc-if>
-<label class="lbl" for="smiss" style="margin-top: 12px">指定時刻までに承認されなかったら</label>
-<select id="smiss" class="fld"><option>承認されたらすぐ投稿する</option><option>投稿を見送り、担当者に知らせる</option></select>
 </div>
 </sc-if>
 </section>
@@ -273,18 +266,18 @@ a{color:#2350D8}a:hover{color:#163A9E}
 </div>
 <sc-if value="{{notSent}}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 16px; align-items: center">
-<span style="font-size: 13px; color: #5B6270">承認者：山田さん ・ {{sWhenText}}</span>
+<span style="font-size: 13px; color: #5B6270">{{sWhenText}}</span>
 <div style="display: flex; gap: 8px; flex-wrap: wrap">
 <button class="btn" type="button" onClick="{{generate}}">AIで作り直す</button>
-<button class="btn pri" type="button" disabled="{{sSendDisabled}}" style="{{sendStyle}}" onClick="{{send}}">承認を依頼する</button>
+<button class="btn pri" type="button" disabled="{{sSendDisabled}}" style="{{sendStyle}}" onClick="{{send}}">{{sendLabel}}</button>
 </div>
 </div>
 <p style="margin: 6px 0 0; text-align: right; font-size: 12px; color: {{hintColor}}">{{sendHint}}</p>
 </sc-if>
 <sc-if value="{{isSent}}" hint-placeholder-val="{{ false }}">
 <div style="margin-top: 16px; padding: 14px 16px; border-radius: 10px; background: #EAF0FF; border: 1px solid #C9D6F5; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center">
-<div style="font-size: 13px; line-height: 1.7; color: #16181D"><b style="font-size: 14px">承認依頼を送りました</b><br>山田さんが承認すると、{{whenDone}}。承認の状況はホームの「承認待ち」で確認できます。</div>
-<button class="btn" type="button" onClick="{{cancel}}">依頼を取り消す</button>
+<div style="font-size: 13px; line-height: 1.7; color: #16181D"><b style="font-size: 14px">{{doneTitle}}</b><br>{{whenDone}}</div>
+<sc-if value="{{sAt}}" hint-placeholder-val="{{ false }}"><button class="btn" type="button" onClick="{{cancel}}">予約を取り消す</button></sc-if>
 </div>
 </sc-if>
 </sc-if>
@@ -426,10 +419,6 @@ f('card', '素材：' + (kind ? this.mock[k][kind] : k === 'x' ? 'なし（文�
 return o;
 }
 toggle(k) { this.edit({ t: Object.assign({}, this.state.t, { [k]: !this.state.t[k] }) }); }
-pickStyle(n, time, ai) {
-const on = this.state.when === 'at' && this.state.date === this.dayStr(n) && this.state.time === time;
-return 'min-height: 32px; padding: 0 10px; border-radius: 999px; font: inherit; font-size: 13px; cursor: pointer; border: 1px solid ' + (on || ai ? '#2350D8' : '#D5D9E0') + '; background: ' + (on ? '#2350D8' : '#fff') + '; color: ' + (on ? '#fff' : ai ? '#2350D8' : '#16181D');
-}
 renderVals() {
 const st = this.state.step;
 const sent = st === 'sent';
@@ -449,7 +438,7 @@ const noTarget = !Object.values(t).some(Boolean);
 const lacking = ['ig', 'igr', 'igs', 'igf', 'igfr', 'igfs', 'tt', 'ttf'].filter((k) => t[k] && this.missing(k));
 const sVideo = this.kindOf('igs') === 'video';
 const blocked = noTarget || lacking.length > 0 || (at && (past || !label));
-const whenText = at ? (label ? '承認されると ' + label + ' に自動で投稿' : '投稿日時を選んでください') : '承認されるとすぐに自動で投稿';
+const whenText = at ? (label ? label + ' に投稿します' : '投稿日時を選んでください') : '押すとすぐに投稿します';
 const blockMsg = noTarget ? '投稿先を 1 つ以上選んでください' : lacking.length ? '素材が付いていない投稿先があります（3 を確認）' : at && !label ? '投稿日時を選んでください（5 を確認）' : past ? '投稿の時刻が過ぎています（5 を確認）' : '';
 return Object.assign({}, this.fit('ig'), this.fit('igr'), this.fit('igs'), this.fit('igf'), this.fit('igfr'), this.fit('igfs'), this.fit('x'), this.fit('tt'), this.fit('ttf'), {
 prompt: this.state.prompt,
@@ -457,8 +446,10 @@ onPrompt: (e) => this.edit({ prompt: e.target.value }),
 notSent: !sent,
 isSent: sent,
 cancel: () => this.setState({ step: 'generated' }),
-whenDone: at && label ? label + ' に自動で投稿されます' : 'すぐに自動で投稿されます',
-sendHint: blocked ? '承認を依頼する前に：' + blockMsg : '押すと山田さんに通知が届きます',
+whenDone: at ? label + ' に自動で投稿されます。予約はホームの「今日・明日の投稿」で確認できます。' : '選んだ投稿先すべてに投稿しました。',
+doneTitle: at ? '予約しました' : '投稿しました',
+sendLabel: at ? '予約する' : '今すぐ投稿する',
+sendHint: blocked ? '投稿する前に：' + blockMsg : '',
 hintColor: blocked ? '#A3271F' : '#5B6270',
 empty: st === 'empty',
 generated: st !== 'empty',
@@ -480,22 +471,16 @@ onStoryText: (e) => this.edit({ storyText: e.target.value }),
 sNow: !at,
 sAt: at,
 sPickNow: () => this.edit({ when: 'now' }),
-sPickAt: () => this.state.date ? this.edit({ when: 'at' }) : this.pick(1, '07:30'),
+sPickAt: () => this.state.date ? this.edit({ when: 'at' }) : this.pick(1, '12:00'),
 sDate: date,
 sTime: time,
 sOnDate: (e) => this.edit({ date: e.target.value }),
 sOnTime: (e) => this.edit({ time: e.target.value }),
-sPick1: () => this.pick(1, '07:30'),
-sPick2: () => this.pick(0, '18:00'),
-sPick3: () => this.pick(1, '12:00'),
-sP1Style: this.pickStyle(1, '07:30', true),
-sP2Style: this.pickStyle(0, '18:00', false),
-sP3Style: this.pickStyle(1, '12:00', false),
 sPast: past,
 sWhenText: whenText,
 sSendDisabled: blocked,
 sendStyle: blocked ? 'opacity: .45; cursor: not-allowed' : '',
-stText: sent ? '承認待ち（山田さんに通知済み）' + (at && label ? '・' + label + ' に予約' : '') : st === 'empty' ? '未作成' : '下書き',
+stText: sent ? (at ? label + ' に予約済み' : '投稿済み') : st === 'empty' ? '未作成' : '下書き',
 stBg: sent ? '#EAF0FF' : '#F0F1F4',
 stFg: sent ? '#2350D8' : '#3B4150'
 });
