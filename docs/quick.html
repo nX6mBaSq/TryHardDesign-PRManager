@@ -54,8 +54,25 @@ a{color:#2350D8}a:hover{color:#163A9E}
 
 <div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 20px; align-items: flex-start">
 <section style="flex: 1 1 320px; background: #fff; border: 1px solid #E3E6EB; border-radius: 12px; padding: 4px 16px 16px">
+<label class="sh" for="hint" style="margin-top: 16px"><span class="sn">1</span>文章作成依頼（プロンプト）</label>
+<p class="sub">AIへのお願いを、話しかけるように書いてください。伝えたいこと・日時などの事実・トーン（やわらかく、など）があると精度が上がります。</p>
+<textarea id="hint" placeholder="例：明日は雨予報だけど、通常どおり点灯することを伝えたい" value="{{prompt}}" onChange="{{onPrompt}}" style="width: 100%; height: 76px; box-sizing: border-box; padding: 10px 12px; border: 1px solid #D5D9E0; border-radius: 8px; font: inherit; font-size: 14px; line-height: 1.6"></textarea>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px"><span style="font-size: 12px; color: #5B6270">例を入れてみる：</span>
+<button type="button" class="ex" style="{{exS1}}" onClick="{{ex1}}">天候・営業のお知らせ</button>
+<button type="button" class="ex" style="{{exS2}}" onClick="{{ex2}}">混雑・駐車場の案内</button>
+<button type="button" class="ex" style="{{exS3}}" onClick="{{ex3}}">当日の様子を紹介</button>
+</div>
+<span class="sh"><span class="sn">2</span>投稿先と素材</span>
+<p class="sub">投稿先はいくつでも選べます。媒体ごとの書き方の違いは AI が合わせます。</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px">
+<label class="tc"><input type="checkbox" checked="{{tIg}}" onChange="{{tgIg}}"><span><b>Instagram 公式（{{igKind}}）</b><small>{{igDesc}}</small></span></label>
+<label class="tc"><input type="checkbox" checked="{{tIgs}}" onChange="{{tgIgs}}"><span><b>Instagram 公式（ストーリーズ）</b><small>24時間で消える縦長の投稿</small></span></label>
+<label class="tc"><input type="checkbox" checked="{{tIgf}}" onChange="{{tgIgf}}"><span><b>Instagram 施設（{{igfKind}}）</b><small>施設アカウントのタイムライン</small></span></label>
+<label class="tc"><input type="checkbox" checked="{{tX}}" onChange="{{tgX}}"><span><b>X 公式</b><small>URLをそのまま貼れる短い投稿</small></span></label>
+<label class="tc"><input type="checkbox" checked="{{tTt}}" onChange="{{tgTt}}"><span><b>TikTok 公式</b><small>動画のみ投稿できます</small></span></label>
+</div>
 <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; flex-wrap: wrap">
-<span class="sh" style="margin-bottom: 6px"><span class="sn">1</span>画像・動画を添付（全媒体で共通）</span>
+<span style="margin: 14px 0 6px; font-size: 13px; font-weight: 700">画像・動画（全媒体で共通）</span>
 <div style="display: flex; gap: 4px; align-items: center; font-size: 12px; color: #5B6270; margin-bottom: 6px">添付の例：
 <button type="button" class="seg" style="{{mImgStyle}}" onClick="{{mPickImage}}">画像</button>
 <button type="button" class="seg" style="{{mVidStyle}}" onClick="{{mPickVideo}}">動画</button>
@@ -74,24 +91,7 @@ a{color:#2350D8}a:hover{color:#163A9E}
 <div style="font-size: 12px; line-height: 1.7; color: #E9ECF2">rain_lightup.mp4<br><span style="color: #AEB5C2">動画 ・ 0:15<br>1080×1920（縦 9:16）<br>表紙：0:03 のフレーム（AIが選択）</span></div>
 </div>
 </sc-if>
-<p style="margin: 6px 0 0; font-size: 12px; line-height: 1.6; color: #5B6270">JPG・PNG・MP4・MOV をドロップ（動画は 60 秒まで）。ふだんはこの 1 つで全部の投稿先に使います。合わない媒体は 3 で、その媒体だけ差し替えられます。</p>
-<label class="sh" for="hint"><span class="sn">2</span>文章作成依頼（プロンプト）</label>
-<p class="sub">AIへのお願いを、話しかけるように書いてください。伝えたいこと・日時などの事実・トーン（やわらかく、など）があると精度が上がります。</p>
-<textarea id="hint" placeholder="例：明日は雨予報だけど、通常どおり点灯することを伝えたい" value="{{prompt}}" onChange="{{onPrompt}}" style="width: 100%; height: 76px; box-sizing: border-box; padding: 10px 12px; border: 1px solid #D5D9E0; border-radius: 8px; font: inherit; font-size: 14px; line-height: 1.6"></textarea>
-<div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px"><span style="font-size: 12px; color: #5B6270">例を入れてみる：</span>
-<button type="button" class="ex" style="{{exS1}}" onClick="{{ex1}}">天候・営業のお知らせ</button>
-<button type="button" class="ex" style="{{exS2}}" onClick="{{ex2}}">混雑・駐車場の案内</button>
-<button type="button" class="ex" style="{{exS3}}" onClick="{{ex3}}">当日の様子を紹介</button>
-</div>
-<span class="sh"><span class="sn">3</span>投稿先を選ぶ</span>
-<p class="sub">いくつでも選べます。媒体ごとの書き方の違いは AI が合わせます。</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px">
-<label class="tc"><input type="checkbox" checked="{{tIg}}" onChange="{{tgIg}}"><span><b>Instagram 公式（{{igKind}}）</b><small>{{igDesc}}</small></span></label>
-<label class="tc"><input type="checkbox" checked="{{tIgs}}" onChange="{{tgIgs}}"><span><b>Instagram 公式（ストーリーズ）</b><small>24時間で消える縦長の投稿</small></span></label>
-<label class="tc"><input type="checkbox" checked="{{tIgf}}" onChange="{{tgIgf}}"><span><b>Instagram 施設（{{igfKind}}）</b><small>施設アカウントのタイムライン</small></span></label>
-<label class="tc"><input type="checkbox" checked="{{tX}}" onChange="{{tgX}}"><span><b>X 公式</b><small>URLをそのまま貼れる短い投稿</small></span></label>
-<label class="tc"><input type="checkbox" checked="{{tTt}}" onChange="{{tgTt}}"><span><b>TikTok 公式</b><small>動画のみ投稿できます</small></span></label>
-</div>
+<p style="margin: 6px 0 0; font-size: 12px; line-height: 1.6; color: #5B6270">JPG・PNG・MP4・MOV をドロップ（動画は 60 秒まで）。ふだんはこの 1 つを全部の投稿先に使います。合わない媒体は、下の一覧でその媒体だけ差し替えられます。</p>
 <sc-if value="{{anyTarget}}" hint-placeholder-val="{{ true }}">
 <div style="margin-top: 14px; font-size: 13px; font-weight: 700">素材が各媒体に合っているか</div>
 <p class="sub" style="margin: 2px 0 0">AI が向き・長さ・種類を確かめ、合わないところは自動で整えます。変えたい媒体だけ別の素材に差し替えられます。</p>
@@ -113,7 +113,7 @@ a{color:#2350D8}a:hover{color:#163A9E}
 </sc-if>
 </div>
 </sc-if>
-<span class="sh"><span class="sn">4</span>いつ投稿するか</span>
+<span class="sh"><span class="sn">3</span>いつ投稿するか</span>
 <div style="display: flex; flex-wrap: wrap; gap: 4px 16px">
 <label class="opt"><input type="radio" name="when" checked="{{sNow}}" onChange="{{sPickNow}}"> 承認されたらすぐ</label>
 <label class="opt"><input type="radio" name="when" checked="{{sAt}}" onChange="{{sPickAt}}"> 時刻を指定</label>
@@ -146,11 +146,11 @@ a{color:#2350D8}a:hover{color:#163A9E}
 
 <section style="flex: 2 1 460px; min-width: 0; background: #fff; border: 1px solid #E3E6EB; border-radius: 12px; padding: 16px 20px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: center">
-<h2 style="margin: 0; font-size: 15px; display: flex; align-items: center"><span class="sn">5</span>AIが作った投稿文を確認</h2>
+<h2 style="margin: 0; font-size: 15px; display: flex; align-items: center"><span class="sn">4</span>AIが作った投稿文を確認</h2>
 <span class="chip" style="background: {{stBg}}; color: {{stFg}}">{{stText}}</span>
 </div>
 <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
-<div style="margin-top: 16px; padding: 40px 16px; border: 1px dashed #C9CED6; border-radius: 10px; text-align: center; font-size: 14px; color: #5B6270">左の 1〜4 を入れて「AIで投稿文を作る」を押すと、ここに投稿先ごとの文章が出ます。</div>
+<div style="margin-top: 16px; padding: 40px 16px; border: 1px dashed #C9CED6; border-radius: 10px; text-align: center; font-size: 14px; color: #5B6270">左の 1〜3 を入れて「AIで投稿文を作る」を押すと、ここに投稿先ごとの文章が出ます。</div>
 </sc-if>
 <sc-if value="{{generated}}" hint-placeholder-val="{{ true }}">
 <div style="margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: #F5F8FF; border: 1px solid #C9D6F5; font-size: 13px; line-height: 1.7; color: #1E3A8A">文章は枠の中をクリックすると、そのまま書き換えられます。気に入らなければ「AIで作り直す」、よければ「承認を依頼する」を押してください。</div>
@@ -380,7 +380,7 @@ const ttNeedsVideo = t.tt && this.kindOf('tt') !== 'video';
 const igVideo = this.kindOf('ig') === 'video', igfVideo = this.kindOf('igf') === 'video', sVideo = this.kindOf('igs') === 'video';
 const blocked = noTarget || ttNeedsVideo || (at && (past || !label));
 const whenText = at ? (label ? '承認されると ' + label + ' に自動で投稿' : '投稿日時を選んでください') : '承認されるとすぐに自動で投稿';
-const blockMsg = noTarget ? '投稿先を 1 つ以上選んでください' : ttNeedsVideo ? 'TikTok には動画が必要です（3 で動画に差し替え）' : at && !label ? '投稿日時を選んでください（4 を確認）' : past ? '投稿の時刻が過ぎています（4 を確認）' : '';
+const blockMsg = noTarget ? '投稿先を 1 つ以上選んでください' : ttNeedsVideo ? 'TikTok には動画が必要です（2 で動画に差し替え）' : at && !label ? '投稿日時を選んでください（3 を確認）' : past ? '投稿の時刻が過ぎています（3 を確認）' : '';
 return Object.assign({}, this.fit('ig'), this.fit('igs'), this.fit('igf'), this.fit('x'), this.fit('tt'), {
 prompt: this.state.prompt,
 onPrompt: (e) => this.edit({ prompt: e.target.value }),
