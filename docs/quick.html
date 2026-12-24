@@ -63,6 +63,28 @@ a{color:#2350D8}a:hover{color:#163A9E}
 .mrs{display:flex;flex-direction:column;margin-top:8px}
 .mr{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 0;border-top:1px solid #EEF0F3}
 .mn{flex:0 0 240px;min-width:0}.mn b{display:block;font-size:14px;font-weight:700}.mn small{display:block;font-size:12px;color:#5B6270}
+.pvs{display:grid;grid-template-columns:repeat(auto-fill,minmax(500px,1fr));gap:12px;margin-top:16px}
+.pv{display:flex;flex-wrap:wrap;gap:14px;border:1px solid #E3E6EB;border-radius:10px;padding:12px;min-width:0}
+.pv-l{flex:0 0 210px;display:flex;justify-content:center}
+.pv-r{flex:1 1 220px;min-width:0}
+.pv-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pv-h b{font-size:14px}
+.ph{width:210px;box-sizing:border-box;border:1px solid #D5D9E0;border-radius:14px;background:#fff;overflow:hidden;font-size:11px;line-height:1.5;color:#16181D}
+.ph-top{display:flex;align-items:center;gap:6px;padding:8px}
+.av{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#C9CED6,#8A909C);flex:none}
+.ph-media{display:flex;align-items:center;justify-content:center;color:#C9CED6;font-size:11px}
+.ph-acts{display:flex;gap:10px;padding:6px 8px 2px;font-size:13px;color:#3B4150}
+.ph-cap{padding:2px 8px 10px;white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.ph-v{position:relative;width:180px;aspect-ratio:9/16;border:0;color:#fff}
+.ph-none{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#C9CED6}
+.ph-side{position:absolute;right:8px;bottom:70px;display:flex;flex-direction:column;gap:12px;font-size:15px;text-align:center}
+.ph-bot{position:absolute;left:8px;right:34px;bottom:10px}
+.ph-who{display:flex;align-items:center;gap:6px}.ph-who .av{width:18px;height:18px}
+.ph-cap2{margin-top:4px;white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.ph-tt .ph-side{bottom:80px}
+.ph-bar{position:absolute;left:8px;right:8px;top:6px;height:2px;border-radius:2px;background:rgba(255,255,255,.5)}
+.ph-stk{position:absolute;left:14px;right:14px;top:34%;padding:8px;border-radius:8px;background:rgba(255,255,255,.92);color:#16181D;font-weight:700;text-align:center;white-space:pre-wrap}
+.ph-link{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);padding:4px 10px;border-radius:8px;background:#fff;color:#2350D8;font-weight:700;white-space:nowrap}
+.ph-x{width:230px}.xp-t{padding:0 8px 8px;white-space:pre-wrap}.ph-x .ph-media{margin:0 8px}
 .cm{margin-top:4px;font-size:12px;color:#5B6270}
 .ta{display:block;margin-top:8px;width:100%;height:170px;box-sizing:border-box;padding:10px;border:1px solid #D5D9E0;border-radius:8px;font:inherit;font-size:13px;line-height:1.7}
 </style>
@@ -160,108 +182,37 @@ a{color:#2350D8}a:hover{color:#163A9E}
 <div style="margin-top: 16px; padding: 40px 16px; border: 1px dashed #C9CED6; border-radius: 10px; text-align: center; font-size: 14px; color: #5B6270">上の 1〜5 を入れて「AIで投稿文を作る」を押すと、ここに投稿文が出ます。</div>
 </sc-if>
 <sc-if value="{{generated}}" hint-placeholder-val="{{ true }}">
-<p class="sub" style="margin: 6px 0 0">枠の中をクリックすると、そのまま直せます。</p>
+<p class="sub" style="margin: 6px 0 0">左が各媒体での見え方です。右の文章を直すと、プレビューにもすぐ反映されます。</p>
 <sc-if value="{{noTarget}}" hint-placeholder-val="{{ false }}">
 <div style="margin-top: 16px; padding: 24px 16px; border: 1px dashed #C9CED6; border-radius: 10px; text-align: center; font-size: 14px; color: #5B6270">投稿先を 1 つ以上選んでください。</div>
 </sc-if>
-<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px">
+<div class="pvs">
 <sc-if value="{{tIgs}}" hint-placeholder-val="{{ true }}">
-<div class="card" style="flex: 1 1 100%">
-<div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap"><label for="q3" style="font-size: 13px; font-weight: 700">Instagram 公式 ストーリーズ</label><span style="font-size: 12px; color: #5B6270">24時間で消えます ・ キャプションなし</span></div>
-<div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px">
-<div style="flex: 0 0 132px; aspect-ratio: 9 / 16; border-radius: 10px; background: {{storyBg}}; position: relative; overflow: hidden">
-<sc-if value="{{sIsImage}}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; left: 0; right: 0; top: 22%; height: 46%; background: linear-gradient(160deg, #3A4A6B, #1E2A44)"></div>
-</sc-if>
-<div style="position: absolute; left: 10px; right: 10px; top: 14px; padding: 6px 8px; border-radius: 6px; background: rgba(255,255,255,.92); font-size: 11px; font-weight: 700; line-height: 1.5; color: #16181D; white-space: pre-wrap">{{storyText}}</div>
-<div style="position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); padding: 4px 10px; border-radius: 6px; background: #fff; font-size: 11px; font-weight: 700; color: #2350D8; white-space: nowrap">リンク：詳細を見る</div>
-</div>
-<div style="flex: 1 1 220px; min-width: 0">
-<label for="q3" style="font-size: 12px; color: #3B4150">画面に載せる文字</label>
-<textarea id="q3" class="ta" style="height: 76px" value="{{storyText}}" onChange="{{onStoryText}}"></textarea>
-<div style="margin-top: 8px; font-size: 12px; line-height: 1.8; color: #3B4150">スタンプ：リンク「詳細を見る」→ https://[詳細URL]<br>素材：{{storyMedia}}</div>
-</div>
-</div>
-</div>
+<div class="pv"><div class="pv-l"><div class="ph ph-v" style="background: {{pbg_igs}}"><div class="ph-none">{{pnone_igs}}</div><div class="ph-bar"></div><div class="ph-who" style="position: absolute; top: 14px; left: 10px"><span class="av"></span><b>{{an_igs}}</b></div><div class="ph-stk">{{txt_igs}}</div><div class="ph-link">🔗 詳細を見る</div></div></div><div class="pv-r"><div class="pv-h"><span class="dot bi"></span><b>Instagram 公式</b><span class="kt">ストーリーズ</span></div><div class="cm">{{f_igs_card}}</div><label for="e_igs" style="display: block; margin-top: 8px; font-size: 12px; color: #3B4150">画面に載せる文字 ・ 24時間で消えます</label><textarea id="e_igs" class="ta" value="{{txt_igs}}" onChange="{{on_igs}}"></textarea></div></div>
 </sc-if>
 <sc-if value="{{tIg}}" hint-placeholder-val="{{ true }}">
-<div class="card">
-<label for="q1" style="font-size: 13px; font-weight: 700">Instagram 公式 フィード</label>
-<div class="cm">{{f_ig_card}}</div>
-<textarea id="q1" class="ta">【明日も通常どおり点灯します】
-明日は雨の予報ですが、イルミネーションは16:00から通常どおり点灯します。
-雨に濡れた光もきれいです。足元に気をつけてお越しください。
-
-#SennanParkLightup #泉南ロングパーク</textarea>
-</div>
+<div class="pv"><div class="pv-l"><div class="ph"><div class="ph-top"><span class="av"></span><b>{{an_ig}}</b></div><div class="ph-media" style="aspect-ratio: 4 / 5; background: {{pbg_ig}}">{{pnone_ig}}</div><div class="ph-acts">♡　◯　➤<span style="margin-left: auto">▢</span></div><div class="ph-cap"><b>{{an_ig}}</b> {{txt_ig}}</div></div></div><div class="pv-r"><div class="pv-h"><span class="dot bi"></span><b>Instagram 公式</b><span class="kt">フィード</span></div><div class="cm">{{f_ig_card}}</div><label for="e_ig" style="display: block; margin-top: 8px; font-size: 12px; color: #3B4150">キャプション</label><textarea id="e_ig" class="ta" value="{{txt_ig}}" onChange="{{on_ig}}"></textarea></div></div>
 </sc-if>
 <sc-if value="{{tIgr}}" hint-placeholder-val="{{ true }}">
-<div class="card">
-<label for="q8" style="font-size: 13px; font-weight: 700">Instagram 公式 リール</label>
-<div class="cm">{{f_igr_card}}</div>
-<textarea id="q8" class="ta">雨の日のライトアップ、濡れた光がきれいです✨
-明日も16:00から通常どおり点灯します。
-
-#SennanParkLightup #泉南ロングパーク #イルミネーション</textarea>
-<div style="margin-top: 6px; font-size: 12px; color: #5B6270">表紙：0:03 のフレーム（AIが選択） ・ フィードにも表示</div>
-</div>
+<div class="pv"><div class="pv-l"><div class="ph ph-v " style="background: {{pbg_igr}}"><div class="ph-none">{{pnone_igr}}</div><div class="ph-side"><span>♡</span><span>◯</span><span>➤</span></div><div class="ph-bot"><div class="ph-who"><span class="av"></span><b>{{an_igr}}</b></div><div class="ph-cap2">{{txt_igr}}</div></div></div></div><div class="pv-r"><div class="pv-h"><span class="dot bi"></span><b>Instagram 公式</b><span class="kt">リール</span></div><div class="cm">{{f_igr_card}}</div><label for="e_igr" style="display: block; margin-top: 8px; font-size: 12px; color: #3B4150">キャプション ・ 表紙は AI が選択</label><textarea id="e_igr" class="ta" value="{{txt_igr}}" onChange="{{on_igr}}"></textarea></div></div>
 </sc-if>
-<sc-if value="{{tIgf}}" hint-placeholder-val="{{ false }}">
-<div class="card">
-<label for="q4" style="font-size: 13px; font-weight: 700">Instagram {{nEv}} フィード</label>
-<div class="cm">{{f_igf_card}}</div>
-<textarea id="q4" class="ta">明日は雨の予報ですが、園内のイルミネーションは16:00から点灯します。
-雨上がりの夕方のお散歩にもどうぞ。
-@[公式アカウント] でも最新情報をお届けしています。
-
-#泉南ロングパーク</textarea>
-</div>
+<sc-if value="{{tIgf}}" hint-placeholder-val="{{ true }}">
+<div class="pv"><div class="pv-l"><div class="ph"><div class="ph-top"><span class="av"></span><b>{{an_igf}}</b></div><div class="ph-media" style="aspect-ratio: 4 / 5; background: {{pbg_igf}}">{{pnone_igf}}</div><div class="ph-acts">♡　◯　➤<span style="margin-left: auto">▢</span></div><div class="ph-cap"><b>{{an_igf}}</b> {{txt_igf}}</div></div></div><div class="pv-r"><div class="pv-h"><span class="dot bi"></span><b>Instagram {{nEv}}</b><span class="kt">フィード</span></div><div class="cm">{{f_igf_card}}</div><label for="e_igf" style="display: block; margin-top: 8px; font-size: 12px; color: #3B4150">キャプション</label><textarea id="e_igf" class="ta" value="{{txt_igf}}" onChange="{{on_igf}}"></textarea></div></div>
 </sc-if>
-<sc-if value="{{tIgfr}}" hint-placeholder-val="{{ false }}">
-<div class="card">
-<label for="q9" style="font-size: 13px; font-weight: 700">Instagram {{nEv}} リール</label>
-<div class="cm">{{f_igfr_card}}</div>
-<textarea id="q9" class="ta">雨上がりの園内、光が水たまりに映ります。
-明日も16:00から点灯。
-
-#SennanParkLightup #イルミネーション</textarea>
-<div style="margin-top: 6px; font-size: 12px; color: #5B6270">表紙：AIが選択 ・ フィードにも表示</div>
-</div>
+<sc-if value="{{tIgfr}}" hint-placeholder-val="{{ true }}">
+<div class="pv"><div class="pv-l"><div class="ph ph-v " style="background: {{pbg_igfr}}"><div class="ph-none">{{pnone_igfr}}</div><div class="ph-side"><span>♡</span><span>◯</span><span>➤</span></div><div class="ph-bot"><div class="ph-who"><span class="av"></span><b>{{an_igfr}}</b></div><div class="ph-cap2">{{txt_igfr}}</div></div></div></div><div class="pv-r"><div class="pv-h"><span class="dot bi"></span><b>Instagram {{nEv}}</b><span class="kt">リール</span></div><div class="cm">{{f_igfr_card}}</div><label for="e_igfr" style="display: block; margin-top: 8px; font-size: 12px; color: #3B4150">キャプション ・ 表紙は AI が選択</label><textarea id="e_igfr" class="ta" value="{{txt_igfr}}" onChange="{{on_igfr}}"></textarea></div></div>
 </sc-if>
-<sc-if value="{{tIgfs}}" hint-placeholder-val="{{ false }}">
-<div class="card">
-<label for="q7" style="font-size: 13px; font-weight: 700">Instagram {{nEv}} ストーリーズ</label>
-<div class="cm">{{f_igfs_card}}</div>
-<div style="margin-top: 8px; font-size: 12px; color: #3B4150">画面に載せる文字</div>
-<textarea id="q7" class="ta" style="height: 76px">雨でも16:00から点灯！
-濡れた光もきれいです</textarea>
-<div style="margin-top: 6px; font-size: 12px; color: #5B6270">24時間で消えます ・ スタンプ：リンク「詳細を見る」</div>
-</div>
+<sc-if value="{{tIgfs}}" hint-placeholder-val="{{ true }}">
+<div class="pv"><div class="pv-l"><div class="ph ph-v" style="background: {{pbg_igfs}}"><div class="ph-none">{{pnone_igfs}}</div><div class="ph-bar"></div><div class="ph-who" style="position: absolute; top: 14px; left: 10px"><span class="av"></span><b>{{an_igfs}}</b></div><div class="ph-stk">{{txt_igfs}}</div><div class="ph-link">🔗 詳細を見る</div></div></div><div class="pv-r"><div class="pv-h"><span class="dot bi"></span><b>Instagram {{nEv}}</b><span class="kt">ストーリーズ</span></div><div class="cm">{{f_igfs_card}}</div><label for="e_igfs" style="display: block; margin-top: 8px; font-size: 12px; color: #3B4150">画面に載せる文字 ・ 24時間で消えます</label><textarea id="e_igfs" class="ta" value="{{txt_igfs}}" onChange="{{on_igfs}}"></textarea></div></div>
 </sc-if>
 <sc-if value="{{tX}}" hint-placeholder-val="{{ true }}">
-<div class="card">
-<label for="q2" style="font-size: 13px; font-weight: 700">X 公式</label>
-<div class="cm">{{f_x_card}}</div>
-<textarea id="q2" class="ta">【お知らせ】明日は雨予報ですが、イルミネーションは16:00から通常どおり点灯します。足元に気をつけてお越しください。
-▶ https://[詳細URL]
-#SennanParkLightup</textarea>
-</div>
+<div class="pv"><div class="pv-l"><div class="ph ph-x"><div class="ph-top"><span class="av"></span><div><b>公式</b> <span style="color: #5B6270">@[公式アカウント名]</span></div></div><div class="xp-t">{{txt_x}}</div><sc-if value="{{phas_x}}" hint-placeholder-val="{{ true }}"><div class="ph-media" style="aspect-ratio: 16 / 9; border-radius: 10px; background: {{pbg_x}}"></div></sc-if><div class="ph-acts" style="justify-content: space-between">◯<span>⇄</span><span>♡</span><span>▥</span></div></div></div><div class="pv-r"><div class="pv-h"><span class="dot bx"></span><b>X 公式</b><span class="kt">ポスト</span></div><div class="cm">{{f_x_card}}</div><label for="e_x" style="display: block; margin-top: 8px; font-size: 12px; color: #3B4150">本文 ・ {{xCount}} / 140 字</label><textarea id="e_x" class="ta" value="{{txt_x}}" onChange="{{on_x}}"></textarea></div></div>
 </sc-if>
-<sc-if value="{{tTt}}" hint-placeholder-val="{{ false }}">
-<div class="card">
-<label for="q5" style="font-size: 13px; font-weight: 700">TikTok 公式</label>
-<div class="cm">{{f_tt_card}}</div>
-<textarea id="q5" class="ta">雨の日のライトアップ、実はかなりきれいです。明日も16:00から通常どおり点灯！入場無料。
-#SennanParkLightup #泉南ロングパーク #イルミネーション #雨の日デート</textarea>
-</div>
+<sc-if value="{{tTt}}" hint-placeholder-val="{{ true }}">
+<div class="pv"><div class="pv-l"><div class="ph ph-v ph-tt" style="background: {{pbg_tt}}"><div class="ph-none">{{pnone_tt}}</div><div class="ph-side"><span>♡</span><span>◯</span><span>➤</span></div><div class="ph-bot"><div class="ph-who"><span class="av"></span><b>{{an_tt}}</b></div><div class="ph-cap2">{{txt_tt}}</div></div></div></div><div class="pv-r"><div class="pv-h"><span class="dot bt"></span><b>TikTok 公式</b><span class="kt">動画</span></div><div class="cm">{{f_tt_card}}</div><label for="e_tt" style="display: block; margin-top: 8px; font-size: 12px; color: #3B4150">キャプション</label><textarea id="e_tt" class="ta" value="{{txt_tt}}" onChange="{{on_tt}}"></textarea></div></div>
 </sc-if>
-<sc-if value="{{tTtf}}" hint-placeholder-val="{{ false }}">
-<div class="card">
-<label for="q6" style="font-size: 13px; font-weight: 700">TikTok {{nEv}}</label>
-<div class="cm">{{f_ttf_card}}</div>
-<textarea id="q6" class="ta">雨でも点灯します☔ 濡れた園路に光が映って、晴れの日とはちがう景色に。明日も16:00から！
-#SennanParkLightup #イルミネーション #雨の日デート</textarea>
-</div>
+<sc-if value="{{tTtf}}" hint-placeholder-val="{{ true }}">
+<div class="pv"><div class="pv-l"><div class="ph ph-v ph-tt" style="background: {{pbg_ttf}}"><div class="ph-none">{{pnone_ttf}}</div><div class="ph-side"><span>♡</span><span>◯</span><span>➤</span></div><div class="ph-bot"><div class="ph-who"><span class="av"></span><b>{{an_ttf}}</b></div><div class="ph-cap2">{{txt_ttf}}</div></div></div></div><div class="pv-r"><div class="pv-h"><span class="dot bt"></span><b>TikTok {{nEv}}</b><span class="kt">動画</span></div><div class="cm">{{f_ttf_card}}</div><label for="e_ttf" style="display: block; margin-top: 8px; font-size: 12px; color: #3B4150">キャプション</label><textarea id="e_ttf" class="ta" value="{{txt_ttf}}" onChange="{{on_ttf}}"></textarea></div></div>
 </sc-if>
 </div>
 <sc-if value="{{notSent}}" hint-placeholder-val="{{ true }}">
@@ -342,7 +293,7 @@ function DCMount(Comp) {
 class Component extends DCLogic {
 constructor(props) {
 super(props);
-this.state = { step: 'generated', ev: 'sennan', t: { ig: false, igr: true, igs: true, igf: true, igfr: false, igfs: false, x: true, tt: false, ttf: false }, files: { ig: null, igr: 'video', igs: 'video', igf: 'image', igfr: null, igfs: null, x: 'image', tt: null, ttf: null }, when: 'now', date: '', time: '', storyText: '明日も16:00から\n通常どおり点灯します', prompt: '明日は雨予報だけど通常どおり点灯します、と伝えたい' };
+this.state = { step: 'generated', ev: 'sennan', t: { ig: false, igr: true, igs: true, igf: true, igfr: false, igfs: false, x: true, tt: false, ttf: false }, files: { ig: null, igr: 'video', igs: 'video', igf: 'image', igfr: null, igfs: null, x: 'image', tt: null, ttf: null }, when: 'now', date: '', time: '', txt: {"ig": "【明日も通常どおり点灯します】\n明日は雨の予報ですが、イルミネーションは16:00から通常どおり点灯します。\n雨に濡れた光もきれいです。足元に気をつけてお越しください。\n\n#SennanParkLightup #泉南ロングパーク", "igr": "雨の日のライトアップ、濡れた光がきれいです✨\n明日も16:00から通常どおり点灯します。\n\n#SennanParkLightup #泉南ロングパーク #イルミネーション", "igf": "明日は雨の予報ですが、園内のイルミネーションは16:00から点灯します。\n雨上がりの夕方のお散歩にもどうぞ。\n@[公式アカウント] でも最新情報をお届けしています。\n\n#泉南ロングパーク", "igfr": "雨上がりの園内、光が水たまりに映ります。\n明日も16:00から点灯。\n\n#SennanParkLightup #イルミネーション", "igfs": "雨でも16:00から点灯！\n濡れた光もきれいです", "x": "【お知らせ】明日は雨予報ですが、イルミネーションは16:00から通常どおり点灯します。足元に気をつけてお越しください。\n▶ https://[詳細URL]\n#SennanParkLightup", "tt": "雨の日のライトアップ、実はかなりきれいです。明日も16:00から通常どおり点灯！入場無料。\n#SennanParkLightup #泉南ロングパーク #イルミネーション #雨の日デート", "ttf": "雨でも点灯します☔ 濡れた園路に光が映って、晴れの日とはちがう景色に。明日も16:00から！\n#SennanParkLightup #イルミネーション #雨の日デート", "igs": "明日も16:00から\n通常どおり点灯します"}, prompt: '明日は雨予報だけど通常どおり点灯します、と伝えたい' };
 // 媒体ごとの素材（モックアップでは、添付ボタンを押すとその媒体に合う見本のファイルが付く）
 this.mock = {
 ig: { image: 'lightup_feed.jpg（縦 4:5）' },
@@ -418,6 +369,19 @@ f('pick2', () => { if (!kind) this.setFile(k, this.defKind[k]); });
 f('card', '素材：' + (kind ? this.mock[k][kind] : k === 'x' ? 'なし（文章だけ）' : '未添付'));
 return o;
 }
+previews(evc) {
+const o = {};
+for (const k of Object.keys(this.mock)) {
+const kind = this.state.files[k];
+o['txt_' + k] = this.state.txt[k];
+o['on_' + k] = (e) => this.edit({ txt: Object.assign({}, this.state.txt, { [k]: e.target.value }) });
+o['an_' + k] = /^(igf|igfr|igfs|ttf)$/.test(k) ? evc.name : k === 'x' || k === 'tt' ? '公式' : '公式アカウント';
+o['pbg_' + k] = kind === 'video' ? 'linear-gradient(170deg, #4B3F7A, #1E2A44)' : kind === 'image' ? 'linear-gradient(160deg, #5A6E96, #1E2A44)' : '#3B4150';
+o['pnone_' + k] = kind ? '' : '素材なし';
+o['phas_' + k] = !!kind;
+}
+return o;
+}
 toggle(k) { this.edit({ t: Object.assign({}, this.state.t, { [k]: !this.state.t[k] }) }); }
 renderVals() {
 const st = this.state.step;
@@ -436,11 +400,10 @@ label = m + '/' + d + '（' + w + '）' + Number(h) + ':' + mi;
 const past = at && !!label && new Date(date + 'T' + time) < new Date();
 const noTarget = !Object.values(t).some(Boolean);
 const lacking = ['ig', 'igr', 'igs', 'igf', 'igfr', 'igfs', 'tt', 'ttf'].filter((k) => t[k] && this.missing(k));
-const sVideo = this.kindOf('igs') === 'video';
 const blocked = noTarget || lacking.length > 0 || (at && (past || !label));
 const whenText = at ? (label ? label + ' に投稿します' : '投稿日時を選んでください') : '押すとすぐに投稿します';
 const blockMsg = noTarget ? '投稿先を 1 つ以上選んでください' : lacking.length ? '素材が付いていない投稿先があります（3 を確認）' : at && !label ? '投稿日時を選んでください（5 を確認）' : past ? '投稿の時刻が過ぎています（5 を確認）' : '';
-return Object.assign({}, this.fit('ig'), this.fit('igr'), this.fit('igs'), this.fit('igf'), this.fit('igfr'), this.fit('igfs'), this.fit('x'), this.fit('tt'), this.fit('ttf'), {
+return Object.assign({}, this.previews(evc), this.fit('ig'), this.fit('igr'), this.fit('igs'), this.fit('igf'), this.fit('igfr'), this.fit('igfs'), this.fit('x'), this.fit('tt'), this.fit('ttf'), {
 prompt: this.state.prompt,
 onPrompt: (e) => this.edit({ prompt: e.target.value }),
 notSent: !sent,
@@ -458,16 +421,12 @@ send: () => { if (!blocked) this.setState({ step: 'sent' }); },
 ev: this.state.ev,
 onEv: (e) => this.edit({ ev: e.target.value }),
 nEv: evc.name,
+xCount: [...this.state.txt.x].length,
 selText: noTarget ? 'まだ選んでいません' : Object.values(t).filter(Boolean).length + ' 件に投稿します',
 tIg: t.ig, tIgr: t.igr, tIgs: t.igs, tIgf: t.igf, tIgfr: t.igfr, tIgfs: t.igfs, tX: t.x, tTt: t.tt, tTtf: t.ttf,
 tgIg: () => this.toggle('ig'), tgIgr: () => this.toggle('igr'), tgIgs: () => this.toggle('igs'), tgIgf: () => this.toggle('igf'), tgIgfr: () => this.toggle('igfr'), tgIgfs: () => this.toggle('igfs'), tgX: () => this.toggle('x'), tgTt: () => this.toggle('tt'), tgTtf: () => this.toggle('ttf'),
 noTarget: noTarget,
 anyTarget: !noTarget,
-sIsImage: this.kindOf('igs') === 'image',
-storyMedia: this.kindOf('igs') ? this.mock.igs[this.kindOf('igs')] : '未添付',
-storyBg: sVideo ? 'linear-gradient(170deg, #4B3F7A, #1E2A44)' : '#2A3550',
-storyText: this.state.storyText,
-onStoryText: (e) => this.edit({ storyText: e.target.value }),
 sNow: !at,
 sAt: at,
 sPickNow: () => this.edit({ when: 'now' }),
