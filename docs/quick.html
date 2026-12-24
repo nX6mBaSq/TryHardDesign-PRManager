@@ -23,14 +23,16 @@ a{color:#2350D8}a:hover{color:#163A9E}
 .fld{width:100%;min-height:40px;box-sizing:border-box;padding:0 10px;border:1px solid #D5D9E0;border-radius:8px;font:inherit;font-size:14px;background:#fff}
 .card{flex:1 1 260px;min-width:0;border:1px solid #E3E6EB;border-radius:10px;padding:12px;box-sizing:border-box}
 .box{background:#fff;border:1px solid #E3E6EB;border-radius:12px;padding:16px 20px;box-sizing:border-box;min-width:0}
-.mt{margin-top:12px;border:1px solid #E3E6EB;border-radius:10px;overflow:hidden}
-.mg{display:flex;flex-wrap:wrap;border-top:1px solid #E3E6EB}.mg:first-child{border-top:0}
-.mh{flex:0 0 140px;display:flex;align-items:center;gap:8px;padding:12px 14px;background:#FAFBFC;font-size:14px;font-weight:700}
+.mx{display:grid;grid-template-columns:minmax(96px,130px) 1fr 1fr;margin-top:12px;border:1px solid #E3E6EB;border-radius:10px;overflow:hidden}
+.mx>div{padding:12px 14px;border-top:1px solid #EEF0F3;min-width:0}
+.mx>.mx-h{border-top:0;background:#FAFBFC;font-size:13px;font-weight:700;color:#16181D;border-left:1px solid #EEF0F3}
+.mx>.mx-corner{border-left:0}
+.mx-h small{display:block;margin-top:2px;font-size:12px;font-weight:400;color:#5B6270;overflow-wrap:anywhere}
+.mx-m{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;background:#FAFBFC}
 .dot{width:10px;height:10px;border-radius:50%;flex:none}
-.ma{flex:1 1 320px;min-width:0}
-.arow{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:10px 14px;border-top:1px solid #EEF0F3}.arow:first-child{border-top:0}
-.aname{flex:0 0 260px;min-width:0;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}.aname b{font-size:14px}
-.tgs{display:flex;flex-wrap:wrap;gap:6px}
+.mx-c{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-left:1px solid #EEF0F3}
+.mx-span{grid-column:span 2}
+.mx-note{font-size:12px;color:#5B6270;margin-left:4px}
 .tg{position:relative;cursor:pointer}
 .tg input{position:absolute;opacity:0;width:1px;height:1px}
 .tg span{display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:0 14px;border-radius:999px;border:1px solid #C9CED6;background:#fff;font-size:13px;color:#3B4150}
@@ -96,18 +98,13 @@ a{color:#2350D8}a:hover{color:#163A9E}
 <span style="font-size: 13px; font-weight: 700; color: #2350D8">{{selText}}</span>
 </div>
 <p class="sub" style="margin: 6px 0 0">投稿したいものを押して選びます。青くなったものに投稿します（もう一度押すと外れます）。</p>
-<div class="mt">
-<div class="mg"><div class="mh"><span class="dot bi"></span>Instagram</div><div class="ma">
-<div class="arow"><div class="aname"><b>公式</b><span class="kt">企業アカウント</span></div><div class="tgs"><label class="tg"><input type="checkbox" checked="{{tIg}}" onChange="{{tgIg}}"><span>フィード・リール</span></label><label class="tg"><input type="checkbox" checked="{{tIgs}}" onChange="{{tgIgs}}"><span>ストーリーズ</span></label></div></div>
-<div class="arow"><div class="aname"><b>{{nEv}}</b><span class="kt">イベント専用</span></div><div class="tgs"><label class="tg"><input type="checkbox" checked="{{tIgf}}" onChange="{{tgIgf}}"><span>フィード・リール</span></label></div></div>
-</div></div>
-<div class="mg"><div class="mh"><span class="dot bx"></span>X</div><div class="ma">
-<div class="arow"><div class="aname"><b>公式</b><span class="kt">全イベント共通</span></div><div class="tgs"><label class="tg"><input type="checkbox" checked="{{tX}}" onChange="{{tgX}}"><span>ポスト</span></label></div></div>
-</div></div>
-<div class="mg"><div class="mh"><span class="dot bt"></span>TikTok</div><div class="ma">
-<div class="arow"><div class="aname"><b>公式</b><span class="kt">企業アカウント</span></div><div class="tgs"><label class="tg"><input type="checkbox" checked="{{tTt}}" onChange="{{tgTt}}"><span>動画</span></label></div></div>
-<div class="arow"><div class="aname"><b>{{nEv}}</b><span class="kt">イベント専用</span></div><div class="tgs"><label class="tg"><input type="checkbox" checked="{{tTtf}}" onChange="{{tgTtf}}"><span>動画</span></label></div></div>
-</div></div>
+<div class="mx" role="group" aria-label="投稿先">
+<div class="mx-h mx-corner"></div>
+<div class="mx-h">企業アカウント<small>公式</small></div>
+<div class="mx-h">イベント専用<small>{{nEv}}</small></div>
+<div class="mx-m"><span class="dot bi"></span>Instagram</div><div class="mx-c"><label class="tg"><input type="checkbox" checked="{{tIg}}" onChange="{{tgIg}}"><span>フィード・リール</span></label><label class="tg"><input type="checkbox" checked="{{tIgs}}" onChange="{{tgIgs}}"><span>ストーリーズ</span></label></div><div class="mx-c"><label class="tg"><input type="checkbox" checked="{{tIgf}}" onChange="{{tgIgf}}"><span>フィード・リール</span></label></div>
+<div class="mx-m"><span class="dot bx"></span>X</div><div class="mx-c mx-span"><label class="tg"><input type="checkbox" checked="{{tX}}" onChange="{{tgX}}"><span>ポスト</span></label><span class="mx-note">全イベント共通のアカウント 1 つ</span></div>
+<div class="mx-m"><span class="dot bt"></span>TikTok</div><div class="mx-c"><label class="tg"><input type="checkbox" checked="{{tTt}}" onChange="{{tgTt}}"><span>動画</span></label></div><div class="mx-c"><label class="tg"><input type="checkbox" checked="{{tTtf}}" onChange="{{tgTtf}}"><span>動画</span></label></div>
 </div>
 </section>
 
