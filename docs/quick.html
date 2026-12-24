@@ -71,8 +71,7 @@ a{color:#2350D8}a:hover{color:#163A9E}
 </div>
 <sc-if value="{{anyTarget}}" hint-placeholder-val="{{ true }}">
 <div style="margin-top: 14px; font-size: 13px; font-weight: 700">投稿先ごとの画像・動画</div>
-<p class="sub" style="margin: 2px 0 8px">媒体ごとに作った素材を、それぞれの投稿先に付けます。AI が向き・長さ・種類が合っているかを確かめます。</p>
-<div style="padding: 12px; border: 2px dashed #B9C2D3; border-radius: 10px; background: #F8FAFF; text-align: center; font-size: 12px; line-height: 1.6; color: #3B4150"><b style="font-size: 13px">ここにまとめてドロップ</b><br>JPG・PNG・MP4・MOV（動画は 60 秒まで）。向きと種類を見て、AI が下の投稿先に振り分けます。</div>
+<p class="sub" style="margin: 2px 0 8px">媒体ごとに作った素材を、それぞれの投稿先に付けます。AI が向き・長さ・種類が合っているかを確かめます。JPG・PNG・MP4・MOV（動画は 60 秒まで）。</p>
 <div class="fits">
 <sc-if value="{{tIg}}" hint-placeholder-val="{{ true }}">
 <div class="fit"><b>Instagram 公式（{{igKind}}）</b><span class="chip" style="{{f_ig_chip}}">{{f_ig_stat}}</span><span class="fbs"><button type="button" class="fb" onClick="{{f_ig_a1}}">{{f_ig_b1}}</button><sc-if value="{{f_ig_two}}" hint-placeholder-val="{{ false }}"><button type="button" class="fb" onClick="{{f_ig_a2}}">動画を添付</button></sc-if></span><span class="fm">{{f_ig_spec}}<br><span style="color: #16181D">{{f_ig_file}}</span>{{f_ig_msg}}</span></div>
