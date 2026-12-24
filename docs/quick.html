@@ -20,15 +20,21 @@ a{color:#2350D8}a:hover{color:#163A9E}
 .tc{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border:1px solid #E3E6EB;border-radius:8px;font-size:13px;cursor:pointer}
 .tc:has(input:checked){border-color:#2350D8;background:#F5F8FF}
 .tc input{margin:3px 0 0}.tc b{display:block}.tc small{display:block;margin-top:2px;font-size:12px;color:#5B6270}
-.ex{min-height:30px;padding:0 10px;border-radius:999px;font:inherit;font-size:12px;cursor:pointer}
 .fld{width:100%;min-height:40px;box-sizing:border-box;padding:0 10px;border:1px solid #D5D9E0;border-radius:8px;font:inherit;font-size:14px;background:#fff}
 .card{flex:1 1 260px;min-width:0;border:1px solid #E3E6EB;border-radius:10px;padding:12px;box-sizing:border-box}
-.fits{display:flex;flex-direction:column;gap:6px;margin-top:10px}
-.fit{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;padding:8px 10px;border:1px solid #E3E6EB;border-radius:8px;font-size:13px}
-.fit .fm{flex:1 1 100%;font-size:12px;line-height:1.6;color:#5B6270}
-.fbs{display:flex;gap:6px;margin-left:auto}.fbs .fb{margin-left:0}
-.fb{margin-left:auto;min-height:30px;padding:0 10px;border-radius:6px;border:1px solid #D5D9E0;background:#fff;color:#2350D8;font:inherit;font-size:12px;cursor:pointer}
-.fb:hover{background:#F5F8FF}
+.grp{margin:14px 0 4px;font-size:12px;font-weight:700;color:#5B6270}
+.acc{border:1px solid #E3E6EB;border-radius:8px;margin-top:6px;background:#fff}
+.acc.on{border-color:#2350D8;background:#F8FAFF}
+.ah{display:flex;gap:8px;align-items:center;padding:9px 12px;font-size:14px;cursor:pointer}
+.ah input{margin:0;width:16px;height:16px}.ah b{font-weight:500}
+.ak{margin-left:auto;font-size:12px;color:#5B6270}
+.slot{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 12px 10px 36px;padding:8px 10px;border:1px dashed #C9CED6;border-radius:8px;background:#fff;font-size:12px;color:#5B6270}
+.slot.miss{border-color:#E08A84;background:#FFF7F6}
+.slot.has{border-style:solid;border-color:#CFE6D6;background:#F3FAF5;color:#16181D}
+.add{min-height:28px;padding:0 10px;border-radius:6px;border:1px solid #D5D9E0;background:#fff;color:#2350D8;font:inherit;font-size:12px;cursor:pointer}
+.add:hover{background:#F5F8FF}
+.rm{margin-left:auto;border:0;background:none;color:#5B6270;font:inherit;font-size:12px;cursor:pointer;text-decoration:underline}
+.ok{color:#1D6B3A;font-weight:700}
 .cm{margin-top:4px;font-size:12px;color:#5B6270}
 .ta{display:block;margin-top:8px;width:100%;height:170px;box-sizing:border-box;padding:10px;border:1px solid #D5D9E0;border-radius:8px;font:inherit;font-size:13px;line-height:1.7}
 </style>
@@ -51,55 +57,53 @@ a{color:#2350D8}a:hover{color:#163A9E}
 </aside>
 <main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box">
 <h1 style="margin: 0; font-size: 24px">臨時投稿</h1>
-<p style="margin: 6px 0 0; font-size: 14px; color: #5B6270">画像や動画と文章作成の依頼を入れると、AIがすぐに媒体ごとの投稿文（ストーリーズの文字入れを含む）を作ります。承認されると自動で投稿されます。</p>
+<p style="margin: 6px 0 0; font-size: 14px; color: #5B6270">投稿先ごとに素材を付けて依頼を書くと、AI が投稿文を作ります。承認されると自動で投稿されます。</p>
 
 <div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 20px; align-items: flex-start">
 <section style="flex: 1 1 320px; background: #fff; border: 1px solid #E3E6EB; border-radius: 12px; padding: 4px 16px 16px">
 <span class="sh" style="margin-top: 16px"><span class="sn">1</span>投稿先と素材</span>
-<label class="lbl" for="ev" style="margin-top: 0">どのイベントの投稿か</label>
-<select id="ev" class="fld" value="{{ev}}" onChange="{{onEv}}"><option value="sennan">Sennan Park Lightup</option><option value="suzaku">朱雀門カルチャーナイト</option></select>
-<p class="sub" style="margin: 6px 0 12px">{{evNote}} <a href="settings-accounts.html">アカウントの設定</a></p>
-<p class="sub">投稿先はいくつでも選べます。媒体ごとの書き方の違いは AI が合わせます。</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px">
-<label class="tc"><input type="checkbox" checked="{{tIg}}" onChange="{{tgIg}}"><span><b>Instagram 公式（{{igKind}}）</b><small>{{igDesc}}</small></span></label>
-<label class="tc"><input type="checkbox" checked="{{tIgs}}" onChange="{{tgIgs}}"><span><b>Instagram 公式（ストーリーズ）</b><small>24時間で消える縦長の投稿</small></span></label>
-<label class="tc"><input type="checkbox" checked="{{tIgf}}" onChange="{{tgIgf}}"><span><b>Instagram {{nEv}}（{{igfKind}}）</b><small>イベント専用アカウント</small></span></label>
-<label class="tc"><input type="checkbox" checked="{{tX}}" onChange="{{tgX}}"><span><b>X 公式</b><small>全イベント共通のアカウント</small></span></label>
-<label class="tc"><input type="checkbox" checked="{{tTt}}" onChange="{{tgTt}}"><span><b>TikTok 公式</b><small>企業アカウント ・ 動画のみ</small></span></label>
-<label class="tc"><input type="checkbox" checked="{{tTtf}}" onChange="{{tgTtf}}"><span><b>TikTok {{nEv}}</b><small>イベント専用アカウント ・ 動画のみ</small></span></label>
+<select id="ev" class="fld" aria-label="イベント" value="{{ev}}" onChange="{{onEv}}"><option value="sennan">Sennan Park Lightup</option><option value="suzaku">朱雀門カルチャーナイト</option></select>
+<div class="grp">Instagram</div>
+<div class="acc{{f_ig_on}}"><label class="ah"><input type="checkbox" checked="{{tIg}}" onChange="{{tgIg}}"><b>公式</b><span class="ak">{{igKind}}</span></label>
+<sc-if value="{{tIg}}" hint-placeholder-val="{{ true }}"><div class="slot{{f_ig_cls}}">
+<sc-if value="{{f_ig_has}}" hint-placeholder-val="{{ true }}"><span class="ok">✓</span><span>{{f_ig_file}}</span><button type="button" class="rm" onClick="{{f_ig_rm}}">外す</button></sc-if>
+<sc-if value="{{f_ig_none}}" hint-placeholder-val="{{ false }}"><sc-if value="{{f_ig_img}}" hint-placeholder-val="{{ true }}"><button type="button" class="add" onClick="{{f_ig_addImg}}">＋ 画像</button></sc-if><button type="button" class="add" onClick="{{f_ig_addVid}}">＋ 動画</button><span>{{f_ig_spec}}</span></sc-if>
+</div></sc-if>
 </div>
-<sc-if value="{{anyTarget}}" hint-placeholder-val="{{ true }}">
-<div style="margin-top: 14px; font-size: 13px; font-weight: 700">投稿先ごとの画像・動画</div>
-<p class="sub" style="margin: 2px 0 8px">媒体ごとに作った素材を、それぞれの投稿先に付けます。AI が向き・長さ・種類が合っているかを確かめます。JPG・PNG・MP4・MOV（動画は 60 秒まで）。</p>
-<div class="fits">
-<sc-if value="{{tIg}}" hint-placeholder-val="{{ true }}">
-<div class="fit"><b>Instagram 公式（{{igKind}}）</b><span class="chip" style="{{f_ig_chip}}">{{f_ig_stat}}</span><span class="fbs"><button type="button" class="fb" onClick="{{f_ig_a1}}">{{f_ig_b1}}</button><sc-if value="{{f_ig_two}}" hint-placeholder-val="{{ false }}"><button type="button" class="fb" onClick="{{f_ig_a2}}">動画を添付</button></sc-if></span><span class="fm">{{f_ig_spec}}<br><span style="color: #16181D">{{f_ig_file}}</span>{{f_ig_msg}}</span></div>
-</sc-if>
-<sc-if value="{{tIgs}}" hint-placeholder-val="{{ true }}">
-<div class="fit"><b>Instagram 公式（ストーリーズ）</b><span class="chip" style="{{f_igs_chip}}">{{f_igs_stat}}</span><span class="fbs"><button type="button" class="fb" onClick="{{f_igs_a1}}">{{f_igs_b1}}</button><sc-if value="{{f_igs_two}}" hint-placeholder-val="{{ false }}"><button type="button" class="fb" onClick="{{f_igs_a2}}">動画を添付</button></sc-if></span><span class="fm">{{f_igs_spec}}<br><span style="color: #16181D">{{f_igs_file}}</span>{{f_igs_msg}}</span></div>
-</sc-if>
-<sc-if value="{{tIgf}}" hint-placeholder-val="{{ true }}">
-<div class="fit"><b>Instagram {{nEv}}（{{igfKind}}）</b><span class="chip" style="{{f_igf_chip}}">{{f_igf_stat}}</span><span class="fbs"><button type="button" class="fb" onClick="{{f_igf_a1}}">{{f_igf_b1}}</button><sc-if value="{{f_igf_two}}" hint-placeholder-val="{{ false }}"><button type="button" class="fb" onClick="{{f_igf_a2}}">動画を添付</button></sc-if></span><span class="fm">{{f_igf_spec}}<br><span style="color: #16181D">{{f_igf_file}}</span>{{f_igf_msg}}</span></div>
-</sc-if>
-<sc-if value="{{tX}}" hint-placeholder-val="{{ true }}">
-<div class="fit"><b>X 公式</b><span class="chip" style="{{f_x_chip}}">{{f_x_stat}}</span><span class="fbs"><button type="button" class="fb" onClick="{{f_x_a1}}">{{f_x_b1}}</button><sc-if value="{{f_x_two}}" hint-placeholder-val="{{ false }}"><button type="button" class="fb" onClick="{{f_x_a2}}">動画を添付</button></sc-if></span><span class="fm">{{f_x_spec}}<br><span style="color: #16181D">{{f_x_file}}</span>{{f_x_msg}}</span></div>
-</sc-if>
-<sc-if value="{{tTt}}" hint-placeholder-val="{{ true }}">
-<div class="fit"><b>TikTok 公式</b><span class="chip" style="{{f_tt_chip}}">{{f_tt_stat}}</span><span class="fbs"><button type="button" class="fb" onClick="{{f_tt_a1}}">{{f_tt_b1}}</button><sc-if value="{{f_tt_two}}" hint-placeholder-val="{{ false }}"><button type="button" class="fb" onClick="{{f_tt_a2}}">動画を添付</button></sc-if></span><span class="fm">{{f_tt_spec}}<br><span style="color: #16181D">{{f_tt_file}}</span>{{f_tt_msg}}</span></div>
-</sc-if>
-<sc-if value="{{tTtf}}" hint-placeholder-val="{{ true }}">
-<div class="fit"><b>TikTok {{nEv}}</b><span class="chip" style="{{f_ttf_chip}}">{{f_ttf_stat}}</span><span class="fbs"><button type="button" class="fb" onClick="{{f_ttf_a1}}">{{f_ttf_b1}}</button><sc-if value="{{f_ttf_two}}" hint-placeholder-val="{{ false }}"><button type="button" class="fb" onClick="{{f_ttf_a2}}">動画を添付</button></sc-if></span><span class="fm">{{f_ttf_spec}}<br><span style="color: #16181D">{{f_ttf_file}}</span>{{f_ttf_msg}}</span></div>
-</sc-if>
+<div class="acc{{f_igs_on}}"><label class="ah"><input type="checkbox" checked="{{tIgs}}" onChange="{{tgIgs}}"><b>公式</b><span class="ak">ストーリーズ</span></label>
+<sc-if value="{{tIgs}}" hint-placeholder-val="{{ true }}"><div class="slot{{f_igs_cls}}">
+<sc-if value="{{f_igs_has}}" hint-placeholder-val="{{ true }}"><span class="ok">✓</span><span>{{f_igs_file}}</span><button type="button" class="rm" onClick="{{f_igs_rm}}">外す</button></sc-if>
+<sc-if value="{{f_igs_none}}" hint-placeholder-val="{{ false }}"><sc-if value="{{f_igs_img}}" hint-placeholder-val="{{ true }}"><button type="button" class="add" onClick="{{f_igs_addImg}}">＋ 画像</button></sc-if><button type="button" class="add" onClick="{{f_igs_addVid}}">＋ 動画</button><span>{{f_igs_spec}}</span></sc-if>
+</div></sc-if>
 </div>
-</sc-if>
+<div class="acc{{f_igf_on}}"><label class="ah"><input type="checkbox" checked="{{tIgf}}" onChange="{{tgIgf}}"><b>{{nEv}}</b><span class="ak">{{igfKind}}</span></label>
+<sc-if value="{{tIgf}}" hint-placeholder-val="{{ true }}"><div class="slot{{f_igf_cls}}">
+<sc-if value="{{f_igf_has}}" hint-placeholder-val="{{ true }}"><span class="ok">✓</span><span>{{f_igf_file}}</span><button type="button" class="rm" onClick="{{f_igf_rm}}">外す</button></sc-if>
+<sc-if value="{{f_igf_none}}" hint-placeholder-val="{{ false }}"><sc-if value="{{f_igf_img}}" hint-placeholder-val="{{ true }}"><button type="button" class="add" onClick="{{f_igf_addImg}}">＋ 画像</button></sc-if><button type="button" class="add" onClick="{{f_igf_addVid}}">＋ 動画</button><span>{{f_igf_spec}}</span></sc-if>
+</div></sc-if>
+</div>
+<div class="grp">X</div>
+<div class="acc{{f_x_on}}"><label class="ah"><input type="checkbox" checked="{{tX}}" onChange="{{tgX}}"><b>公式</b><span class="ak">全イベント共通</span></label>
+<sc-if value="{{tX}}" hint-placeholder-val="{{ true }}"><div class="slot{{f_x_cls}}">
+<sc-if value="{{f_x_has}}" hint-placeholder-val="{{ true }}"><span class="ok">✓</span><span>{{f_x_file}}</span><button type="button" class="rm" onClick="{{f_x_rm}}">外す</button></sc-if>
+<sc-if value="{{f_x_none}}" hint-placeholder-val="{{ false }}"><sc-if value="{{f_x_img}}" hint-placeholder-val="{{ true }}"><button type="button" class="add" onClick="{{f_x_addImg}}">＋ 画像</button></sc-if><button type="button" class="add" onClick="{{f_x_addVid}}">＋ 動画</button><span>{{f_x_spec}}</span></sc-if>
+</div></sc-if>
+</div>
+<div class="grp">TikTok</div>
+<div class="acc{{f_tt_on}}"><label class="ah"><input type="checkbox" checked="{{tTt}}" onChange="{{tgTt}}"><b>公式</b><span class="ak">動画のみ</span></label>
+<sc-if value="{{tTt}}" hint-placeholder-val="{{ true }}"><div class="slot{{f_tt_cls}}">
+<sc-if value="{{f_tt_has}}" hint-placeholder-val="{{ true }}"><span class="ok">✓</span><span>{{f_tt_file}}</span><button type="button" class="rm" onClick="{{f_tt_rm}}">外す</button></sc-if>
+<sc-if value="{{f_tt_none}}" hint-placeholder-val="{{ false }}"><sc-if value="{{f_tt_img}}" hint-placeholder-val="{{ true }}"><button type="button" class="add" onClick="{{f_tt_addImg}}">＋ 画像</button></sc-if><button type="button" class="add" onClick="{{f_tt_addVid}}">＋ 動画</button><span>{{f_tt_spec}}</span></sc-if>
+</div></sc-if>
+</div>
+<div class="acc{{f_ttf_on}}"><label class="ah"><input type="checkbox" checked="{{tTtf}}" onChange="{{tgTtf}}"><b>{{nEv}}</b><span class="ak">動画のみ</span></label>
+<sc-if value="{{tTtf}}" hint-placeholder-val="{{ true }}"><div class="slot{{f_ttf_cls}}">
+<sc-if value="{{f_ttf_has}}" hint-placeholder-val="{{ true }}"><span class="ok">✓</span><span>{{f_ttf_file}}</span><button type="button" class="rm" onClick="{{f_ttf_rm}}">外す</button></sc-if>
+<sc-if value="{{f_ttf_none}}" hint-placeholder-val="{{ false }}"><sc-if value="{{f_ttf_img}}" hint-placeholder-val="{{ true }}"><button type="button" class="add" onClick="{{f_ttf_addImg}}">＋ 画像</button></sc-if><button type="button" class="add" onClick="{{f_ttf_addVid}}">＋ 動画</button><span>{{f_ttf_spec}}</span></sc-if>
+</div></sc-if>
+</div>
 <label class="sh" for="hint"><span class="sn">2</span>文章作成依頼（プロンプト）</label>
-<p class="sub">AIへのお願いを、話しかけるように書いてください。伝えたいこと・日時などの事実・トーン（やわらかく、など）があると精度が上がります。</p>
-<textarea id="hint" placeholder="例：明日は雨予報だけど、通常どおり点灯することを伝えたい" value="{{prompt}}" onChange="{{onPrompt}}" style="width: 100%; height: 76px; box-sizing: border-box; padding: 10px 12px; border: 1px solid #D5D9E0; border-radius: 8px; font: inherit; font-size: 14px; line-height: 1.6"></textarea>
-<div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px"><span style="font-size: 12px; color: #5B6270">例を入れてみる：</span>
-<button type="button" class="ex" style="{{exS1}}" onClick="{{ex1}}">天候・営業のお知らせ</button>
-<button type="button" class="ex" style="{{exS2}}" onClick="{{ex2}}">混雑・駐車場の案内</button>
-<button type="button" class="ex" style="{{exS3}}" onClick="{{ex3}}">当日の様子を紹介</button>
-</div>
+<textarea id="hint" placeholder="伝えたいこと・日時などの事実・トーンを、話しかけるように書いてください" value="{{prompt}}" onChange="{{onPrompt}}" style="width: 100%; height: 88px; box-sizing: border-box; padding: 10px 12px; border: 1px solid #D5D9E0; border-radius: 8px; font: inherit; font-size: 14px; line-height: 1.6"></textarea>
 <span class="sh"><span class="sn">3</span>いつ投稿するか</span>
 <div style="display: flex; flex-wrap: wrap; gap: 4px 16px">
 <label class="opt"><input type="radio" name="when" checked="{{sNow}}" onChange="{{sPickNow}}"> 承認されたらすぐ</label>
@@ -112,11 +116,10 @@ a{color:#2350D8}a:hover{color:#163A9E}
 <label style="flex: 1 1 110px; font-size: 12px; color: #3B4150">時刻<input type="time" step="300" value="{{sTime}}" onChange="{{sOnTime}}" class="fld" style="display: block; margin-top: 4px"></label>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px">
-<button class="pick" type="button" style="{{sP1Style}}" onClick="{{sPick1}}">明日 7:30 ・ AIおすすめ</button>
+<button class="pick" type="button" style="{{sP1Style}}" onClick="{{sPick1}}" title="雨の日の朝、天気と予定を確認する時間帯に届きます">明日 7:30 ・ AIおすすめ</button>
 <button class="pick" type="button" style="{{sP2Style}}" onClick="{{sPick2}}">今日 18:00</button>
 <button class="pick" type="button" style="{{sP3Style}}" onClick="{{sPick3}}">明日 12:00</button>
 </div>
-<p style="margin: 8px 0 0; font-size: 12px; line-height: 1.6; color: #5B6270">AIのおすすめ理由：雨の日の朝、天気と予定を確認する時間帯に届きます。</p>
 <sc-if value="{{sPast}}" hint-placeholder-val="{{ false }}">
 <div style="margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: #FDECEC; color: #A3271F; font-size: 13px">この時刻はすでに過ぎています。これから先の時刻を選んでください。</div>
 </sc-if>
@@ -125,7 +128,6 @@ a{color:#2350D8}a:hover{color:#163A9E}
 </div>
 </sc-if>
 <button class="btn pri" type="button" onClick="{{generate}}" style="margin-top: 20px; width: 100%">AIで投稿文を作る</button>
-<p class="sub" style="margin: 6px 0 0; text-align: center">数秒で右側に投稿文が出ます。出たあとで自由に直せます。</p>
 </section>
 
 <section style="flex: 2 1 460px; min-width: 0; background: #fff; border: 1px solid #E3E6EB; border-radius: 12px; padding: 16px 20px">
@@ -134,10 +136,10 @@ a{color:#2350D8}a:hover{color:#163A9E}
 <span class="chip" style="background: {{stBg}}; color: {{stFg}}">{{stText}}</span>
 </div>
 <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
-<div style="margin-top: 16px; padding: 40px 16px; border: 1px dashed #C9CED6; border-radius: 10px; text-align: center; font-size: 14px; color: #5B6270">左の 1〜3 を入れて「AIで投稿文を作る」を押すと、ここに投稿先ごとの文章が出ます。</div>
+<div style="margin-top: 16px; padding: 40px 16px; border: 1px dashed #C9CED6; border-radius: 10px; text-align: center; font-size: 14px; color: #5B6270">左の 1〜3 を入れて「AIで投稿文を作る」を押すと、ここに投稿文が出ます。</div>
 </sc-if>
 <sc-if value="{{generated}}" hint-placeholder-val="{{ true }}">
-<div style="margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: #F5F8FF; border: 1px solid #C9D6F5; font-size: 13px; line-height: 1.7; color: #1E3A8A">文章は枠の中をクリックすると、そのまま書き換えられます。気に入らなければ「AIで作り直す」、よければ「承認を依頼する」を押してください。</div>
+<p class="sub" style="margin: 6px 0 0">枠の中をクリックすると、そのまま直せます。</p>
 <sc-if value="{{noTarget}}" hint-placeholder-val="{{ false }}">
 <div style="margin-top: 16px; padding: 24px 16px; border: 1px dashed #C9CED6; border-radius: 10px; text-align: center; font-size: 14px; color: #5B6270">投稿先を 1 つ以上選んでください。</div>
 </sc-if>
@@ -293,18 +295,18 @@ this.state = { step: 'generated', ev: 'sennan', t: { ig: true, igs: true, igf: t
 this.mock = {
 ig: { image: 'lightup_feed.jpg（縦 4:5）', video: 'lightup_reel.mp4（縦 9:16・0:15）' },
 igs: { image: 'lightup_story.jpg（縦 9:16）', video: 'lightup_story.mp4（縦 9:16・0:10）' },
-igf: { image: 'facility_feed.jpg（縦 4:5）', video: 'facility_reel.mp4（縦 9:16・0:12）' },
+igf: { image: 'event_feed.jpg（縦 4:5）', video: 'event_reel.mp4（縦 9:16・0:12）' },
 x: { image: 'lightup_wide.jpg（横 16:9）', video: 'lightup_wide.mp4（横 16:9・0:20）' },
 tt: { video: 'lightup_tiktok.mp4（縦 9:16・0:15）' },
 ttf: { video: 'event_tiktok.mp4（縦 9:16・0:20）' }
 };
 this.spec = {
-ig: 'おすすめ：縦 4:5 の画像（フィード）／縦 9:16 の動画（リール）',
-igs: 'おすすめ：縦 9:16 の画像・動画（動画は 60 秒まで）',
-igf: 'おすすめ：縦 4:5 の画像（フィード）／縦 9:16 の動画（リール）',
-x: 'おすすめ：横 16:9 の画像・動画（なしでも投稿できます）',
-tt: 'おすすめ：縦 9:16 の動画（画像は投稿できません）',
-ttf: 'おすすめ：縦 9:16 の動画（画像は投稿できません）'
+ig: '縦 4:5 の画像／縦 9:16 の動画',
+igs: '縦 9:16',
+igf: '縦 4:5 の画像／縦 9:16 の動画',
+x: '横 16:9（なくても可）',
+tt: '縦 9:16',
+ttf: '縦 9:16'
 };
 // アカウントの構成：X は全イベント共通の 1 つだけ。Instagram と TikTok は企業アカウント（公式）と、イベントごとのイベント専用アカウント。
 // 臨時投稿は必ずどれかのイベントに属し、選んだイベントの専用アカウントが投稿先に出る。
@@ -312,7 +314,6 @@ this.events = {
 sennan: { name: 'Sennan Park Lightup' },
 suzaku: { name: '朱雀門カルチャーナイト' }
 };
-this.examples = ['明日は雨予報だけど通常どおり点灯します、と伝えたい', '駐車場が18時の時点で満車に近いので、公共交通機関での来場をやさしくお願いしたい', '今夜のライトアップの様子を、行ってみたくなるように紹介したい。トーンは明るめで'];
 }
 dayStr(n) {
 const d = new Date(); d.setDate(d.getDate() + n);
@@ -326,32 +327,26 @@ setFile(k, kind) { this.edit({ files: Object.assign({}, this.state.files, { [k]:
 missing(k) { return k !== 'x' && !this.state.files[k]; }
 fit(k) {
 const kind = this.state.files[k];
-const chips = { ok: ['合っています', '#E7F5EC', '#1D6B3A'], ng: ['未添付', '#FDECEC', '#A3271F'], opt: ['なしでも可', '#F0F1F4', '#3B4150'] };
-const stat = kind ? 'ok' : k === 'x' ? 'opt' : 'ng';
-const c = chips[stat];
+const onlyVideo = k === 'tt' || k === 'ttf';
 const o = {};
 const f = (n, v) => { o['f_' + k + '_' + n] = v; };
-f('stat', c[0]);
-f('chip', 'background: ' + c[1] + '; color: ' + c[2]);
-f('spec', this.spec[k]);
+f('on', this.state.t[k] ? ' on' : '');
+f('cls', kind ? ' has' : this.missing(k) ? ' miss' : '');
+f('has', !!kind);
+f('none', !kind);
+f('img', !onlyVideo);
 f('file', kind ? this.mock[k][kind] : '');
-f('msg', kind ? '' : stat === 'opt' ? '素材なしの場合は文章だけで投稿します。' : k === 'tt' || k === 'ttf' ? 'TikTok には動画が必要です。' : 'この投稿先には画像か動画が必要です。');
-const onlyVideo = k === 'tt' || k === 'ttf';
-f('b1', kind ? '外す' : onlyVideo ? '動画を添付' : '画像を添付');
-f('a1', () => this.setFile(k, kind ? null : onlyVideo ? 'video' : 'image'));
-f('two', !kind && !onlyVideo);
-f('a2', () => this.setFile(k, 'video'));
-f('card', '素材：' + (kind ? this.mock[k][kind] : stat === 'opt' ? 'なし（文章だけ）' : '未添付'));
+f('spec', this.spec[k]);
+f('addImg', () => this.setFile(k, 'image'));
+f('addVid', () => this.setFile(k, 'video'));
+f('rm', () => this.setFile(k, null));
+f('card', '素材：' + (kind ? this.mock[k][kind] : k === 'x' ? 'なし（文章だけ）' : '未添付'));
 return o;
 }
 toggle(k) { this.edit({ t: Object.assign({}, this.state.t, { [k]: !this.state.t[k] }) }); }
 pickStyle(n, time, ai) {
 const on = this.state.when === 'at' && this.state.date === this.dayStr(n) && this.state.time === time;
 return 'min-height: 32px; padding: 0 10px; border-radius: 999px; font: inherit; font-size: 13px; cursor: pointer; border: 1px solid ' + (on || ai ? '#2350D8' : '#D5D9E0') + '; background: ' + (on ? '#2350D8' : '#fff') + '; color: ' + (on ? '#fff' : ai ? '#2350D8' : '#16181D');
-}
-exStyle(i) {
-const on = this.state.prompt === this.examples[i];
-return 'border: 1px solid ' + (on ? '#2350D8' : '#D5D9E0') + '; background: ' + (on ? '#EAF0FF' : '#fff') + '; color: ' + (on ? '#2350D8' : '#3B4150');
 }
 renderVals() {
 const st = this.state.step;
@@ -373,15 +368,10 @@ const lacking = ['ig', 'igs', 'igf', 'tt', 'ttf'].filter((k) => t[k] && this.mis
 const igVideo = this.kindOf('ig') === 'video', igfVideo = this.kindOf('igf') === 'video', sVideo = this.kindOf('igs') === 'video';
 const blocked = noTarget || lacking.length > 0 || (at && (past || !label));
 const whenText = at ? (label ? '承認されると ' + label + ' に自動で投稿' : '投稿日時を選んでください') : '承認されるとすぐに自動で投稿';
-const blockMsg = noTarget ? '投稿先を 1 つ以上選んでください' : lacking.length ? '素材が付いていない投稿先があります（1 を確認）' : at && !label ? '投稿日時を選んでください（3 を確認）' : past ? '投稿の時刻が過ぎています（3 を確認）' : '';
+const blockMsg = noTarget ? '投稿先を 1 つ以上選んでください' : lacking.length ? '素材が付いていない投稿先があります（1 の赤い枠）' : at && !label ? '投稿日時を選んでください（3 を確認）' : past ? '投稿の時刻が過ぎています（3 を確認）' : '';
 return Object.assign({}, this.fit('ig'), this.fit('igs'), this.fit('igf'), this.fit('x'), this.fit('tt'), this.fit('ttf'), {
 prompt: this.state.prompt,
 onPrompt: (e) => this.edit({ prompt: e.target.value }),
-ex1: () => this.edit({ prompt: this.examples[0] }),
-ex2: () => this.edit({ prompt: this.examples[1] }),
-ex3: () => this.edit({ prompt: this.examples[2] }),
-exS1: this.exStyle(0), exS2: this.exStyle(1), exS3: this.exStyle(2),
-igDesc: '企業アカウント',
 notSent: !sent,
 isSent: sent,
 cancel: () => this.setState({ step: 'generated' }),
@@ -394,7 +384,6 @@ generate: () => this.setState({ step: 'generated' }),
 send: () => { if (!blocked) this.setState({ step: 'sent' }); },
 ev: this.state.ev,
 onEv: (e) => this.edit({ ev: e.target.value }),
-evNote: '「' + evc.name + '」で使うアカウントだけが投稿先に出ます。レポートにも集計されます。',
 nEv: evc.name,
 tIg: t.ig, tIgs: t.igs, tIgf: t.igf, tX: t.x, tTt: t.tt, tTtf: t.ttf,
 tgIg: () => this.toggle('ig'), tgIgs: () => this.toggle('igs'), tgIgf: () => this.toggle('igf'), tgX: () => this.toggle('x'), tgTt: () => this.toggle('tt'), tgTtf: () => this.toggle('ttf'),
