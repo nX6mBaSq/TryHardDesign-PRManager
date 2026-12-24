@@ -26,6 +26,7 @@ a{color:#2350D8}a:hover{color:#163A9E}
 .fits{display:flex;flex-direction:column;gap:6px;margin-top:10px}
 .fit{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;padding:8px 10px;border:1px solid #E3E6EB;border-radius:8px;font-size:13px}
 .fit .fm{flex:1 1 100%;font-size:12px;line-height:1.6;color:#5B6270}
+.fbs{display:flex;gap:6px;margin-left:auto}.fbs .fb{margin-left:0}
 .fb{margin-left:auto;min-height:30px;padding:0 10px;border-radius:6px;border:1px solid #D5D9E0;background:#fff;color:#2350D8;font:inherit;font-size:12px;cursor:pointer}
 .fb:hover{background:#F5F8FF}
 .cm{margin-top:4px;font-size:12px;color:#5B6270}
@@ -68,45 +69,25 @@ a{color:#2350D8}a:hover{color:#163A9E}
 <label class="tc"><input type="checkbox" checked="{{tX}}" onChange="{{tgX}}"><span><b>X 公式</b><small>URLをそのまま貼れる短い投稿</small></span></label>
 <label class="tc"><input type="checkbox" checked="{{tTt}}" onChange="{{tgTt}}"><span><b>TikTok 公式</b><small>動画のみ投稿できます</small></span></label>
 </div>
-<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; flex-wrap: wrap">
-<span style="margin: 14px 0 6px; font-size: 13px; font-weight: 700">画像・動画（全媒体で共通）</span>
-<div style="display: flex; gap: 4px; align-items: center; font-size: 12px; color: #5B6270; margin-bottom: 6px">添付の例：
-<button type="button" class="seg" style="{{mImgStyle}}" onClick="{{mPickImage}}">画像</button>
-<button type="button" class="seg" style="{{mVidStyle}}" onClick="{{mPickVideo}}">動画</button>
-</div>
-</div>
-<sc-if value="{{mIsImage}}" hint-placeholder-val="{{ false }}">
-<div style="width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; background: linear-gradient(160deg, #3A4A6B, #1E2A44); display: flex; align-items: flex-end; box-sizing: border-box; padding: 10px">
-<div style="background: rgba(255,255,255,.92); border-radius: 6px; padding: 6px 10px; font-size: 12px; line-height: 1.5; color: #16181D">rain_lightup.jpg<br><span style="color: #5B6270">画像 ・ 1080×1350（縦 4:5）</span></div>
-</div>
-</sc-if>
-<sc-if value="{{mIsVideo}}" hint-placeholder-val="{{ true }}">
-<div style="width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; background: #11151F; display: flex; align-items: center; justify-content: center; gap: 14px; box-sizing: border-box; padding: 10px">
-<div style="height: 100%; aspect-ratio: 9 / 16; border-radius: 6px; background: linear-gradient(170deg, #4B3F7A, #1E2A44); display: flex; align-items: center; justify-content: center">
-<span style="display: flex; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.9); align-items: center; justify-content: center"><span style="margin-left: 4px; width: 0; height: 0; border-top: 8px solid transparent; border-bottom: 8px solid transparent; border-left: 13px solid #16181D"></span></span>
-</div>
-<div style="font-size: 12px; line-height: 1.7; color: #E9ECF2">rain_lightup.mp4<br><span style="color: #AEB5C2">動画 ・ 0:15<br>1080×1920（縦 9:16）<br>表紙：0:03 のフレーム（AIが選択）</span></div>
-</div>
-</sc-if>
-<p style="margin: 6px 0 0; font-size: 12px; line-height: 1.6; color: #5B6270">JPG・PNG・MP4・MOV をドロップ（動画は 60 秒まで）。ふだんはこの 1 つを全部の投稿先に使います。合わない媒体は、下の一覧でその媒体だけ差し替えられます。</p>
 <sc-if value="{{anyTarget}}" hint-placeholder-val="{{ true }}">
-<div style="margin-top: 14px; font-size: 13px; font-weight: 700">素材が各媒体に合っているか</div>
-<p class="sub" style="margin: 2px 0 0">AI が向き・長さ・種類を確かめ、合わないところは自動で整えます。変えたい媒体だけ別の素材に差し替えられます。</p>
+<div style="margin-top: 14px; font-size: 13px; font-weight: 700">投稿先ごとの画像・動画</div>
+<p class="sub" style="margin: 2px 0 8px">媒体ごとに作った素材を、それぞれの投稿先に付けます。AI が向き・長さ・種類が合っているかを確かめます。</p>
+<div style="padding: 12px; border: 2px dashed #B9C2D3; border-radius: 10px; background: #F8FAFF; text-align: center; font-size: 12px; line-height: 1.6; color: #3B4150"><b style="font-size: 13px">ここにまとめてドロップ</b><br>JPG・PNG・MP4・MOV（動画は 60 秒まで）。向きと種類を見て、AI が下の投稿先に振り分けます。</div>
 <div class="fits">
 <sc-if value="{{tIg}}" hint-placeholder-val="{{ true }}">
-<div class="fit"><b>Instagram 公式（{{igKind}}）</b><span class="chip" style="{{f_ig_chip}}">{{f_ig_stat}}</span><button type="button" class="fb" onClick="{{f_ig_act}}">{{f_ig_btn}}</button><span class="fm">{{f_ig_file}}<br>{{f_ig_msg}}</span></div>
+<div class="fit"><b>Instagram 公式（{{igKind}}）</b><span class="chip" style="{{f_ig_chip}}">{{f_ig_stat}}</span><span class="fbs"><button type="button" class="fb" onClick="{{f_ig_a1}}">{{f_ig_b1}}</button><sc-if value="{{f_ig_two}}" hint-placeholder-val="{{ false }}"><button type="button" class="fb" onClick="{{f_ig_a2}}">動画を添付</button></sc-if></span><span class="fm">{{f_ig_spec}}<br><span style="color: #16181D">{{f_ig_file}}</span>{{f_ig_msg}}</span></div>
 </sc-if>
 <sc-if value="{{tIgs}}" hint-placeholder-val="{{ true }}">
-<div class="fit"><b>Instagram 公式（ストーリーズ）</b><span class="chip" style="{{f_igs_chip}}">{{f_igs_stat}}</span><button type="button" class="fb" onClick="{{f_igs_act}}">{{f_igs_btn}}</button><span class="fm">{{f_igs_file}}<br>{{f_igs_msg}}</span></div>
+<div class="fit"><b>Instagram 公式（ストーリーズ）</b><span class="chip" style="{{f_igs_chip}}">{{f_igs_stat}}</span><span class="fbs"><button type="button" class="fb" onClick="{{f_igs_a1}}">{{f_igs_b1}}</button><sc-if value="{{f_igs_two}}" hint-placeholder-val="{{ false }}"><button type="button" class="fb" onClick="{{f_igs_a2}}">動画を添付</button></sc-if></span><span class="fm">{{f_igs_spec}}<br><span style="color: #16181D">{{f_igs_file}}</span>{{f_igs_msg}}</span></div>
 </sc-if>
 <sc-if value="{{tIgf}}" hint-placeholder-val="{{ true }}">
-<div class="fit"><b>Instagram {{nIgf}}（{{igfKind}}）</b><span class="chip" style="{{f_igf_chip}}">{{f_igf_stat}}</span><button type="button" class="fb" onClick="{{f_igf_act}}">{{f_igf_btn}}</button><span class="fm">{{f_igf_file}}<br>{{f_igf_msg}}</span></div>
+<div class="fit"><b>Instagram {{nIgf}}（{{igfKind}}）</b><span class="chip" style="{{f_igf_chip}}">{{f_igf_stat}}</span><span class="fbs"><button type="button" class="fb" onClick="{{f_igf_a1}}">{{f_igf_b1}}</button><sc-if value="{{f_igf_two}}" hint-placeholder-val="{{ false }}"><button type="button" class="fb" onClick="{{f_igf_a2}}">動画を添付</button></sc-if></span><span class="fm">{{f_igf_spec}}<br><span style="color: #16181D">{{f_igf_file}}</span>{{f_igf_msg}}</span></div>
 </sc-if>
 <sc-if value="{{tX}}" hint-placeholder-val="{{ true }}">
-<div class="fit"><b>X 公式</b><span class="chip" style="{{f_x_chip}}">{{f_x_stat}}</span><button type="button" class="fb" onClick="{{f_x_act}}">{{f_x_btn}}</button><span class="fm">{{f_x_file}}<br>{{f_x_msg}}</span></div>
+<div class="fit"><b>X 公式</b><span class="chip" style="{{f_x_chip}}">{{f_x_stat}}</span><span class="fbs"><button type="button" class="fb" onClick="{{f_x_a1}}">{{f_x_b1}}</button><sc-if value="{{f_x_two}}" hint-placeholder-val="{{ false }}"><button type="button" class="fb" onClick="{{f_x_a2}}">動画を添付</button></sc-if></span><span class="fm">{{f_x_spec}}<br><span style="color: #16181D">{{f_x_file}}</span>{{f_x_msg}}</span></div>
 </sc-if>
 <sc-if value="{{tTt}}" hint-placeholder-val="{{ true }}">
-<div class="fit"><b>TikTok 公式</b><span class="chip" style="{{f_tt_chip}}">{{f_tt_stat}}</span><button type="button" class="fb" onClick="{{f_tt_act}}">{{f_tt_btn}}</button><span class="fm">{{f_tt_file}}<br>{{f_tt_msg}}</span></div>
+<div class="fit"><b>TikTok 公式</b><span class="chip" style="{{f_tt_chip}}">{{f_tt_stat}}</span><span class="fbs"><button type="button" class="fb" onClick="{{f_tt_a1}}">{{f_tt_b1}}</button><sc-if value="{{f_tt_two}}" hint-placeholder-val="{{ false }}"><button type="button" class="fb" onClick="{{f_tt_a2}}">動画を添付</button></sc-if></span><span class="fm">{{f_tt_spec}}<br><span style="color: #16181D">{{f_tt_file}}</span>{{f_tt_msg}}</span></div>
 </sc-if>
 </div>
 </sc-if>
@@ -182,7 +163,7 @@ a{color:#2350D8}a:hover{color:#163A9E}
 <sc-if value="{{tIg}}" hint-placeholder-val="{{ true }}">
 <div class="card">
 <label for="q1" style="font-size: 13px; font-weight: 700">Instagram 公式（{{igKind}}）</label>
-<div class="cm">{{f_ig_file}}</div>
+<div class="cm">{{f_ig_card}}</div>
 <textarea id="q1" class="ta">【明日も通常どおり点灯します】
 明日は雨の予報ですが、イルミネーションは16:00から通常どおり点灯します。
 雨に濡れた光もきれいです。足元に気をつけてお越しください。
@@ -193,7 +174,7 @@ a{color:#2350D8}a:hover{color:#163A9E}
 <sc-if value="{{tIgf}}" hint-placeholder-val="{{ false }}">
 <div class="card">
 <label for="q4" style="font-size: 13px; font-weight: 700">Instagram {{nIgf}}（{{igfKind}}）</label>
-<div class="cm">{{f_igf_file}}</div>
+<div class="cm">{{f_igf_card}}</div>
 <textarea id="q4" class="ta">明日は雨の予報ですが、園内のイルミネーションは16:00から点灯します。
 雨上がりの夕方のお散歩にもどうぞ。
 @[公式アカウント] でも最新情報をお届けしています。
@@ -204,16 +185,16 @@ a{color:#2350D8}a:hover{color:#163A9E}
 <sc-if value="{{tX}}" hint-placeholder-val="{{ true }}">
 <div class="card">
 <label for="q2" style="font-size: 13px; font-weight: 700">X 公式</label>
-<div class="cm">{{f_x_file}}</div>
+<div class="cm">{{f_x_card}}</div>
 <textarea id="q2" class="ta">【お知らせ】明日は雨予報ですが、イルミネーションは16:00から通常どおり点灯します。足元に気をつけてお越しください。
 ▶ https://[詳細URL]
 #SennanParkLightup</textarea>
 </div>
 </sc-if>
-<sc-if value="{{ttCard}}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{tTt}}" hint-placeholder-val="{{ false }}">
 <div class="card">
 <label for="q5" style="font-size: 13px; font-weight: 700">TikTok 公式</label>
-<div class="cm">{{f_tt_file}}</div>
+<div class="cm">{{f_tt_card}}</div>
 <textarea id="q5" class="ta">雨の日のライトアップ、実はかなりきれいです。明日も16:00から通常どおり点灯！入場無料。
 #SennanParkLightup #泉南ロングパーク #イルミネーション #雨の日デート</textarea>
 </div>
@@ -298,13 +279,21 @@ function DCMount(Comp) {
 class Component extends DCLogic {
 constructor(props) {
 super(props);
-this.state = { step: 'generated', media: 'video', ev: 'sennan', t: { ig: true, igs: true, igf: false, x: true, tt: false }, ov: {}, when: 'now', date: '', time: '', storyText: '明日も16:00から\n通常どおり点灯します', prompt: '明日は雨予報だけど通常どおり点灯します、と伝えたい' };
-this.ovFiles = {
-ig: { kind: 'image', name: 'lightup_feed2.jpg（縦 4:5）' },
-igs: { kind: 'video', name: 'lightup_story.mp4（縦 9:16・0:10）' },
-igf: { kind: 'image', name: 'facility_lightup.jpg（縦 4:5）' },
-x: { kind: 'image', name: 'lightup_wide.jpg（横 16:9）' },
-tt: { kind: 'video', name: 'lightup_tiktok.mp4（縦 9:16・0:15）' }
+this.state = { step: 'generated', ev: 'sennan', t: { ig: true, igs: true, igf: false, x: true, tt: false }, files: { ig: 'video', igs: 'video', igf: null, x: 'image', tt: null }, when: 'now', date: '', time: '', storyText: '明日も16:00から\n通常どおり点灯します', prompt: '明日は雨予報だけど通常どおり点灯します、と伝えたい' };
+// 媒体ごとの素材（モックアップでは、添付ボタンを押すとその媒体に合う見本のファイルが付く）
+this.mock = {
+ig: { image: 'lightup_feed.jpg（縦 4:5）', video: 'lightup_reel.mp4（縦 9:16・0:15）' },
+igs: { image: 'lightup_story.jpg（縦 9:16）', video: 'lightup_story.mp4（縦 9:16・0:10）' },
+igf: { image: 'facility_feed.jpg（縦 4:5）', video: 'facility_reel.mp4（縦 9:16・0:12）' },
+x: { image: 'lightup_wide.jpg（横 16:9）', video: 'lightup_wide.mp4（横 16:9・0:20）' },
+tt: { video: 'lightup_tiktok.mp4（縦 9:16・0:15）' }
+};
+this.spec = {
+ig: 'おすすめ：縦 4:5 の画像（フィード）／縦 9:16 の動画（リール）',
+igs: 'おすすめ：縦 9:16 の画像・動画（動画は 60 秒まで）',
+igf: 'おすすめ：縦 4:5 の画像（フィード）／縦 9:16 の動画（リール）',
+x: 'おすすめ：横 16:9 の画像・動画（なしでも投稿できます）',
+tt: 'おすすめ：縦 9:16 の動画（画像は投稿できません）'
 };
 // イベントごとに使うアカウント（設定・イベント登録で決めたもの）。2つ目の Instagram はイベントによって施設／イベント専用が入る。
 this.events = {
@@ -321,39 +310,27 @@ return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
 }
 edit(patch) { this.setState(Object.assign({}, patch, this.state.step === 'sent' ? { step: 'generated' } : {})); }
 pick(n, time) { this.edit({ when: 'at', date: this.dayStr(n), time: time }); }
-kindOf(k) { return this.state.ov[k] ? this.ovFiles[k].kind : this.state.media; }
-setOv(k, on) { this.edit({ ov: Object.assign({}, this.state.ov, { [k]: on }) }); }
+kindOf(k) { return this.state.files[k]; }
+setFile(k, kind) { this.edit({ files: Object.assign({}, this.state.files, { [k]: kind }) }); }
+missing(k) { return k !== 'x' && !this.state.files[k]; }
 fit(k) {
-const ov = this.state.ov[k];
-const chips = { ok: ['そのまま使えます', '#E7F5EC', '#1D6B3A'], adj: ['自動で調整', '#FFF4E0', '#8A5300'], ng: ['差し替えが必要', '#FDECEC', '#A3271F'], ov: ['差し替え済み', '#EAF0FF', '#2350D8'] };
-let stat, msg;
-if (ov) { stat = 'ov'; msg = 'この媒体だけ、差し替えた素材を使います。'; }
-else {
-const video = this.state.media === 'video';
-const M = video ? {
-ig: ['ok', 'リール（縦 9:16）にそのまま合います。'],
-igs: ['ok', '縦 9:16・15 秒なので、そのまま 1 枚で投稿します。'],
-igf: ['ok', 'リール（縦 9:16）にそのまま合います。'],
-x: ['adj', '縦動画は左右に黒い帯が付いて表示されます。横長の動画があれば差し替えるときれいです。'],
-tt: ['ok', '縦 9:16 にそのまま合います。']
-} : {
-ig: ['ok', 'フィード（縦 4:5）にそのまま合います。'],
-igs: ['adj', '縦 9:16 に合わせて、上下の余白を背景色で埋めます。'],
-igf: ['ok', 'フィード（縦 4:5）にそのまま合います。'],
-x: ['adj', 'タイムラインでは上下が少し切れて表示されます（タップで全体を表示）。横長の画像があれば差し替えるときれいです。'],
-tt: ['ng', 'TikTok は動画しか投稿できません。動画に差し替えるか、TikTok を外してください。']
-};
-[stat, msg] = M[k];
-}
+const kind = this.state.files[k];
+const chips = { ok: ['合っています', '#E7F5EC', '#1D6B3A'], ng: ['未添付', '#FDECEC', '#A3271F'], opt: ['なしでも可', '#F0F1F4', '#3B4150'] };
+const stat = kind ? 'ok' : k === 'x' ? 'opt' : 'ng';
 const c = chips[stat];
-const shared = this.state.media === 'video' ? 'rain_lightup.mp4（縦 9:16・0:15）' : 'rain_lightup.jpg（縦 4:5）';
 const o = {};
-o['f_' + k + '_stat'] = c[0];
-o['f_' + k + '_chip'] = 'background: ' + c[1] + '; color: ' + c[2];
-o['f_' + k + '_msg'] = msg;
-o['f_' + k + '_file'] = ov ? '差し替えた素材：' + this.ovFiles[k].name : '共通の素材：' + shared;
-o['f_' + k + '_btn'] = ov ? '共通に戻す' : stat === 'ng' ? '動画に差し替え' : 'この媒体だけ差し替え';
-o['f_' + k + '_act'] = () => this.setOv(k, !ov);
+const f = (n, v) => { o['f_' + k + '_' + n] = v; };
+f('stat', c[0]);
+f('chip', 'background: ' + c[1] + '; color: ' + c[2]);
+f('spec', this.spec[k]);
+f('file', kind ? this.mock[k][kind] : '');
+f('msg', kind ? '' : stat === 'opt' ? '素材なしの場合は文章だけで投稿します。' : k === 'tt' ? 'TikTok には動画が必要です。' : 'この投稿先には画像か動画が必要です。');
+const onlyVideo = k === 'tt';
+f('b1', kind ? '外す' : onlyVideo ? '動画を添付' : '画像を添付');
+f('a1', () => this.setFile(k, kind ? null : onlyVideo ? 'video' : 'image'));
+f('two', !kind && !onlyVideo);
+f('a2', () => this.setFile(k, 'video'));
+f('card', '素材：' + (kind ? this.mock[k][kind] : stat === 'opt' ? 'なし（文章だけ）' : '未添付'));
 return o;
 }
 toggle(k) { this.edit({ t: Object.assign({}, this.state.t, { [k]: !this.state.t[k] }) }); }
@@ -365,15 +342,11 @@ exStyle(i) {
 const on = this.state.prompt === this.examples[i];
 return 'border: 1px solid ' + (on ? '#2350D8' : '#D5D9E0') + '; background: ' + (on ? '#EAF0FF' : '#fff') + '; color: ' + (on ? '#2350D8' : '#3B4150');
 }
-segStyle(on) {
-return 'min-height: 28px; padding: 0 10px; border-radius: 6px; font: inherit; font-size: 12px; cursor: pointer; border: 1px solid ' + (on ? '#2350D8' : '#D5D9E0') + '; background: ' + (on ? '#EAF0FF' : '#fff') + '; color: ' + (on ? '#2350D8' : '#3B4150') + '; font-weight: ' + (on ? '700' : '400');
-}
 renderVals() {
 const st = this.state.step;
 const sent = st === 'sent';
 const evc = this.events[this.state.ev];
 const t = Object.assign({}, this.state.t, { igf: !!evc.igf && this.state.t.igf });
-const video = this.state.media === 'video';
 const at = this.state.when === 'at';
 const { date, time } = this.state;
 let label = '';
@@ -385,11 +358,11 @@ label = m + '/' + d + '（' + w + '）' + Number(h) + ':' + mi;
 }
 const past = at && !!label && new Date(date + 'T' + time) < new Date();
 const noTarget = !Object.values(t).some(Boolean);
-const ttNeedsVideo = t.tt && this.kindOf('tt') !== 'video';
+const lacking = ['ig', 'igs', 'igf', 'tt'].filter((k) => t[k] && this.missing(k));
 const igVideo = this.kindOf('ig') === 'video', igfVideo = this.kindOf('igf') === 'video', sVideo = this.kindOf('igs') === 'video';
-const blocked = noTarget || ttNeedsVideo || (at && (past || !label));
+const blocked = noTarget || lacking.length > 0 || (at && (past || !label));
 const whenText = at ? (label ? '承認されると ' + label + ' に自動で投稿' : '投稿日時を選んでください') : '承認されるとすぐに自動で投稿';
-const blockMsg = noTarget ? '投稿先を 1 つ以上選んでください' : ttNeedsVideo ? 'TikTok には動画が必要です（1 で動画に差し替え）' : at && !label ? '投稿日時を選んでください（3 を確認）' : past ? '投稿の時刻が過ぎています（3 を確認）' : '';
+const blockMsg = noTarget ? '投稿先を 1 つ以上選んでください' : lacking.length ? '素材が付いていない投稿先があります（1 を確認）' : at && !label ? '投稿日時を選んでください（3 を確認）' : past ? '投稿の時刻が過ぎています（3 を確認）' : '';
 return Object.assign({}, this.fit('ig'), this.fit('igs'), this.fit('igf'), this.fit('x'), this.fit('tt'), {
 prompt: this.state.prompt,
 onPrompt: (e) => this.edit({ prompt: e.target.value }),
@@ -408,12 +381,6 @@ empty: st === 'empty',
 generated: st !== 'empty',
 generate: () => this.setState({ step: 'generated' }),
 send: () => { if (!blocked) this.setState({ step: 'sent' }); },
-mIsImage: !video,
-mIsVideo: video,
-mPickImage: () => this.edit({ media: 'image' }),
-mPickVideo: () => this.edit({ media: 'video' }),
-mImgStyle: this.segStyle(!video),
-mVidStyle: this.segStyle(video),
 ev: this.state.ev,
 onEv: (e) => { const k = e.target.value; const c = this.events[k]; this.edit({ ev: k, t: Object.assign({}, this.state.t, { igf: !!c.igf && c.igf.on }) }); },
 evNote: evc.igf ? '「' + evc.name + '」で使うアカウントだけが投稿先に出ます。レポートにも集計されます。' : 'イベントに関係しない投稿は、公式アカウントから選びます。',
@@ -422,13 +389,12 @@ nIgf: evc.igf ? evc.igf.name : '',
 dIgf: evc.igf ? evc.igf.desc : '',
 tIg: t.ig, tIgs: t.igs, tIgf: t.igf, tX: t.x, tTt: t.tt,
 tgIg: () => this.toggle('ig'), tgIgs: () => this.toggle('igs'), tgIgf: () => this.toggle('igf'), tgX: () => this.toggle('x'), tgTt: () => this.toggle('tt'),
-ttCard: t.tt && !ttNeedsVideo,
 noTarget: noTarget,
 anyTarget: !noTarget,
 igKind: igVideo ? 'リール' : 'フィード',
 igfKind: igfVideo ? 'リール' : 'フィード',
-sIsImage: !sVideo,
-storyMedia: this.state.ov.igs ? this.ovFiles.igs.name + ' をそのまま使用' : video ? 'rain_lightup.mp4（0:15）をそのまま使用' : 'rain_lightup.jpg を 9:16 に配置',
+sIsImage: this.kindOf('igs') === 'image',
+storyMedia: this.kindOf('igs') ? this.mock.igs[this.kindOf('igs')] : '未添付',
 storyBg: sVideo ? 'linear-gradient(170deg, #4B3F7A, #1E2A44)' : '#2A3550',
 storyText: this.state.storyText,
 onStoryText: (e) => this.edit({ storyText: e.target.value }),
